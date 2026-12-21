@@ -91,17 +91,20 @@
       min-width: 0;
     }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: #0f172a;
-      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: transparent;
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: -0.04em;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.42), 0 1px 2px rgba(15, 23, 42, 0.16);
+      overflow: hidden;
+    }
+    .brand-mark svg {
+      width: 38px;
+      height: 38px;
+      display: block;
     }
     .brand-text h1 {
       margin: 0;
@@ -516,6 +519,34 @@
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
+    .batch-box {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .batch-note {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--warn);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .batch-select {
+      height: 24px !important;
+      width: auto !important;
+      font-size: 11px !important;
+      font-weight: 600;
+      padding: 0 6px !important;
+      border-radius: 5px !important;
+      border: 1px solid var(--accent-border) !important;
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+    }
     .stepper {
       display: inline-flex;
       align-items: center;
@@ -572,7 +603,7 @@
     /* Payment Segmented Switch */
     .seg {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       padding: 3px;
       background: var(--bg);
       border: 1px solid var(--border);
@@ -603,6 +634,42 @@
       color: var(--due);
       box-shadow: var(--shadow-sm);
     }
+    .seg button.active-split {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .split-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 11px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+    .split-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .rc-split-strip {
+      margin-top: 6px;
+      padding: 6px 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rc-split-strip strong { display: block; font-size: 11.5px; }
 
     /* Authentic Thermal Receipt */
     .receipt-shell {
@@ -834,7 +901,56 @@
       margin-bottom: 14px;
     }
     @media (min-width: 680px) {
-      .plan-grid { grid-template-columns: 1fr 1fr; }
+      .plan-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .sub-pay-box {
+      display: none;
+      border: 1.5px solid var(--accent-border);
+      background: var(--accent-soft);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .sub-pay-box.open { display: block; }
+    .sub-pay-flex {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .sub-qr-frame {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .approval-banner {
+      display: none;
+      border: 1.5px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .approval-banner.open { display: flex; }
+    .req-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
     }
     .plan-box {
       background: var(--surface);
@@ -957,6 +1073,95 @@
       50% { top: 85%; }
     }
 
+    /* Full-Screen Maintenance Overlay */
+    .maint-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #0f172a;
+      color: #f8fafc;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .maint-overlay.open { display: flex; }
+    .maint-card {
+      max-width: 420px;
+      width: 100%;
+      border: 1px solid #334155;
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 28px 22px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    }
+    .maint-timer {
+      font-family: var(--mono);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+      margin: 14px 0 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .maint-unlock {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid #334155;
+    }
+
+    /* Owner Broadcast Notification Bar */
+    .notif-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+    .notif-bar.open { display: flex; }
+    .notif-bar.type-alert { background: var(--due-bg); border-color: var(--due-border); color: var(--due); }
+    .notif-bar.type-offer { background: var(--paid-bg); border-color: var(--paid-border); color: var(--paid); }
+    .notif-bar.type-update { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .bell-btn {
+      position: relative;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .bell-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--due);
+      display: none;
+    }
+    .bell-dot.show { display: block; }
+    .store-row-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      background: var(--surface);
+      margin-bottom: 8px;
+      display: grid;
+      gap: 6px;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1000,65 +1205,249 @@
     }
     .change-val.short { color: var(--due); }
 
-    /* A4 Dual Copy Print Container (hidden on screen, shown only when printing A4) */
-    #a4PrintSheet { display: none; }
-    .a4-copy {
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 14px 16px;
-      background: #fff;
-      color: #111827;
-      font-size: 11.5px;
-      page-break-inside: avoid;
+    /* Item Name Live Autocomplete Dropdown */
+    .suggest-wrap { position: relative; }
+    .suggest-box {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+      z-index: 60;
+      max-height: 220px;
+      overflow-y: auto;
+      display: none;
     }
-    .a4-copy-head {
+    .suggest-box.open { display: block; }
+    .suggest-item {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 1.5px solid #0f172a;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
     }
-    .a4-badge {
-      font-size: 10px;
+    .suggest-item:last-child { border-bottom: none; }
+    .suggest-item:hover { background: var(--accent-soft); }
+    .suggest-meta { font-size: 11px; color: var(--muted); }
+
+    /* Quick Temporary Item Bar */
+    .temp-bar {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .temp-bar.open { display: flex; }
+
+    /* Printable Barcode Label Sheet */
+    #labelPrintSheet { display: none; }
+    .label-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .bc-label {
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      padding: 8px 6px;
+      text-align: center;
+      background: #fff;
+      color: #0f172a;
+      page-break-inside: avoid;
+    }
+    .bc-label-shop {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475467;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bc-label-name {
+      font-size: 11px;
+      font-weight: 700;
+      margin: 2px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bc-label-price {
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .bc-label-code {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: #334155;
+      letter-spacing: 0.06em;
+    }
+
+    @media print {
+      body.print-labels #view-bill,
+      body.print-labels #view-stock,
+      body.print-labels #view-history,
+      body.print-labels #view-pro,
+      body.print-labels #a4PrintSheet { display: none !important; }
+      body.print-labels #labelPrintSheet {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4mm;
+        padding: 4mm;
+        width: 100%;
+      }
+    }
+
+    /* A4 LANDSCAPE Dual Copy Professional Invoice */
+    #a4PrintSheet { display: none; }
+    .a4-landscape {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      width: 100%;
+      background: #fff;
+      color: #0f172a;
+    }
+    .a4-half {
+      padding: 0 4.5mm;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+    .a4-half:first-child {
+      padding-left: 0;
+      border-right: 1px dashed #64748b;
+    }
+    .a4-half:last-child { padding-right: 0; }
+    .a4-frame {
+      border: 1.5px solid #0f172a;
+      display: flex;
+      flex-direction: column;
+      min-height: 186mm;
+      background: #fff;
+      font-size: 9.5px;
+      line-height: 1.35;
+    }
+    .a4-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f5f9;
+      border-bottom: 1.5px solid #0f172a;
+      padding: 4px 8px;
+      font-size: 8.8px;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 3px 8px;
-      border: 1.5px solid #0f172a;
-      border-radius: 4px;
-      white-space: nowrap;
     }
-    .a4-cut {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 14px 0;
-      font-size: 10px;
-      font-weight: 600;
-      color: #64748b;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+    .a4-head-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      border-bottom: 1px solid #0f172a;
     }
-    .a4-cut::before, .a4-cut::after {
-      content: "";
-      flex: 1;
-      border-top: 1px dashed #94a3b8;
+    .a4-seller {
+      padding: 7px 8px;
+      border-right: 1px solid #0f172a;
     }
-    .a4-signs {
+    .a4-inv-meta {
+      padding: 7px 8px;
+      font-family: var(--mono);
+      font-size: 8.8px;
+      display: grid;
+      gap: 2px;
+    }
+    .a4-buyer {
+      padding: 5px 8px;
+      border-bottom: 1px solid #0f172a;
       display: flex;
       justify-content: space-between;
-      margin-top: 16px;
-      padding-top: 6px;
-      font-size: 10.5px;
+      align-items: center;
+      background: #fafafa;
+      font-size: 9.2px;
+    }
+    .a4-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9px;
+    }
+    .a4-tbl th {
+      background: #f1f5f9;
+      border-bottom: 1px solid #0f172a;
+      border-right: 1px solid #cbd5e1;
+      padding: 4px 5px;
+      font-size: 8.2px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-weight: 800;
+    }
+    .a4-tbl th:last-child, .a4-tbl td:last-child { border-right: none; }
+    .a4-tbl td {
+      padding: 4px 5px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .a4-spacer { flex: 1; }
+    .a4-sum-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      border-top: 1.5px solid #0f172a;
+    }
+    .a4-words {
+      padding: 6px 8px;
+      border-right: 1px solid #0f172a;
+      font-size: 8.5px;
+    }
+    .a4-tot-box { padding: 5px 8px; font-size: 9px; }
+    .a4-tot-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 1.5px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .a4-grand-line {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1.5px solid #0f172a;
+      margin-top: 3px;
+      padding-top: 3px;
+      font-size: 11.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .a4-foot-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      border-top: 1px solid #0f172a;
+      font-size: 8.5px;
+    }
+    .a4-terms {
+      padding: 6px 8px;
+      border-right: 1px solid #0f172a;
       color: #334155;
     }
-    .a4-signs div {
-      border-top: 1px solid #94a3b8;
-      padding-top: 4px;
-      min-width: 120px;
-      text-align: center;
+    .a4-sign-box {
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: right;
+      min-height: 52px;
     }
 
     @media print {
@@ -1099,36 +1488,92 @@
       body.print-a4 #a4PrintSheet {
         display: block !important;
         width: 100% !important;
-        padding: 8mm !important;
+        padding: 0 !important;
       }
     }
   </style>
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#1e3a8a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="KiranaBill" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
 </head>
 <body>
   <header class="header">
     <div class="header-top">
       <div class="brand">
-        <div class="brand-mark">KB</div>
+        <div class="brand-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="38" height="38" aria-label="KiranaBill" fill="none">
+  <defs>
+    <linearGradient id="kbBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="52%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <radialGradient id="kbGlow" cx="28%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kbOrb" cx="85%" cy="88%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kbGlass" x1="22" y1="16" x2="106" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="kbSheen" x1="0" y1="0" x2="0" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="kbBill" x1="36" y1="24" x2="92" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+  <!-- Base rounded icon -->
+  <rect x="0" y="0" width="38" height="38" aria-label="KiranaBill" rx="30" fill="url(#kbBg)"/>
+  <rect x="0" y="0" width="38" height="38" aria-label="KiranaBill" rx="30" fill="url(#kbGlow)"/>
+  <rect x="0" y="0" width="38" height="38" aria-label="KiranaBill" rx="30" fill="url(#kbOrb)"/>
+  <!-- Outer glass rim -->
+  <rect x="1.5" y="1.5" width="125" height="125" rx="28.5" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2"/>
+  <!-- Top curved glass reflection -->
+  <path d="M18 30C18 16 28 8 42 8H86C100 8 110 16 110 30V38C88 52 40 52 18 38V30Z" fill="url(#kbSheen)" opacity="0.48"/>
+  <!-- Tilted frosted back receipt -->
+  <g transform="rotate(-7 64 66)">
+    <rect x="31" y="25" width="60" height="76" rx="11" fill="url(#kbGlass)" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.5"/>
+  </g>
+  <!-- Front serrated receipt card -->
+  <path d="M36 33C36 27.5 40.5 23 46 23H82C87.5 23 92 27.5 92 33V100L84 94.5L76 100L68 94.5L60 100L52 94.5L44 100L36 94.5V33Z" fill="url(#kbBill)"/>
+  <!-- Crisp Rupee glyph inside receipt -->
+  <path d="M51 39H77M51 47H77M60 39C66 39 70 42.5 70 48C70 54 65 58 58 58H51L69 74" stroke="#1d4ed8" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Minimal bill lines -->
+  <rect x="47" y="81" width="22" height="4.2" rx="2.1" fill="#0f172a" fill-opacity="0.18"/>
+  <rect x="73" y="81" width="9" height="4.2" rx="2.1" fill="#2563eb" fill-opacity="0.55"/>
+  <!-- Corner live cyan dot -->
+  <circle cx="93" cy="29" r="7.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="2.5"/>
+</svg></div>
         <div class="brand-text">
           <h1>KiranaBill</h1>
           <div class="brand-meta">
             <span class="offline-dot"></span>
-            <span>Offline POS • Cash &amp; Udhar</span>
+            <span>Offline POS • Live Cloud Sync</span>
           </div>
         </div>
       </div>
-      <button id="headerPlanBtn" class="plan-chip" type="button">
-        <span class="plan-dot"></span>
-        <span id="headerPlanText">Free Plan</span>
-      </button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button id="bellNotifBtn" class="bell-btn" type="button" title="Store notifications">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span id="bellDot" class="bell-dot"></span>
+        </button>
+        <button id="headerPlanBtn" class="plan-chip" type="button">
+          <span class="plan-dot"></span>
+          <span id="headerPlanText">Free Plan</span>
+        </button>
+      </div>
     </div>
 
     <nav class="nav-bar" role="tablist">
@@ -1152,6 +1597,13 @@
   </header>
 
   <main class="container">
+    <div id="ownerNotifBar" class="notif-bar no-print">
+      <div style="min-width:0;">
+        <strong id="ownerNotifTitle" style="font-size:12.5px;">Notice</strong>
+        <div id="ownerNotifBody" style="font-size:12px;margin-top:1px;"></div>
+      </div>
+      <button id="dismissNotifBtn" class="btn btn-xs btn-outline" type="button">Dismiss</button>
+    </div>
     <div id="globalStockAlert" class="alert-banner no-print">
       <div class="alert-left">
         <svg class="ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
@@ -1210,9 +1662,10 @@
               </div>
 
               <div class="grid-add">
-                <div class="field">
-                  <label for="itemName">Item Name</label>
-                  <input id="itemName" type="text" placeholder="Sugar, Oil, Soap..." />
+                <div class="field suggest-wrap">
+                  <label for="itemName">Item Name (Type to search)</label>
+                  <input id="itemName" type="text" autocomplete="off" placeholder="Sugar, Oil, Soap..." />
+                  <div id="itemSuggestBox" class="suggest-box"></div>
                 </div>
                 <div class="field">
                   <label for="itemQty">Qty</label>
@@ -1234,10 +1687,20 @@
                   <input id="itemRate" type="number" min="0" step="0.5" placeholder="0.00" class="num" />
                 </div>
               </div>
-              <button id="addItemBtn" class="btn btn-primary btn-block" type="button" style="margin-top:10px;">
-                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                Add Item
-              </button>
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <button id="addItemBtn" class="btn btn-primary" type="button" style="flex:1;">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                  Add Item
+                </button>
+                <button id="toggleTempBtn" class="btn btn-outline" type="button" title="Add quick loose/temporary item">
+                  Quick Temp Item
+                </button>
+              </div>
+              <div id="tempItemBar" class="temp-bar">
+                <input id="tempNameInput" type="text" placeholder="Temp item (optional)" style="flex:1.4;min-width:120px;height:34px;" />
+                <input id="tempPriceInput" type="number" min="0.5" step="0.5" placeholder="Rate ₹" class="num" style="flex:0.8;min-width:80px;height:34px;" />
+                <button id="tempAddBtn" class="btn btn-sm btn-dark" type="button">+ Add</button>
+              </div>
 
               <div class="quick-label">Quick Add Essentials</div>
               <div class="quick-grid" id="quickChips"></div>
@@ -1261,7 +1724,28 @@
                   <label>Payment Status</label>
                   <div class="seg">
                     <button id="statusPaidBtn" class="active-paid" type="button">Cash</button>
-                    <button id="statusPendingBtn" type="button">Udhar (Due)</button>
+                    <button id="statusPendingBtn" type="button">Udhar</button>
+                    <button id="statusSplitBtn" type="button">Split</button>
+                  </div>
+                </div>
+              </div>
+              <div class="split-box" id="splitPayBox">
+                <div class="split-head">
+                  <span>Split Payment (Cash + UPI + Udhar)</span>
+                  <span id="splitMatchBadge" class="tag tag-paid num">Matched</span>
+                </div>
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="splitCashInput">Cash (₹)</label>
+                    <input id="splitCashInput" type="number" min="0" step="1" placeholder="300" class="num" style="height:34px;background:#fff;" />
+                  </div>
+                  <div class="field">
+                    <label for="splitUpiInput">UPI (₹)</label>
+                    <input id="splitUpiInput" type="number" min="0" step="1" placeholder="220" class="num" style="height:34px;background:#fff;" />
+                  </div>
+                  <div class="field">
+                    <label for="splitUdharInput">Udhar (₹)</label>
+                    <input id="splitUdharInput" type="number" min="0" step="1" placeholder="20" class="num" style="height:34px;background:#fff;" />
                   </div>
                 </div>
               </div>
@@ -1322,15 +1806,21 @@
                   <span>Total</span>
                   <span id="rcTotal">₹0.00</span>
                 </div>
+                <div id="rcSplitStrip" class="rc-split-strip" style="display:none;">
+                  <div><span>Cash</span><strong id="rcSplitCash" style="color:var(--paid);">₹0</strong></div>
+                  <div><span>UPI</span><strong id="rcSplitUpi" style="color:var(--accent);">₹0</strong></div>
+                  <div><span>Udhar</span><strong id="rcSplitUdhar" style="color:var(--due);">₹0</strong></div>
+                </div>
               </div>
 
               <!-- Pro UPI QR -->
               <div id="rcQrBox" class="rc-qr" style="display:none;">
-                <canvas id="upiQrCanvas" width="68" height="68"></canvas>
+                <canvas id="upiQrCanvas" width="220" height="220" style="width:86px;height:86px;image-rendering:pixelated;"></canvas>
                 <div style="min-width:0;">
-                  <div style="font-weight:700;font-size:12px;color:#0f172a;">Scan to pay via UPI</div>
+                  <div style="font-weight:700;font-size:12px;color:#0f172a;">Scan &amp; Pay Exact Amount</div>
                   <div id="rcUpiText" class="mono" style="font-size:10.5px;color:#475467;word-break:break-all;margin-top:2px;"></div>
-                  <div style="font-size:10px;color:#667085;margin-top:2px;">Demo QR pattern • GPay / PhonePe</div>
+                  <div id="rcQrAmtText" style="font-size:11px;font-weight:700;color:#067647;margin-top:2px;"></div>
+                  <div style="font-size:10px;color:#667085;margin-top:1px;">GPay • PhonePe • Paytm • BHIM</div>
                 </div>
               </div>
 
@@ -1398,13 +1888,14 @@
         <div class="panel-body">
           <div class="grid-2">
             <div class="field">
-              <label for="stkBarcode">Barcode Number</label>
+              <label for="stkBarcode">Barcode Number (Auto-fills Name &amp; Rate)</label>
               <div style="display:flex;gap:6px;">
                 <input id="stkBarcode" type="text" inputmode="numeric" class="mono" placeholder="8901058851234" />
                 <button id="stkScanBtn" class="btn btn-dark" type="button" title="Scan barcode">
                   <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
                 </button>
               </div>
+              <div id="stkLookupHint" style="font-size:11px;color:var(--accent);margin-top:4px;min-height:15px;"></div>
             </div>
             <div class="field">
               <label for="stkName">Product Name</label>
@@ -1424,23 +1915,58 @@
               </select>
             </div>
             <div class="field">
-              <label for="stkRate">Selling Rate (₹)</label>
-              <input id="stkRate" type="number" min="0" step="0.5" placeholder="14.00" class="num" />
+              <label for="stkRate">Old / Current Rate (₹)</label>
+              <input id="stkRate" type="number" min="0" step="0.5" placeholder="42.00" class="num" />
             </div>
             <div class="field">
-              <label for="stkQty">Stock Qty</label>
-              <input id="stkQty" type="number" min="0" step="1" value="10" class="num" />
+              <label for="stkQty">Old / Current Qty</label>
+              <input id="stkQty" type="number" min="0" step="0.1" value="10" class="num" />
             </div>
           </div>
-          <div class="grid-2" style="margin-top:10px;align-items:end;">
+          <div class="grid-3" style="margin-top:10px;align-items:end;">
             <div class="field">
-              <label for="stkLow">Low Stock Alert At (≤ Qty)</label>
+              <label for="stkNewRate">New Batch Rate (₹) <span style="font-weight:400;color:var(--muted);">opt.</span></label>
+              <input id="stkNewRate" type="number" min="0" step="0.5" placeholder="e.g. 48" class="num" />
+            </div>
+            <div class="field">
+              <label for="stkNewQty">New Batch Qty <span style="font-weight:400;color:var(--muted);">opt.</span></label>
+              <input id="stkNewQty" type="number" min="0" step="0.1" value="0" class="num" />
+            </div>
+            <div class="field">
+              <label for="stkLow">Low Stock Alert (≤)</label>
               <input id="stkLow" type="number" min="1" step="1" value="5" class="num" />
             </div>
-            <button id="saveStockBtn" class="btn btn-primary btn-block" type="button">
+          </div>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span style="font-size:11.5px;color:var(--muted);">New Batch Rate applies automatically after Old Qty sells out. Split pricing appears on the bill when a sale crosses both batches.</span>
+            <button id="saveStockBtn" class="btn btn-primary" type="button" style="min-width:150px;">
               Save Product
             </button>
           </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Barcode Label Maker (Printable Stickers)</h2>
+          <span class="tag tag-accent">Code 128</span>
+        </div>
+        <div class="panel-body">
+          <div class="grid-3">
+            <div class="field">
+              <label for="lblProdSelect">Select Product</label>
+              <select id="lblProdSelect"></select>
+            </div>
+            <div class="field">
+              <label for="lblCount">Stickers (Qty)</label>
+              <input id="lblCount" type="number" min="1" max="60" value="6" class="num" />
+            </div>
+            <div class="field" style="display:flex;align-items:end;gap:6px;">
+              <button id="lblPreviewBtn" class="btn btn-outline" type="button" style="flex:1;">Preview</button>
+              <button id="lblPrintBtn" class="btn btn-dark" type="button" style="flex:1;">Print Labels</button>
+            </div>
+          </div>
+          <div id="lblPreviewGrid" class="label-preview-grid"></div>
         </div>
       </div>
 
@@ -1478,8 +2004,9 @@
           <div class="kpi-val" id="kpiTotal">₹0</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label" style="color:var(--paid);">Cash (Collected)</div>
+          <div class="kpi-label" style="color:var(--paid);">Collected (Cash+UPI)</div>
           <div class="kpi-val" id="kpiPaid" style="color:var(--paid);">₹0</div>
+          <div id="kpiPaidBreak" style="font-size:10px;color:var(--muted);margin-top:2px;" class="num">Cash ₹0 • UPI ₹0</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label" style="color:var(--due);">Udhar (Pending)</div>
@@ -1494,6 +2021,7 @@
             <button class="btn btn-xs btn-dark filter-btn" data-filter="all" type="button">All</button>
             <button class="btn btn-xs btn-outline filter-btn" data-filter="paid" type="button">Cash</button>
             <button class="btn btn-xs btn-outline filter-btn" data-filter="pending" type="button">Udhar</button>
+            <button class="btn btn-xs btn-outline filter-btn" data-filter="split" type="button">Split</button>
           </div>
         </div>
         <div class="table-scroll">
@@ -1515,7 +2043,7 @@
 
     <!-- TAB 4: SHOP & PRO -->
     <section id="view-pro" class="view">
-      <div class="preview-bar">
+      <div class="preview-bar" id="demoPreviewBar" style="display:none;">
         <div>
           <strong style="font-size:13.5px;">Preview Mode</strong>
           <div style="font-size:12px;color:var(--muted);">Compare Free watermark receipt vs Pro branded receipt instantly.</div>
@@ -1523,26 +2051,90 @@
         <button id="demoToggleBtn" class="btn btn-sm btn-dark" type="button">Switch to Pro Preview</button>
       </div>
 
+      <!-- Waiting for Approval Status Banner -->
+      <div id="waitingApprovalBanner" class="approval-banner">
+        <div>
+          <strong style="font-size:13.5px;">Waiting for Approval</strong>
+          <div id="waitingApprovalText" style="font-size:12px;margin-top:2px;">Your payment request is pending Admin approval.</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="waAdminPingBtn" class="btn btn-xs btn-wa" type="button">Ping Admin on WhatsApp</button>
+          <button id="cancelReqBtn" class="btn btn-xs btn-outline" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <!-- 3-Tier Subscription Plans (1 Month / 3 Months / 1 Year) -->
       <div class="plan-grid">
         <div class="plan-box">
-          <span class="tag">Free</span>
-          <div class="plan-price">₹0 <span>/ forever</span></div>
-          <ul class="plan-list">
-            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Offline billing &amp; barcode lookup</li>
-            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> WhatsApp share &amp; print receipt</li>
-            <li><svg class="ico ico-sm" style="color:var(--muted);" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg> Includes "Powered by KiranaBill" footer</li>
-            <li><svg class="ico ico-sm" style="color:var(--muted);" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg> Up to 15 saved bills</li>
+          <span class="tag">1 Month</span>
+          <div class="plan-price"><span style="font-size:22px;font-weight:800;color:var(--ink);" id="price1M">₹99</span> <span>/ 30 days</span></div>
+          <ul class="plan-list" style="margin-bottom:12px;">
+            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> No watermark + Logo</li>
+            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Real UPI QR on bills</li>
+            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Unlimited bills</li>
           </ul>
+          <button class="btn btn-outline btn-block btn-sm select-plan-btn" data-plan="1m" type="button">Select &amp; Pay</button>
         </div>
+
         <div class="plan-box featured">
-          <span class="tag tag-accent">Shop Owner Pro</span>
-          <div class="plan-price">₹399 <span>/ year</span></div>
-          <ul class="plan-list">
-            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> <strong>No watermark</strong> — pure shop branding</li>
-            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Custom logo, address &amp; phone</li>
-            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> UPI QR block directly on bill</li>
-            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Unlimited saved bills</li>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="tag tag-accent">3 Months</span>
+            <span class="tag tag-paid">Popular</span>
+          </div>
+          <div class="plan-price"><span style="font-size:22px;font-weight:800;color:var(--ink);" id="price3M">₹249</span> <span>/ 92 days</span></div>
+          <ul class="plan-list" style="margin-bottom:12px;">
+            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Everything in Pro</li>
+            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save ₹48 vs monthly</li>
+            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> A4 Landscape + Labels</li>
           </ul>
+          <button class="btn btn-dark btn-block btn-sm select-plan-btn" data-plan="3m" type="button">Select &amp; Pay</button>
+        </div>
+
+        <div class="plan-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="tag">1 Year</span>
+            <span class="tag tag-warn">Best Value</span>
+          </div>
+          <div class="plan-price"><span style="font-size:22px;font-weight:800;color:var(--ink);" id="price1Y">₹599</span> <span>/ 365 days</span></div>
+          <ul class="plan-list" style="margin-bottom:12px;">
+            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Full year Pro access</li>
+            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Priority WhatsApp support</li>
+            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save ₹589 vs monthly</li>
+          </ul>
+          <button class="btn btn-primary btn-block btn-sm select-plan-btn" data-plan="1y" type="button">Select &amp; Pay</button>
+        </div>
+      </div>
+
+      <!-- Subscription Payment QR Box -->
+      <div id="subPayBox" class="sub-pay-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:14px;" id="subPayTitle">Pay for 3 Months Pro — ₹249</strong>
+          <button id="closeSubPayBtn" class="btn btn-xs btn-outline" type="button">Close</button>
+        </div>
+        <div class="sub-pay-flex">
+          <div class="sub-qr-frame">
+            <div id="subPayQrSvg"></div>
+            <div class="mono" id="subPayUpiLbl" style="font-size:10px;color:#334155;margin-top:4px;"></div>
+            <div style="font-size:11px;font-weight:800;color:var(--paid);" id="subPayAmtLbl">₹249.00</div>
+          </div>
+          <div style="flex:1;min-width:210px;">
+            <div style="font-size:12px;color:var(--ink-2);margin-bottom:8px;">
+              Scan this UPI QR with GPay, PhonePe, or Paytm to pay the exact subscription amount. After paying, submit below for Admin approval.
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="subPhoneInput">Your Mobile (10 Digit)</label>
+                <input id="subPhoneInput" type="tel" maxlength="10" inputmode="numeric" placeholder="9876543210" style="background:#fff;" />
+              </div>
+              <div class="field">
+                <label for="subUtrInput">UTR / Last 4 Digits (Opt.)</label>
+                <input id="subUtrInput" type="text" class="mono" placeholder="e.g. 4821" style="background:#fff;" />
+              </div>
+            </div>
+            <button id="submitSubReqBtn" class="btn btn-primary btn-block" type="button" style="margin-top:10px;">
+              I Have Paid — Submit for Approval
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1568,6 +2160,10 @@
             <div class="field">
               <label for="shopUpiInput">Shop UPI ID</label>
               <input id="shopUpiInput" type="text" class="mono" placeholder="shopname@okaxis" />
+            </div>
+            <div class="field">
+              <label for="shopGstInput">GSTIN (Optional)</label>
+              <input id="shopGstInput" type="text" class="mono" maxlength="15" placeholder="24ABCDE1234F1Z5" style="text-transform:uppercase;" />
             </div>
           </div>
           <div class="grid-2" style="margin-top:10px;">
@@ -1606,8 +2202,8 @@
               <span style="font-size:10.5px;opacity:0.85;font-weight:500;">Standard POS</span>
             </button>
             <button class="btn btn-outline print-opt-btn" data-psize="a4" type="button" style="height:auto;padding:10px;flex-direction:column;gap:2px;">
-              <strong>A4 (2 Copy)</strong>
-              <span style="font-size:10.5px;color:var(--muted);font-weight:500;">Customer + Store</span>
+              <strong>A4 Landscape</strong>
+              <span style="font-size:10.5px;color:var(--muted);font-weight:500;">Side-by-Side 2 Copy</span>
             </button>
           </div>
         </div>
@@ -1655,33 +2251,162 @@
             Activate Pro Offline
           </button>
 
-          <details class="admin-box">
-            <summary>Owner Key Generator (Demo PIN: 1234)</summary>
-            <div style="margin-top:10px;">
+          <details class="admin-box" id="adminPanelDetails" style="display:none;">
+            <summary>Owner Admin Console — Unlocked</summary>
+            <div style="margin-top:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:8px 10px;background:var(--paid-bg);border:1px solid var(--paid-border);border-radius:8px;font-size:12px;color:var(--paid);">
+                <span><strong>Admin Session Active</strong> — Hidden from customers</span>
+                <button id="admLockBtn" class="btn btn-xs btn-outline" type="button">Lock &amp; Hide</button>
+              </div>
               <div class="grid-2">
                 <div class="field">
-                  <label for="admPin">Admin PIN</label>
-                  <input id="admPin" type="password" value="1234" />
+                  <label for="admUpiId">Admin UPI ID (for Subscription QR)</label>
+                  <input id="admUpiId" type="text" class="mono" placeholder="owner@okaxis" />
                 </div>
                 <div class="field">
-                  <label for="admDays">Duration</label>
-                  <select id="admDays">
-                    <option value="30">30 Days (Monthly)</option>
-                    <option value="92">92 Days (Quarterly)</option>
-                    <option value="365" selected>365 Days (Yearly)</option>
-                  </select>
+                  <label for="admCredMobile">Admin Login Mobile</label>
+                  <input id="admCredMobile" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit mobile" />
                 </div>
               </div>
-              <div class="field" style="margin-top:8px;">
-                <label for="admPhone">Customer Mobile</label>
-                <input id="admPhone" type="tel" maxlength="10" inputmode="numeric" placeholder="9876543210" />
+              <div class="grid-2" style="margin-top:8px;align-items:end;">
+                <div class="field">
+                  <label for="admCredCode">Admin Unique Code / UTR Key</label>
+                  <input id="admCredCode" type="text" class="mono" placeholder="KB-8492-ZALA" />
+                </div>
+                <button id="admSaveCredBtn" class="btn btn-outline btn-sm" type="button">Update Login Code</button>
               </div>
-              <button id="genKeyBtn" class="btn btn-outline btn-block" type="button" style="margin-top:10px;">
-                Generate Key
+
+              <div class="grid-3" style="margin-top:10px;">
+                <div class="field">
+                  <label for="admPrice1M">1 Month (₹)</label>
+                  <input id="admPrice1M" type="number" min="1" class="num" value="99" />
+                </div>
+                <div class="field">
+                  <label for="admPrice3M">3 Months (₹)</label>
+                  <input id="admPrice3M" type="number" min="1" class="num" value="249" />
+                </div>
+                <div class="field">
+                  <label for="admPrice1Y">1 Year (₹)</label>
+                  <input id="admPrice1Y" type="number" min="1" class="num" value="599" />
+                </div>
+              </div>
+              <button id="admSavePlansBtn" class="btn btn-primary btn-sm" type="button" style="margin-top:8px;">
+                Save Plan Prices &amp; Admin UPI
               </button>
-              <div id="genKeyOutput" style="display:none;margin-top:10px;padding:10px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;text-align:center;">
-                <div style="font-size:11px;color:var(--muted);">Issued Offline Key</div>
-                <strong id="genKeyText" class="mono" style="font-size:15px;letter-spacing:0.06em;color:var(--ink);"></strong>
+
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <strong style="font-size:12.5px;">Pending Approval Requests</strong>
+                  <span class="tag tag-warn" id="admPendingCount">0 pending</span>
+                </div>
+                <div id="admRequestsList"></div>
+              </div>
+
+              <!-- MAINTENANCE MODE -->
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <strong style="font-size:12.5px;">Maintenance Mode (Full Screen)</strong>
+                  <span class="tag" id="admMaintStatus">OFF</span>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="admMaintMins">Duration (Minutes)</label>
+                    <input id="admMaintMins" type="number" min="1" max="1440" value="60" class="num" />
+                  </div>
+                  <div class="field">
+                    <label for="admMaintMsg">Maintenance Message</label>
+                    <input id="admMaintMsg" type="text" value="We are fixing a technical update. Back shortly!" />
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:8px;">
+                  <button id="admStartMaintBtn" class="btn btn-sm btn-dark" type="button" style="flex:1;">Start Maintenance</button>
+                  <button id="admStopMaintBtn" class="btn btn-sm btn-outline" type="button" style="flex:1;">Turn OFF</button>
+                </div>
+              </div>
+
+              <!-- BROADCAST NOTIFICATION -->
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                <strong style="font-size:12.5px;display:block;margin-bottom:8px;">Send Store Owner Notification</strong>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="admNotifTitle">Title</label>
+                    <input id="admNotifTitle" type="text" placeholder="e.g. App Update v11" />
+                  </div>
+                  <div class="field">
+                    <label for="admNotifType">Type</label>
+                    <select id="admNotifType">
+                      <option value="info">Info</option>
+                      <option value="update">Update</option>
+                      <option value="offer">Offer</option>
+                      <option value="alert">Urgent Alert</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field" style="margin-top:8px;">
+                  <label for="admNotifBody">Message</label>
+                  <input id="admNotifBody" type="text" placeholder="Write message for store owners..." />
+                </div>
+                <div style="display:flex;gap:8px;margin-top:8px;">
+                  <button id="admSendNotifBtn" class="btn btn-sm btn-primary" type="button" style="flex:1;">Send Notification</button>
+                  <button id="admClearNotifBtn" class="btn btn-sm btn-outline" type="button">Clear</button>
+                </div>
+              </div>
+
+              <!-- CLOUD LIVE SYNC (FIREBASE RTDB) -->
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong style="font-size:12.5px;">Cloud Live Sync (All Mobiles)</strong>
+                  <span class="tag" id="admFbStatus">Offline Local</span>
+                </div>
+                <p style="margin:0 0 8px;font-size:11.5px;color:var(--muted);">
+                  Connect your Firebase Realtime Database URL to broadcast notifications, maintenance mode, expiry dates &amp; approvals live to every store owner's phone.
+                </p>
+                <div class="field" style="margin-bottom:8px;">
+                  <label for="admFbUrl">Firebase RTDB URL</label>
+                  <input id="admFbUrl" type="url" class="mono" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" />
+                </div>
+                <div class="field" style="margin-bottom:8px;">
+                  <label for="admFbAuth">Database Auth / Secret (Optional)</label>
+                  <input id="admFbAuth" type="password" class="mono" placeholder="Leave blank if open rules" />
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button id="admFbSaveBtn" class="btn btn-sm btn-primary" type="button" style="flex:1;">Save &amp; Sync Live</button>
+                  <button id="admFbPullBtn" class="btn btn-sm btn-outline" type="button">Test / Pull</button>
+                </div>
+              </div>
+
+              <!-- STORE EXPIRY DATE MANAGER -->
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <strong style="font-size:12.5px;">Store Expiry Date Manager</strong>
+                  <span class="tag" id="admStoreCount">0 stores</span>
+                </div>
+                <div id="admStoresList"></div>
+              </div>
+
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                <strong style="font-size:12.5px;display:block;margin-bottom:8px;">Generate Offline License Key</strong>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="admPhone">Customer Mobile</label>
+                    <input id="admPhone" type="tel" maxlength="10" inputmode="numeric" placeholder="9876543210" />
+                  </div>
+                  <div class="field">
+                    <label for="admDays">Duration</label>
+                    <select id="admDays">
+                      <option value="30">30 Days (1 Month)</option>
+                      <option value="92">92 Days (3 Months)</option>
+                      <option value="365" selected>365 Days (1 Year)</option>
+                    </select>
+                  </div>
+                </div>
+                <button id="genKeyBtn" class="btn btn-outline btn-block" type="button" style="margin-top:8px;">
+                  Generate Key
+                </button>
+                <div id="genKeyOutput" style="display:none;margin-top:10px;padding:10px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;text-align:center;">
+                  <div style="font-size:11px;color:var(--muted);">Issued Offline Key</div>
+                  <strong id="genKeyText" class="mono" style="font-size:15px;letter-spacing:0.06em;color:var(--ink);"></strong>
+                </div>
               </div>
             </div>
           </details>
@@ -1692,6 +2417,7 @@
 
   <!-- A4 Dual Copy Print Sheet (Customer Copy + Store Copy) -->
   <div id="a4PrintSheet"></div>
+  <div id="labelPrintSheet"></div>
 
   <!-- Camera Barcode Modal -->
   <div id="scanModal" class="modal-bg" role="dialog" aria-modal="true">
@@ -1715,6 +2441,51 @@
     </div>
   </div>
 
+  <!-- Full-Screen Maintenance Overlay -->
+  <div id="maintOverlay" class="maint-overlay" role="alertdialog" aria-modal="true">
+    <div class="maint-card">
+      <div style="width:52px;height:52px;margin:0 auto 12px;border-radius:14px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);display:grid;place-items:center;color:#38bdf8;">
+        <svg style="width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <h2 id="maintTitleTap" style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.02em;cursor:pointer;user-select:none;">Scheduled Maintenance</h2>
+      <p id="maintOverlayMsg" style="margin:8px 0 0;font-size:13.5px;color:#cbd5e1;">We are fixing a technical update. Back shortly!</p>
+      <div id="maintTimerDisplay" class="maint-timer">00:59:59</div>
+      <div style="font-size:11.5px;color:#94a3b8;" id="maintUntilLabel">Estimated time remaining</div>
+
+      <div id="maintUnlockWrap" class="maint-unlock" style="display:none;">
+        <div style="display:grid;gap:6px;max-width:260px;margin:0 auto;">
+          <input id="maintUnlockMobile" type="tel" maxlength="10" inputmode="numeric" placeholder="Admin Mobile" style="height:34px;background:#0f172a;border-color:#475569;color:#fff;text-align:center;" />
+          <input id="maintUnlockCode" type="password" placeholder="Unique Admin Code" style="height:34px;background:#0f172a;border-color:#475569;color:#fff;text-align:center;" />
+          <button id="maintUnlockBtn" class="btn btn-sm btn-primary" type="button">Verify &amp; Unlock</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Admin Login Modal -->
+  <div id="adminLoginModal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h3 class="panel-title">Admin Verification</h3>
+        <button id="closeAdminLoginBtn" class="btn btn-xs btn-outline" type="button">Close</button>
+      </div>
+      <div style="padding:14px;">
+        <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+          Enter your registered Admin Mobile Number and unique access code to open the hidden Admin Console.
+        </p>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="admLoginMobile">Admin Mobile Number</label>
+          <input id="admLoginMobile" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit mobile" />
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="admLoginCode">Unique Admin Code / UTR Key</label>
+          <input id="admLoginCode" type="password" class="mono" placeholder="KB-XXXX-XXXX" />
+        </div>
+        <button id="admLoginSubmitBtn" class="btn btn-dark btn-block" type="button">Unlock Admin Console</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
@@ -1734,13 +2505,38 @@
 
     const SECRET_SALT = "KIRANABILL_2026_GUJ";
 
+    const BARCODE_DIRECTORY = {
+      "8901262010016": { name: "Amul Gold 500ml", unit: "pack", rate: 33 },
+      "8901262010023": { name: "Amul Taaza 500ml", unit: "pack", rate: 27 },
+      "8901058851234": { name: "Maggi Noodles 70g", unit: "pack", rate: 14 },
+      "8901058851241": { name: "Maggi Masala 140g", unit: "pack", rate: 28 },
+      "8901030865214": { name: "Parle-G Biscuit 80g", unit: "pack", rate: 10 },
+      "8901063151017": { name: "Tata Salt 1kg", unit: "kg", rate: 28 },
+      "8901063151099": { name: "Sugar (Chini)", unit: "kg", rate: 42 },
+      "8901030704017": { name: "Lifebuoy Soap 125g", unit: "pcs", rate: 35 },
+      "8901491101837": { name: "Kurkure Masala 90g", unit: "pack", rate: 20 },
+      "8901719110015": { name: "Balaji Wafers Salted", unit: "pack", rate: 10 },
+      "8901314010520": { name: "Colgate Strong Teeth 100g", unit: "pcs", rate: 62 },
+      "8901030789113": { name: "Surf Excel Easy Wash 500g", unit: "pack", rate: 72 },
+      "8906007281010": { name: "Fortune Sunlite Oil 1L", unit: "L", rate: 145 },
+      "8901063012011": { name: "Britannia Good Day 60g", unit: "pack", rate: 10 },
+      "8901491100014": { name: "Lays Classic Salted", unit: "pack", rate: 20 },
+      "8901030612015": { name: "Lux Soap 100g", unit: "pcs", rate: 38 },
+      "8901725181113": { name: "Aashirvaad Atta 5kg", unit: "pack", rate: 235 },
+      "8901058847503": { name: "Nescafe Classic 25g", unit: "pack", rate: 95 },
+      "8901030718014": { name: "Vim Dishwash Bar 200g", unit: "pcs", rate: 25 },
+      "8901030691010": { name: "Clinic Plus Shampoo 175ml", unit: "pcs", rate: 98 },
+      "8901063161016": { name: "Tata Tea Gold 250g", unit: "pack", rate: 155 }
+    };
+
     const DEFAULT_CATALOG = [
-      { barcode: "8901262010016", name: "Amul Gold 500ml", unit: "pack", rate: 33, qty: 4, lowAlert: 6 },
-      { barcode: "8901058851234", name: "Maggi Noodles 70g", unit: "pack", rate: 14, qty: 18, lowAlert: 5 },
-      { barcode: "8901030865214", name: "Parle-G Biscuit", unit: "pack", rate: 10, qty: 0, lowAlert: 8 },
-      { barcode: "8901063151017", name: "Tata Salt 1kg", unit: "kg", rate: 28, qty: 12, lowAlert: 4 },
-      { barcode: "8901030704017", name: "Lifebuoy Soap", unit: "pcs", rate: 35, qty: 3, lowAlert: 5 },
-      { barcode: "8901491101837", name: "Kurkure Masala", unit: "pack", rate: 20, qty: 15, lowAlert: 5 }
+      { barcode: "8901063151099", name: "Sugar (Chini)", unit: "kg", rate: 42, qty: 2, newRate: 48, newQty: 10, lowAlert: 5 },
+      { barcode: "8901262010016", name: "Amul Gold 500ml", unit: "pack", rate: 33, qty: 4, newRate: 0, newQty: 0, lowAlert: 6 },
+      { barcode: "8901058851234", name: "Maggi Noodles 70g", unit: "pack", rate: 14, qty: 18, newRate: 15, newQty: 20, lowAlert: 5 },
+      { barcode: "8901030865214", name: "Parle-G Biscuit", unit: "pack", rate: 10, qty: 0, newRate: 0, newQty: 0, lowAlert: 8 },
+      { barcode: "8901063151017", name: "Tata Salt 1kg", unit: "kg", rate: 28, qty: 12, newRate: 0, newQty: 0, lowAlert: 4 },
+      { barcode: "8901030704017", name: "Lifebuoy Soap", unit: "pcs", rate: 35, qty: 3, newRate: 0, newQty: 0, lowAlert: 5 },
+      { barcode: "8901491101837", name: "Kurkure Masala", unit: "pack", rate: 20, qty: 15, newRate: 0, newQty: 0, lowAlert: 5 }
     ];
 
     const QUICK_ITEMS = [
@@ -1755,13 +2551,15 @@
     const state = {
       billNo: Store.get("kb_bill_no", 1001),
       items: Store.get("kb_draft_items", [
-        { id: "d1", name: "Amul Gold 500ml", barcode: "8901262010016", qty: 2, unit: "pack", rate: 33 },
-        { id: "d2", name: "Tata Salt 1kg", barcode: "8901063151017", qty: 1, unit: "kg", rate: 28 }
+        { id: "d1", name: "Sugar (Chini)", barcode: "8901063151099", qty: 5, unit: "kg", rate: 42, priceMode: "fifo" },
+        { id: "d2", name: "Tata Salt 1kg", barcode: "8901063151017", qty: 1, unit: "kg", rate: 28, priceMode: "fifo" }
       ]),
       status: "paid",
       catalog: Store.get("kb_catalog", DEFAULT_CATALOG).map(p => ({
         ...p,
         qty: p.qty !== undefined ? Number(p.qty) : 10,
+        newRate: p.newRate !== undefined ? Number(p.newRate) : 0,
+        newQty: p.newQty !== undefined ? Number(p.newQty) : 0,
         lowAlert: p.lowAlert !== undefined ? Number(p.lowAlert) : 5
       })),
       stockFilter: "all",
@@ -1772,16 +2570,158 @@
         phone: "9876543210",
         addr: "Main Bazaar, Rajkot",
         upi: "shreejistore@okaxis",
+        gstin: "",
         logoData: "",
         printSize: "80mm",
         footerNote: "Goods once sold will not be returned.",
         ...(Store.get("kb_shop", {}) || {})
       },
       proExpiresAt: Number(Store.get("kb_pro_expires", 0)) || 0,
-      demoPro: Boolean(Store.get("kb_demo_pro", false))
+      demoPro: Boolean(Store.get("kb_demo_pro", false)),
+      subConfig: {
+        adminUpi: "zalasb007@okaxis",
+        adminPhone: "",
+        p1m: 99,
+        p3m: 249,
+        p1y: 599,
+        ...(Store.get("kb_sub_config", {}) || {})
+      },
+      subRequests: Store.get("kb_sub_requests", []),
+      selectedPlan: null,
+      maint: Store.get("kb_maint", { active: false, until: 0, msg: "We are fixing a technical update. Back shortly!" }),
+      notif: Store.get("kb_notif", null),
+      notifDismissedId: Store.get("kb_notif_dismissed", ""),
+      fbCfg: {
+        url: "",
+        auth: "",
+        ...(Store.get("kb_fb_cfg", {}) || {})
+      },
+      adminUnlocked: false,
+      adminCreds: {
+        mobile: "9876543210",
+        code: "KB-8492-ZALA",
+        ...(Store.get("kb_admin_creds", {}) || {})
+      },
+      stores: Store.get("kb_stores", [
+        { id: "st1", name: "Shreeji General Store", phone: "9876543210", plan: "1 Year", expiresAt: Date.now() + 180 * 86400000 },
+        { id: "st2", name: "Patel Provision Store", phone: "9825012345", plan: "3 Months", expiresAt: Date.now() + 25 * 86400000 },
+        { id: "st3", name: "Ganesh Kirana Mart", phone: "9909054321", plan: "1 Month", expiresAt: Date.now() - 3 * 86400000 }
+      ])
     };
 
-    const isPro = () => state.demoPro || Date.now() < state.proExpiresAt;
+    // Optional: Paste your Firebase Realtime Database URL here so every GitHub Pages user syncs automatically
+    const DEFAULT_FIREBASE_URL = "https://study-now-gujarati-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    function getFbBase() {
+      const raw = (state.fbCfg && state.fbCfg.url) || DEFAULT_FIREBASE_URL || "";
+      return raw.trim().replace(/\/+$/, "");
+    }
+    function fbEndpoint(path) {
+      const base = getFbBase();
+      if (!base) return "";
+      const auth = (state.fbCfg && state.fbCfg.auth ? state.fbCfg.auth.trim() : "");
+      return `${base}/kiranabill/${path}.json${auth ? "?auth=" + encodeURIComponent(auth) : ""}`;
+    }
+    function setFbBadge(text, ok) {
+      const el = document.getElementById("admFbStatus");
+      if (!el) return;
+      el.textContent = text;
+      el.style.background = ok === true ? "#dcfce7" : (ok === false ? "#fee2e2" : "");
+      el.style.color = ok === true ? "#166534" : (ok === false ? "#991b1b" : "");
+    }
+    async function fbWrite(path, data, method = "PUT") {
+      const url = fbEndpoint(path);
+      if (!url) return false;
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setFbBadge("Cloud Live", true);
+        return true;
+      } catch (e) {
+        setFbBadge("Sync Error", false);
+        return false;
+      }
+    }
+    async function fbRead(path) {
+      const url = fbEndpoint(path);
+      if (!url) return undefined;
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setFbBadge("Cloud Live", true);
+        return await res.json();
+      } catch (e) {
+        setFbBadge("Sync Error", false);
+        return undefined;
+      }
+    }
+    async function syncFromCloud(showToast) {
+      if (!getFbBase()) {
+        setFbBadge("Offline Local", null);
+        if (showToast) toast("Enter Firebase RTDB URL first");
+        return false;
+      }
+      const data = await fbRead("");
+      if (data === undefined) {
+        if (showToast) toast("Cloud sync failed — check URL/rules");
+        return false;
+      }
+      if (data && typeof data === "object") {
+        // Notification broadcast
+        if ("notif" in data) {
+          state.notif = data.notif || null;
+          Store.set("kb_notif", state.notif);
+          renderNotifBar();
+        }
+        // Maintenance mode
+        if (data.maint && typeof data.maint === "object") {
+          state.maint = data.maint;
+          Store.set("kb_maint", state.maint);
+          renderMaintenance();
+        }
+        // Subscription plan config
+        if (data.subConfig && typeof data.subConfig === "object") {
+          state.subConfig = { ...state.subConfig, ...data.subConfig };
+          Store.set("kb_sub_config", state.subConfig);
+        }
+        // Pending / processed requests map
+        if (data.subRequests && typeof data.subRequests === "object") {
+          const arr = Object.values(data.subRequests).filter(x => x && x.id).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          state.subRequests = arr;
+          Store.set("kb_sub_requests", state.subRequests);
+        }
+        // Stores map
+        if (data.stores && typeof data.stores === "object") {
+          const arr = Object.values(data.stores).filter(x => x && x.phone);
+          if (arr.length) {
+            state.stores = arr;
+            Store.set("kb_stores", state.stores);
+          }
+          // Auto-sync this store owner's Pro expiry if their mobile matches
+          const myPhone = String(state.shop.phone || "").replace(/\D/g, "");
+          if (myPhone.length === 10 && data.stores[myPhone] && data.stores[myPhone].expiresAt) {
+            const cloudExp = Number(data.stores[myPhone].expiresAt) || 0;
+            if (cloudExp !== state.proExpiresAt) {
+              state.proExpiresAt = cloudExp;
+              state.demoPro = false;
+              Store.set("kb_pro_expires", state.proExpiresAt);
+              Store.set("kb_demo_pro", false);
+              renderBill();
+            }
+          }
+        }
+        renderSubPlansAndAdmin();
+        if (typeof renderAdminStores === "function") renderAdminStores();
+      }
+      if (showToast) toast("Synced live from Firebase!");
+      return true;
+    }
+
+        const isPro = () => state.demoPro || Date.now() < state.proExpiresAt;
     const fmtINR = (n) => "₹" + (Number(n) || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmtShort = (n) => "₹" + (Number(n) || 0).toLocaleString("en-IN", { maximumFractionDigits: 0 });
     const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1821,41 +2761,364 @@
       return { ok: true, expiresAt: exp };
     }
 
-    function drawUpiQr(canvas, text) {
-      const ctx = canvas.getContext("2d");
-      const size = canvas.width;
-      const modules = 21;
-      const cell = size / modules;
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, size, size);
-      ctx.fillStyle = "#0f172a";
+    // Verified ISO/IEC 18004 Offline QR Code Generator (Byte mode, EC Level L, Versions 1-8)
+    const QR_V_INFO = [
+      null,
+      { tot: 26, ec: 7, b1: 1, d1: 19, b2: 0, d2: 0, al: [] },
+      { tot: 44, ec: 10, b1: 1, d1: 34, b2: 0, d2: 0, al: [6, 18] },
+      { tot: 70, ec: 15, b1: 1, d1: 55, b2: 0, d2: 0, al: [6, 22] },
+      { tot: 100, ec: 20, b1: 1, d1: 80, b2: 0, d2: 0, al: [6, 26] },
+      { tot: 134, ec: 26, b1: 1, d1: 108, b2: 0, d2: 0, al: [6, 30] },
+      { tot: 172, ec: 18, b1: 2, d1: 68, b2: 0, d2: 0, al: [6, 34] },
+      { tot: 196, ec: 20, b1: 2, d1: 78, b2: 0, d2: 0, al: [6, 22, 38] },
+      { tot: 242, ec: 24, b1: 2, d1: 97, b2: 0, d2: 0, al: [6, 24, 42] }
+    ];
+    const GF_EXP = new Uint8Array(512), GF_LOG = new Uint8Array(256);
+    (() => {
+      let x = 1;
+      for (let i = 0; i < 255; i++) { GF_EXP[i] = x; GF_LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+      for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+    })();
+    const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+    function rsPoly(deg) {
+      let p = [1];
+      for (let i = 0; i < deg; i++) {
+        const r = new Array(p.length + 1).fill(0);
+        for (let j = 0; j < p.length; j++) { r[j] ^= p[j]; r[j + 1] ^= gfMul(p[j], GF_EXP[i]); }
+        p = r;
+      }
+      return p;
+    }
+    function rsEncode(data, ecLen) {
+      const gen = rsPoly(ecLen), res = new Uint8Array(data.length + ecLen);
+      res.set(data, 0);
+      for (let i = 0; i < data.length; i++) {
+        const coef = res[i];
+        if (coef !== 0) for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef);
+      }
+      return Array.from(res.slice(data.length));
+    }
+    function qrUtf8(str) {
+      if (typeof TextEncoder !== "undefined") return Array.from(new TextEncoder().encode(str));
+      const out = [];
+      for (let i = 0; i < str.length; i++) {
+        const c = str.charCodeAt(i);
+        if (c < 128) out.push(c);
+        else if (c < 2048) out.push(192 | (c >> 6), 128 | (c & 63));
+        else out.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));
+      }
+      return out;
+    }
+    function qrFmtBits(ecBits, mask) {
+      const data = ((ecBits << 3) | mask) << 10;
+      let rem = data;
+      for (let i = 14; i >= 10; i--) if ((rem >> i) & 1) rem ^= 0x537 << (i - 10);
+      return ((data | rem) ^ 0x5412);
+    }
+    function qrVerBits(v) {
+      let rem = v << 12;
+      for (let i = 17; i >= 12; i--) if ((rem >> i) & 1) rem ^= 0x1f25 << (i - 12);
+      return (v << 12) | rem;
+    }
+    function generateQrMatrix(text) {
+      const bytes = qrUtf8(text);
+      let ver = 1;
+      for (; ver <= 8; ver++) {
+        const inf = QR_V_INFO[ver];
+        if (12 + bytes.length * 8 <= (inf.b1 * inf.d1 + inf.b2 * inf.d2) * 8) break;
+      }
+      if (ver > 8) ver = 8;
+      const info = QR_V_INFO[ver], totalData = info.b1 * info.d1 + info.b2 * info.d2;
+      const bits = [];
+      const push = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+      push(0b0100, 4); push(bytes.length, 8); bytes.forEach(b => push(b, 8));
+      push(0, Math.min(4, totalData * 8 - bits.length));
+      while (bits.length % 8 !== 0) bits.push(0);
+      const cw = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; cw.push(b);
+      }
+      const pad = [0xec, 0x11]; let pi = 0;
+      while (cw.length < totalData) cw.push(pad[pi++ % 2]);
+      const dBlk = [], eBlk = []; let off = 0;
+      for (let b = 0; b < info.b1; b++) {
+        const blk = cw.slice(off, off + info.d1); off += info.d1;
+        dBlk.push(blk); eBlk.push(rsEncode(blk, info.ec));
+      }
+      const all = [];
+      for (let i = 0; i < info.d1; i++) for (let b = 0; b < dBlk.length; b++) if (i < dBlk[b].length) all.push(dBlk[b][i]);
+      for (let i = 0; i < info.ec; i++) for (let b = 0; b < eBlk.length; b++) all.push(eBlk[b][i]);
+      const stream = []; all.forEach(c => { for (let i = 7; i >= 0; i--) stream.push((c >> i) & 1); });
 
+      const size = 17 + ver * 4;
+      const mat = Array.from({ length: size }, () => Array(size).fill(null));
+      const fixed = Array.from({ length: size }, () => Array(size).fill(false));
+      const setF = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = v ? 1 : 0; fixed[r][c] = true; } };
       const finder = (r0, c0) => {
-        for (let r = 0; r < 7; r++) {
-          for (let c = 0; c < 7; c++) {
-            const border = r === 0 || r === 6 || c === 0 || c === 6;
-            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            if (border || center) ctx.fillRect((c0 + c) * cell, (r0 + r) * cell, cell, cell);
-          }
+        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+          const ok = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          setF(r0 + r, c0 + c, ok && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)));
         }
       };
-      finder(0, 0);
-      finder(0, modules - 7);
-      finder(modules - 7, 0);
+      finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+      for (let i = 8; i < size - 8; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+      const al = info.al;
+      for (let i = 0; i < al.length; i++) for (let j = 0; j < al.length; j++) {
+        if ((i === 0 && j === 0) || (i === 0 && j === al.length - 1) || (i === al.length - 1 && j === 0)) continue;
+        for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) {
+          setF(al[i] + r, al[j] + c, Math.max(Math.abs(r), Math.abs(c)) === 2 || (r === 0 && c === 0));
+        }
+      }
+      setF(4 * ver + 9, 8, 1);
+      for (let i = 0; i < 9; i++) { if (!fixed[8][i]) setF(8, i, 0); if (!fixed[i][8]) setF(i, 8, 0); }
+      for (let i = 0; i < 8; i++) { setF(8, size - 1 - i, 0); if (i < 7) setF(size - 1 - i, 8, 0); }
+      if (ver >= 7) {
+        const vb = qrVerBits(ver);
+        for (let i = 0; i < 18; i++) {
+          const bit = (vb >> i) & 1, a = Math.floor(i / 3), b = i % 3;
+          setF(size - 11 + b, a, bit); setF(a, size - 11 + b, bit);
+        }
+      }
+      let bi = 0, up = true;
+      for (let col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let i = 0; i < size; i++) {
+          const r = up ? size - 1 - i : i;
+          for (let k = 0; k < 2; k++) {
+            const c = col - k;
+            if (!fixed[r][c]) mat[r][c] = bi < stream.length ? stream[bi++] : 0;
+          }
+        }
+        up = !up;
+      }
+      const mFn = (m, r, c) => m === 0 ? (r + c) % 2 === 0 : m === 1 ? r % 2 === 0 : m === 2 ? c % 3 === 0 :
+        m === 3 ? (r + c) % 3 === 0 : m === 4 ? (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0 :
+        m === 5 ? ((r * c) % 2) + ((r * c) % 3) === 0 : m === 6 ? (((r * c) % 2) + ((r * c) % 3)) % 2 === 0 :
+        (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+      let best = null, bestScore = Infinity;
+      for (let m = 0; m < 8; m++) {
+        const t = mat.map((row, r) => row.map((v, c) => (!fixed[r][c] && mFn(m, r, c)) ? (v ^ 1) : v));
+        const fb = qrFmtBits(0b01, m);
+        for (let i = 0; i <= 5; i++) t[8][i] = (fb >> (14 - i)) & 1;
+        t[8][7] = (fb >> 8) & 1; t[8][8] = (fb >> 7) & 1; t[7][8] = (fb >> 6) & 1;
+        for (let i = 0; i <= 5; i++) t[5 - i][8] = (fb >> (5 - i)) & 1;
+        for (let i = 0; i < 8; i++) t[8][size - 1 - i] = (fb >> i) & 1;
+        for (let i = 0; i < 7; i++) t[size - 1 - i][8] = (fb >> (14 - i)) & 1;
+        let sc = 0;
+        for (let r = 0; r < size; r++) {
+          let run = 1;
+          for (let c = 1; c < size; c++) { if (t[r][c] === t[r][c - 1]) run++; else { if (run >= 5) sc += run - 2; run = 1; } }
+          if (run >= 5) sc += run - 2;
+        }
+        for (let c = 0; c < size; c++) {
+          let run = 1;
+          for (let r = 1; r < size; r++) { if (t[r][c] === t[r - 1][c]) run++; else { if (run >= 5) sc += run - 2; run = 1; } }
+          if (run >= 5) sc += run - 2;
+        }
+        if (sc < bestScore) { bestScore = sc; best = t; }
+      }
+      return best;
+    }
 
-      let seed = 5381;
-      for (let i = 0; i < text.length; i++) seed = ((seed << 5) + seed + text.charCodeAt(i)) >>> 0;
-      for (let r = 0; r < modules; r++) {
-        for (let c = 0; c < modules; c++) {
-          if ((r < 8 && c < 8) || (r < 8 && c >= modules - 8) || (r >= modules - 8 && c < 8)) continue;
-          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-          if ((seed >>> 24) & 1) ctx.fillRect(c * cell, r * cell, cell, cell);
+    function drawUpiQr(canvas, text) {
+      const mat = generateQrMatrix(text);
+      const n = mat.length, quiet = 4, total = n + quiet * 2;
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const cell = size / total;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = "#000000";
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (mat[r][c]) ctx.fillRect(Math.floor((c + quiet) * cell), Math.floor((r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
         }
       }
     }
 
+    function buildQrSvg(text, px) {
+      const mat = generateQrMatrix(text);
+      const n = mat.length, q = 3, tot = n + q * 2;
+      let rects = "";
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) if (mat[r][c]) rects += `<rect x="${c + q}" y="${r + q}" width="1" height="1"/>`;
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${tot} ${tot}" shape-rendering="crispEdges"><rect width="${tot}" height="${tot}" fill="#fff"/><g fill="#000">${rects}</g></svg>`;
+    }
+
+    // Find matching catalog product for a bill line item
+    function getAvailStock(prod) {
+      if (!prod) return Infinity;
+      return Math.max(0, Math.round((Number(prod.qty || 0) + Number(prod.newQty || 0)) * 100) / 100);
+    }
+
+    function getCartQtyForProd(prod) {
+      if (!prod) return 0;
+      return state.items
+        .filter(it => (it.barcode && it.barcode === prod.barcode) || (!it.barcode && it.name.toLowerCase() === prod.name.toLowerCase()))
+        .reduce((sum, it) => sum + Number(it.qty || 0), 0);
+    }
+
+    function findProdForItem(it) {
+      if (it.barcode) {
+        const byBc = state.catalog.find(p => p.barcode === it.barcode);
+        if (byBc) return byBc;
+      }
+      return state.catalog.find(p => p.name.toLowerCase() === (it.name || "").toLowerCase()) || null;
+    }
+
+    // Calculate line item pricing using FIFO (Old stock price first, then New stock price) or shopkeeper override
+    function computeLinePricing(it) {
+      const qty = Math.max(0, Number(it.qty) || 0);
+      const prod = findProdForItem(it);
+      const hasNew = prod && Number(prod.newQty) > 0 && Number(prod.newRate) > 0;
+      const oldRate = prod ? Number(prod.rate) : Number(it.rate);
+      const newRate = hasNew ? Number(prod.newRate) : oldRate;
+      const oldAvail = prod ? Math.max(0, Number(prod.qty)) : qty;
+      const mode = it.priceMode || "fifo";
+
+      if (!hasNew || oldRate === newRate) {
+        const r = Number(it.rate || oldRate);
+        return { amount: qty * r, displayRate: r, isSplit: false, hasBatch: false, oldUsed: qty, newUsed: 0, oldRate: r, newRate: r, detail: "" };
+      }
+
+      if (mode === "new") {
+        return {
+          amount: qty * newRate,
+          displayRate: newRate,
+          isSplit: false,
+          hasBatch: true,
+          mode: "new",
+          oldUsed: Math.min(qty, oldAvail),
+          newUsed: Math.max(0, qty - Math.min(qty, oldAvail)),
+          oldRate, newRate,
+          detail: `All at New ₹${newRate}`
+        };
+      }
+      if (mode === "old") {
+        return {
+          amount: qty * oldRate,
+          displayRate: oldRate,
+          isSplit: false,
+          hasBatch: true,
+          mode: "old",
+          oldUsed: Math.min(qty, oldAvail),
+          newUsed: Math.max(0, qty - Math.min(qty, oldAvail)),
+          oldRate, newRate,
+          detail: `All at Old ₹${oldRate}`
+        };
+      }
+
+      // Default FIFO split
+      const oldUsed = Math.round(Math.min(qty, oldAvail) * 100) / 100;
+      const newUsed = Math.round(Math.max(0, qty - oldUsed) * 100) / 100;
+      if (oldUsed > 0 && newUsed > 0) {
+        return {
+          amount: oldUsed * oldRate + newUsed * newRate,
+          displayRate: (oldUsed * oldRate + newUsed * newRate) / (qty || 1),
+          isSplit: true,
+          hasBatch: true,
+          mode: "fifo",
+          oldUsed, newUsed, oldRate, newRate,
+          detail: `${oldUsed}${it.unit}×₹${oldRate} (Old) + ${newUsed}${it.unit}×₹${newRate} (New)`
+        };
+      }
+      if (oldUsed === 0 && newUsed > 0) {
+        return {
+          amount: newUsed * newRate,
+          displayRate: newRate,
+          isSplit: false,
+          hasBatch: true,
+          mode: "fifo",
+          oldUsed: 0, newUsed, oldRate, newRate,
+          detail: `New batch @ ₹${newRate}`
+        };
+      }
+      return {
+        amount: qty * oldRate,
+        displayRate: oldRate,
+        isSplit: false,
+        hasBatch: true,
+        mode: "fifo",
+        oldUsed: qty, newUsed: 0, oldRate, newRate,
+        detail: `Old batch @ ₹${oldRate} (${oldAvail} left)`
+      };
+    }
+
+    // Pure JS Offline Code 128-B SVG Barcode Generator (scannable by real USB/phone scanners)
+    const C128_PATTERNS = [
+      "212222","222122","222221","121223","121322","131222","122213","122312","132212","221213",
+      "221312","231212","112232","122132","122231","113222","123122","123221","223211","221132",
+      "221231","213212","223112","312131","311222","321122","321221","312212","322112","322211",
+      "212123","212321","232121","111323","131123","131321","112313","132113","132311","211313",
+      "231113","231311","112133","112331","132131","113123","113321","133121","313121","211331",
+      "231131","213113","213311","213131","311123","311321","331121","312113","312311","332111",
+      "314111","221411","431111","111224","111422","121124","121421","141122","141221","112214",
+      "112412","122114","122411","142112","142211","241211","221114","413111","241112","134111",
+      "111242","121142","121241","114212","124112","124211","411212","421112","421211","212141",
+      "214121","412121","111143","111341","131141","114113","114311","411113","411311","113141",
+      "114131","311141","411131","211412","211214","211232","2331112"
+    ];
+    function buildBarcodeSvg(text, heightPx) {
+      const clean = String(text || "").replace(/[^\x20-\x7E]/g, "");
+      if (!clean) return "";
+      const codes = [104]; // Start Code B
+      let sum = 104;
+      for (let i = 0; i < clean.length; i++) {
+        const val = clean.charCodeAt(i) - 32;
+        codes.push(val);
+        sum += val * (i + 1);
+      }
+      codes.push(sum % 103); // Checksum
+      codes.push(106); // Stop
+      const bits = codes.map(c => C128_PATTERNS[c]).join("");
+      let x = 8; // quiet zone
+      let rects = "";
+      for (let i = 0; i < bits.length; i++) {
+        const w = Number(bits[i]);
+        if (i % 2 === 0) rects += `<rect x="${x}" y="0" width="${w}" height="${heightPx}"/>`;
+        x += w;
+      }
+      x += 8;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${x} ${heightPx}" style="width:100%;max-width:170px;height:${heightPx}px;display:block;margin:0 auto;" shape-rendering="crispEdges"><rect width="${x}" height="${heightPx}" fill="#fff"/><g fill="#000">${rects}</g></svg>`;
+    }
+
+    function populateLabelSelect() {
+      const sel = document.getElementById("lblProdSelect");
+      if (!sel) return;
+      const cur = sel.value;
+      sel.innerHTML = state.catalog.map(p =>
+        `<option value="${esc(p.barcode)}">${esc(p.name)} — ₹${p.rate} (${esc(p.barcode)})</option>`
+      ).join("");
+      if (cur && state.catalog.some(p => p.barcode === cur)) sel.value = cur;
+    }
+
+    function buildLabelCardsHTML(prod, count) {
+      const shop = isPro() ? (state.shop.name || "Store") : "KiranaBill";
+      const svg = buildBarcodeSvg(prod.barcode, 34);
+      const card = `
+        <div class="bc-label">
+          <div class="bc-label-shop">${esc(shop)}</div>
+          <div class="bc-label-name">${esc(prod.name)}</div>
+          ${svg}
+          <div class="bc-label-code">${esc(prod.barcode)}</div>
+          <div class="bc-label-price">MRP ₹${Number(prod.rate).toFixed(2)} / ${esc(prod.unit)}</div>
+        </div>`;
+      return card.repeat(Math.max(1, Math.min(60, Number(count) || 1)));
+    }
+
+    function renderLabelPreview() {
+      populateLabelSelect();
+      const bc = document.getElementById("lblProdSelect").value;
+      const count = parseInt(document.getElementById("lblCount").value, 10) || 6;
+      const prod = state.catalog.find(p => p.barcode === bc);
+      const grid = document.getElementById("lblPreviewGrid");
+      if (!prod) { grid.innerHTML = ""; return; }
+      grid.innerHTML = buildLabelCardsHTML(prod, Math.min(count, 6));
+    }
+
     function calcTotals() {
-      const subtotal = state.items.reduce((s, it) => s + Number(it.qty) * Number(it.rate), 0);
+      const subtotal = state.items.reduce((s, it) => s + computeLinePricing(it).amount, 0);
       const disc = Math.max(0, Number(document.getElementById("discountInput").value) || 0);
       return { subtotal, disc, total: Math.max(0, subtotal - disc) };
     }
@@ -1896,7 +3159,7 @@
 
     function updatePrintSizeUI() {
       const sz = state.shop.printSize || "80mm";
-      const labelMap = { "58mm": "58mm Thermal", "80mm": "80mm Thermal", "a4": "A4 (2 Copy)" };
+      const labelMap = { "58mm": "58mm Thermal", "80mm": "80mm Thermal", "a4": "A4 Landscape (2 Copy)" };
       const btnMap = { "58mm": "Print (58mm)", "80mm": "Print (80mm)", "a4": "Print A4 (2)" };
       document.getElementById("printBtnLabel").textContent = btnMap[sz] || "Print (80mm)";
       document.getElementById("printSizeBadge").textContent = labelMap[sz] || "80mm Thermal";
@@ -1918,73 +3181,105 @@
       }
       if (sz === "58mm") styleTag.textContent = "@media print { @page { size: 58mm auto; margin: 2mm; } }";
       else if (sz === "80mm") styleTag.textContent = "@media print { @page { size: 80mm auto; margin: 2mm; } }";
-      else styleTag.textContent = "@media print { @page { size: A4 portrait; margin: 6mm; } }";
+      else styleTag.textContent = "@media print { @page { size: A4 landscape; margin: 6mm; } }";
     }
 
     function buildA4CopyHTML(copyTitle) {
       const pro = isPro();
       const { subtotal, disc, total } = calcTotals();
+      const totalQty = state.items.reduce((acc, it) => acc + Number(it.qty || 0), 0);
       const cust = document.getElementById("custName").value.trim() || "Walk-in Customer";
       const custPhone = document.getElementById("custPhone").value.trim();
-      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      const timeStr = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
       const shopName = pro ? (state.shop.name || "My General Store") : "General Store Bill";
-      const shopSub = pro ? [state.shop.addr, state.shop.phone ? "Ph: " + state.shop.phone : ""].filter(Boolean).join(" • ") : "Digital Cash & Udhar Invoice";
-      const rows = state.items.map((it, idx) => `
+      const shopSub = pro ? [state.shop.addr, state.shop.phone ? "Ph: " + state.shop.phone : ""].filter(Boolean).join(" | ") : "Cash / Udhar Retail Invoice";
+      const gstLine = pro && state.shop.gstin ? `<div style="font-family:var(--mono);font-size:8.5px;margin-top:2px;"><strong>GSTIN:</strong> ${esc(state.shop.gstin.toUpperCase())}</div>` : "";
+      const rows = state.items.map((it, idx) => {
+        const pr = computeLinePricing(it);
+        const rateTxt = pr.isSplit ? "Split" : fmtINR(pr.displayRate);
+        const extra = pr.isSplit ? `<div style="font-size:7.5px;color:#b54708;">${esc(pr.detail)}</div>` : "";
+        return `
         <tr>
-          <td style="padding:4px 6px;border-bottom:1px solid #e2e8f0;">${idx + 1}</td>
-          <td style="padding:4px 6px;border-bottom:1px solid #e2e8f0;"><strong>${esc(it.name)}</strong>${it.barcode ? ` <span style="font-size:9px;color:#64748b;">(${esc(it.barcode)})</span>` : ""}</td>
-          <td style="padding:4px 6px;border-bottom:1px solid #e2e8f0;text-align:right;" class="num">${it.qty} ${esc(it.unit)}</td>
-          <td style="padding:4px 6px;border-bottom:1px solid #e2e8f0;text-align:right;" class="num">${fmtINR(it.rate)}</td>
-          <td style="padding:4px 6px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;" class="num">${fmtINR(it.qty * it.rate)}</td>
-        </tr>
-      `).join("");
+          <td style="text-align:center;width:22px;">${idx + 1}</td>
+          <td><strong>${esc(it.name)}</strong>${extra}${it.barcode ? `<div style="font-size:7.5px;color:#64748b;font-family:var(--mono);">${esc(it.barcode)}</div>` : ""}</td>
+          <td style="text-align:right;white-space:nowrap;" class="num">${it.qty} ${esc(it.unit)}</td>
+          <td style="text-align:right;white-space:nowrap;" class="num">${rateTxt}</td>
+          <td style="text-align:right;font-weight:700;white-space:nowrap;" class="num">${fmtINR(pr.amount)}</td>
+        </tr>`;
+      }).join("");
 
-      const foot = pro
-        ? `<div>${esc(state.shop.footerNote || "Thank you for your business!")}</div>${state.shop.upi ? `<div style="margin-top:2px;font-family:var(--mono);font-size:10px;">UPI: ${esc(state.shop.upi)}</div>` : ""}`
-        : `<div>${esc(state.shop.footerNote || "Thank you for shopping with us.")}</div><div style="margin-top:2px;font-weight:700;color:#475569;">Powered by KiranaBill • Free Version</div>`;
+      const termsText = esc(state.shop.footerNote || "Goods once sold will not be returned.");
+      const pbA4 = getPaymentBreakdown();
+      const a4QrAmt = (state.status === "split" && pbA4.upi > 0) ? pbA4.upi : total;
+      const a4QrBlock = (pro && state.shop.upi && a4QrAmt > 0)
+        ? `<div style="display:flex;align-items:center;gap:6px;margin-top:4px;">${buildQrSvg(`upi://pay?pa=${state.shop.upi.trim()}&pn=${encodeURIComponent(state.shop.name || "Store")}&am=${a4QrAmt.toFixed(2)}&cu=INR`, 56)}<div style="font-size:8px;line-height:1.3;"><strong>Scan &amp; Pay</strong><br><span style="font-family:var(--mono);">${esc(state.shop.upi)}</span><br><strong style="color:#067647;">₹${a4QrAmt.toFixed(2)}</strong></div></div>`
+        : "";
+      const watermarkHtml = pro
+        ? a4QrBlock
+        : `<div style="margin-top:3px;font-weight:700;color:#475569;">Powered by KiranaBill • Free Version</div>`;
 
       return `
-        <div class="a4-copy">
-          <div class="a4-copy-head">
-            <div>
-              <div style="font-size:16px;font-weight:800;">${esc(shopName)}</div>
-              <div style="font-size:10.5px;color:#475569;">${esc(shopSub)}</div>
+        <div class="a4-half">
+          <div class="a4-frame">
+            <div class="a4-top-bar">
+              <span>${pro && state.shop.gstin ? "TAX / RETAIL INVOICE" : "RETAIL BILL / CASH MEMO"}</span>
+              <span>${copyTitle}</span>
             </div>
-            <div style="text-align:right;">
-              <span class="a4-badge">${copyTitle}</span>
-              <div style="font-family:var(--mono);font-size:11px;margin-top:4px;"><strong>INV #${state.billNo}</strong> • ${dateStr}</div>
+            <div class="a4-head-grid">
+              <div class="a4-seller">
+                <div style="font-size:13.5px;font-weight:800;letter-spacing:-0.01em;">${esc(shopName)}</div>
+                <div style="font-size:8.5px;color:#334155;margin-top:1px;">${esc(shopSub)}</div>
+                ${gstLine}
+              </div>
+              <div class="a4-inv-meta">
+                <div><strong>Inv No:</strong> #${state.billNo}</div>
+                <div><strong>Date:</strong> ${dateStr}</div>
+                <div><strong>Time:</strong> ${timeStr}</div>
+                <div><strong>Mode:</strong> <span style="font-weight:800;color:${state.status === "paid" ? "#067647" : state.status === "pending" ? "#b42318" : "#1d4ed8"};">${state.status === "paid" ? "CASH" : state.status === "pending" ? "UDHAR" : "SPLIT"}</span></div>
+              </div>
             </div>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px;">
-            <div><strong>Bill To:</strong> ${esc(cust)}${custPhone ? ` (${esc(custPhone)})` : ""}</div>
-            <div><strong>Payment:</strong> <span style="font-weight:800;color:${state.status === "paid" ? "#067647" : "#b42318"};">${state.status === "paid" ? "CASH" : "UDHAR"}</span></div>
-          </div>
-          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:6px;">
-            <thead>
-              <tr style="background:#f1f5f9;">
-                <th style="padding:4px 6px;text-align:left;width:28px;">#</th>
-                <th style="padding:4px 6px;text-align:left;">Item Description</th>
-                <th style="padding:4px 6px;text-align:right;">Qty</th>
-                <th style="padding:4px 6px;text-align:right;">Rate</th>
-                <th style="padding:4px 6px;text-align:right;">Amount</th>
-              </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:6px;">
-            <div style="font-size:10px;color:#334155;max-width:60%;">
-              <strong>Amount in Words:</strong> ${amountInWords(total)}
-              <div style="margin-top:4px;color:#64748b;">${foot}</div>
+            <div class="a4-buyer">
+              <div><strong>Bill To:</strong> ${esc(cust)}${custPhone ? ` • ${esc(custPhone)}` : ""}</div>
+              <div class="num"><strong>Items:</strong> ${state.items.length} &nbsp;|&nbsp; <strong>Qty:</strong> ${Math.round(totalQty * 10) / 10}</div>
             </div>
-            <div style="min-width:160px;font-size:11px;">
-              <div style="display:flex;justify-content:space-between;padding:2px 0;"><span>Subtotal:</span><span class="num">${fmtINR(subtotal)}</span></div>
-              ${disc > 0 ? `<div style="display:flex;justify-content:space-between;padding:2px 0;color:#b54708;"><span>Discount:</span><span class="num">-${fmtINR(disc)}</span></div>` : ""}
-              <div style="display:flex;justify-content:space-between;padding:4px 0;border-top:1.5px solid #0f172a;font-size:13.5px;font-weight:800;"><span>Grand Total:</span><span class="num">${fmtINR(total)}</span></div>
+            <table class="a4-tbl">
+              <thead>
+                <tr>
+                  <th style="width:22px;text-align:center;">#</th>
+                  <th style="text-align:left;">Item Description</th>
+                  <th style="text-align:right;width:54px;">Qty</th>
+                  <th style="text-align:right;width:58px;">Rate</th>
+                  <th style="text-align:right;width:64px;">Amount</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+            <div class="a4-spacer"></div>
+            <div class="a4-sum-grid">
+              <div class="a4-words">
+                <div style="text-transform:uppercase;font-size:7.5px;color:#64748b;font-weight:700;">Amount in Words</div>
+                <div style="font-weight:700;margin-top:2px;">${amountInWords(total)}</div>
+              </div>
+              <div class="a4-tot-box">
+                <div class="a4-tot-line"><span>Subtotal</span><span>${fmtINR(subtotal)}</span></div>
+                ${disc > 0 ? `<div class="a4-tot-line" style="color:#b54708;"><span>Discount</span><span>-${fmtINR(disc)}</span></div>` : ""}
+                <div class="a4-grand-line"><span>Grand Total</span><span>${fmtINR(total)}</span></div>
+                ${state.status === "split" ? `<div style="margin-top:3px;padding-top:2px;border-top:1px dotted #94a3b8;font-size:8px;">Cash: ₹${pbA4.cash.toFixed(0)} | UPI: ₹${pbA4.upi.toFixed(0)} | <strong style="color:#b42318;">Udhar: ₹${pbA4.udhar.toFixed(0)}</strong></div>` : ""}
+              </div>
             </div>
-          </div>
-          <div class="a4-signs">
-            <div>Customer Signature</div>
-            <div>For ${esc(shopName)}</div>
+            <div class="a4-foot-grid">
+              <div class="a4-terms">
+                <div style="font-weight:700;margin-bottom:2px;">Terms &amp; Note</div>
+                <div>${termsText}</div>
+                ${watermarkHtml}
+              </div>
+              <div class="a4-sign-box">
+                <div style="font-weight:700;font-size:8.5px;">For ${esc(shopName)}</div>
+                <div style="border-top:1px solid #94a3b8;padding-top:2px;font-size:8px;color:#475569;">Authorised Signatory</div>
+              </div>
+            </div>
           </div>
         </div>
       `;
@@ -1992,9 +3287,10 @@
 
     function renderA4DualSheet() {
       document.getElementById("a4PrintSheet").innerHTML =
+        `<div class="a4-landscape">` +
         buildA4CopyHTML("CUSTOMER COPY") +
-        `<div class="a4-cut">Cut Here</div>` +
-        buildA4CopyHTML("STORE COPY");
+        buildA4CopyHTML("STORE COPY") +
+        `</div>`;
     }
 
     // Auto-save / update current bill without duplicating or double-deducting stock
@@ -2014,6 +3310,26 @@
         nextDeducted[key] = (nextDeducted[key] || 0) + Number(it.qty);
       });
 
+      // Hard block billing if any catalog item exceeds available stock (including delta)
+      for (const key of Object.keys(nextDeducted)) {
+        const delta = (nextDeducted[key] || 0) - (prevDeducted[key] || 0);
+        if (delta <= 0) continue;
+        const prod = key.startsWith("bc:")
+          ? state.catalog.find(p => p.barcode === key.slice(3))
+          : state.catalog.find(p => p.name.toLowerCase() === key.slice(3));
+        if (prod) {
+          const avail = getAvailStock(prod);
+          if (avail <= 0) {
+            toast(`⛔ Bill blocked: ${prod.name} is OUT OF STOCK!`);
+            return { ok: false, reason: "out_of_stock" };
+          }
+          if (delta > avail) {
+            toast(`⛔ Bill blocked: Only ${avail} ${prod.unit} of ${prod.name} left!`);
+            return { ok: false, reason: "insufficient_stock" };
+          }
+        }
+      }
+
       // Apply only delta to stock quantities
       const allKeys = new Set([...Object.keys(prevDeducted), ...Object.keys(nextDeducted)]);
       const newlyLow = [];
@@ -2024,9 +3340,29 @@
           ? state.catalog.find(p => p.barcode === key.slice(3))
           : state.catalog.find(p => p.name.toLowerCase() === key.slice(3));
         if (prod) {
-          prod.qty = Math.max(0, Math.round((Number(prod.qty) - delta) * 10) / 10);
-          if (delta > 0 && prod.qty <= Number(prod.lowAlert || 5)) {
-            newlyLow.push(`${prod.name} (${prod.qty})`);
+          if (delta > 0) {
+            let rem = delta;
+            const oldTake = Math.min(rem, Math.max(0, Number(prod.qty)));
+            prod.qty = Math.round((Number(prod.qty) - oldTake) * 100) / 100;
+            rem = Math.round((rem - oldTake) * 100) / 100;
+            if (rem > 0 && Number(prod.newQty) > 0) {
+              const newTake = Math.min(rem, Number(prod.newQty));
+              prod.newQty = Math.round((Number(prod.newQty) - newTake) * 100) / 100;
+            }
+            // Auto-promote New Batch to Current/Old when Old Stock hits 0
+            if (Number(prod.qty) <= 0 && Number(prod.newQty) > 0 && Number(prod.newRate) > 0) {
+              prod.qty = Number(prod.newQty);
+              prod.rate = Number(prod.newRate);
+              prod.newQty = 0;
+              prod.newRate = 0;
+              newlyLow.push(`${prod.name} → New ₹${prod.rate} active`);
+            }
+          } else {
+            prod.qty = Math.round((Number(prod.qty) - delta) * 100) / 100;
+          }
+          const totalAvail = Number(prod.qty) + Number(prod.newQty || 0);
+          if (delta > 0 && totalAvail <= Number(prod.lowAlert || 5)) {
+            newlyLow.push(`${prod.name} (${totalAvail})`);
           }
         }
       });
@@ -2043,6 +3379,9 @@
         disc,
         total,
         status: state.status,
+        cashAmt: getPaymentBreakdown().cash,
+        upiAmt: getPaymentBreakdown().upi,
+        udharAmt: getPaymentBreakdown().udhar,
         deductedMap: nextDeducted
       };
 
@@ -2059,6 +3398,40 @@
         toast(`Auto-saved Bill #${rec.billNo}`);
       }
       return { ok: true, rec };
+    }
+
+    function getPaymentBreakdown() {
+      const { total } = calcTotals();
+      if (state.status === "paid") {
+        return { mode: "paid", label: "CASH", cash: total, upi: 0, udhar: 0, sum: total, diff: 0 };
+      }
+      if (state.status === "pending") {
+        return { mode: "pending", label: "UDHAR", cash: 0, upi: 0, udhar: total, sum: total, diff: 0 };
+      }
+      const cash = Math.max(0, Number(document.getElementById("splitCashInput").value) || 0);
+      const upi = Math.max(0, Number(document.getElementById("splitUpiInput").value) || 0);
+      const udhar = Math.max(0, Number(document.getElementById("splitUdharInput").value) || 0);
+      const sum = cash + upi + udhar;
+      const diff = Math.round((total - sum) * 100) / 100;
+      return { mode: "split", label: "SPLIT", cash, upi, udhar, sum, diff };
+    }
+
+    function updateSplitUI() {
+      const box = document.getElementById("splitPayBox");
+      box.style.display = state.status === "split" ? "block" : "none";
+      if (state.status !== "split") return;
+      const pb = getPaymentBreakdown();
+      const badge = document.getElementById("splitMatchBadge");
+      if (Math.abs(pb.diff) < 0.01) {
+        badge.className = "tag tag-paid num";
+        badge.textContent = `Matched ₹${pb.sum.toFixed(0)}`;
+      } else if (pb.diff > 0) {
+        badge.className = "tag tag-warn num";
+        badge.textContent = `Due left ₹${pb.diff.toFixed(0)}`;
+      } else {
+        badge.className = "tag tag-due num";
+        badge.textContent = `Over by ₹${Math.abs(pb.diff).toFixed(0)}`;
+      }
     }
 
     function updateCashChange() {
@@ -2098,7 +3471,7 @@
       lockPill.className = "tag " + (pro ? "tag-paid" : "tag-due");
       lockPill.textContent = pro ? "Unlocked" : "Locked in Free";
 
-      ["shopNameInput", "shopPhoneInput", "shopAddrInput", "shopUpiInput", "shopLogoInput", "saveShopBtn", "clearLogoBtn"].forEach(id => {
+      ["shopNameInput", "shopPhoneInput", "shopAddrInput", "shopUpiInput", "shopGstInput", "shopFooterNote", "shopLogoInput", "saveShopBtn", "clearLogoBtn"].forEach(id => {
         document.getElementById(id).disabled = !pro;
       });
 
@@ -2122,37 +3495,79 @@
       document.getElementById("rcDate").textContent = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
       document.getElementById("rcCust").textContent = document.getElementById("custName").value.trim() || "Walk-in";
 
+      const pb = getPaymentBreakdown();
       const sBadge = document.getElementById("rcStatusBadge");
-      sBadge.className = "tag " + (state.status === "paid" ? "tag-paid" : "tag-due");
-      sBadge.textContent = state.status === "paid" ? "CASH" : "UDHAR";
+      if (state.status === "paid") { sBadge.className = "tag tag-paid"; sBadge.textContent = "CASH"; }
+      else if (state.status === "pending") { sBadge.className = "tag tag-due"; sBadge.textContent = "UDHAR"; }
+      else { sBadge.className = "tag tag-accent"; sBadge.textContent = "SPLIT"; }
+      const spStrip = document.getElementById("rcSplitStrip");
+      if (state.status === "split") {
+        spStrip.style.display = "grid";
+        document.getElementById("rcSplitCash").textContent = fmtShort(pb.cash);
+        document.getElementById("rcSplitUpi").textContent = fmtShort(pb.upi);
+        document.getElementById("rcSplitUdhar").textContent = fmtShort(pb.udhar);
+      } else {
+        spStrip.style.display = "none";
+      }
 
       const list = document.getElementById("itemList");
       if (state.items.length === 0) {
         list.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);font-size:12.5px;">No items in bill. Scan a barcode or add an item above.</div>`;
       } else {
-        list.innerHTML = state.items.map(it => `
+        list.innerHTML = state.items.map(it => {
+          const pr = computeLinePricing(it);
+          const batchUI = pr.hasBatch ? `
+            <div class="batch-box">
+              <span class="batch-note">${esc(pr.detail)}</span>
+              <select class="batch-select" data-pmode-id="${it.id}" aria-label="Pricing mode">
+                <option value="fifo" ${(it.priceMode || "fifo") === "fifo" ? "selected" : ""}>Split (Old→New)</option>
+                <option value="new" ${it.priceMode === "new" ? "selected" : ""}>Use New ₹${pr.newRate}</option>
+                <option value="old" ${it.priceMode === "old" ? "selected" : ""}>Use Old ₹${pr.oldRate}</option>
+              </select>
+            </div>` : "";
+          return `
           <div class="cart-row">
             <div style="min-width:0;">
               <div class="cart-item-name">${esc(it.name)}</div>
-              <div class="cart-item-sub">₹${it.rate} / ${it.unit}${it.barcode ? " • " + esc(it.barcode) : ""}</div>
+              <div class="cart-item-sub">${pr.isSplit ? "Split Batch" : `₹${pr.displayRate.toFixed(pr.displayRate % 1 ? 2 : 0)} / ${it.unit}`}${it.barcode ? " • " + esc(it.barcode) : ""}</div>
+              ${batchUI}
             </div>
             <div class="stepper">
               <button type="button" data-act="dec" data-id="${it.id}">-</button>
               <span>${it.qty}</span>
               <button type="button" data-act="inc" data-id="${it.id}">+</button>
             </div>
-            <div class="cart-amt">${fmtShort(it.qty * it.rate)}</div>
+            <div class="cart-amt">${fmtShort(pr.amount)}</div>
             <button class="icon-btn" type="button" title="Remove" data-act="del" data-id="${it.id}">
               <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
             </button>
-          </div>
-        `).join("");
+          </div>`;
+        }).join("");
+
+        list.querySelectorAll("select[data-pmode-id]").forEach(sel => {
+          sel.addEventListener("change", () => {
+            const it = state.items.find(x => x.id === sel.dataset.pmodeId);
+            if (!it) return;
+            it.priceMode = sel.value;
+            Store.set("kb_draft_items", state.items);
+            renderBill();
+            toast(`Price mode updated for ${it.name}`);
+          });
+        });
 
         list.querySelectorAll("button[data-id]").forEach(btn => {
           btn.addEventListener("click", () => {
             const idx = state.items.findIndex(x => x.id === btn.dataset.id);
             if (idx === -1) return;
-            if (btn.dataset.act === "inc") state.items[idx].qty = Math.round((state.items[idx].qty + 1) * 10) / 10;
+            if (btn.dataset.act === "inc") {
+              const prod = findProdForItem(state.items[idx]);
+              const avail = getAvailStock(prod);
+              if (prod && state.items[idx].qty + 1 > avail) {
+                toast(`⛔ Only ${avail} ${prod.unit} in stock for ${prod.name}`);
+                return;
+              }
+              state.items[idx].qty = Math.round((state.items[idx].qty + 1) * 10) / 10;
+            }
             if (btn.dataset.act === "dec") {
               const next = Math.round((state.items[idx].qty - 1) * 10) / 10;
               if (next <= 0) state.items.splice(idx, 1);
@@ -2169,13 +3584,18 @@
       if (state.items.length === 0) {
         rcItems.innerHTML = `<tr><td colspan="3" style="text-align:center;color:#98a2b3;padding:12px;">No items added</td></tr>`;
       } else {
-        rcItems.innerHTML = state.items.map(it => `
+        rcItems.innerHTML = state.items.map(it => {
+          const pr = computeLinePricing(it);
+          const sub = pr.isSplit
+            ? `<div style="font-size:9.5px;color:#475467;" class="num">${esc(pr.detail)}</div>`
+            : `<div style="font-size:10.5px;color:#667085;" class="num">@ ₹${pr.displayRate.toFixed(pr.displayRate % 1 ? 2 : 0)}/${it.unit}${pr.hasBatch && pr.mode === "new" ? " (New)" : ""}</div>`;
+          return `
           <tr>
-            <td><strong>${esc(it.name)}</strong><div style="font-size:10.5px;color:#667085;" class="num">@ ₹${it.rate}/${it.unit}</div></td>
+            <td><strong>${esc(it.name)}</strong>${sub}</td>
             <td class="num">${it.qty} ${it.unit}</td>
-            <td class="num">${fmtINR(it.qty * it.rate)}</td>
-          </tr>
-        `).join("");
+            <td class="num">${fmtINR(pr.amount)}</td>
+          </tr>`;
+        }).join("");
       }
 
       const { subtotal, disc, total } = calcTotals();
@@ -2201,9 +3621,12 @@
         rcSub.textContent = [state.shop.addr, state.shop.phone ? "Ph: " + state.shop.phone : ""].filter(Boolean).join(" • ") || "Tax / Cash Invoice";
         rcQr.style.display = "flex";
         rcLocked.style.display = "none";
-        const upi = state.shop.upi || "shop@okaxis";
+        const upi = (state.shop.upi || "shop@okaxis").trim();
+        const qrAmt = (state.status === "split" && pb.upi > 0) ? pb.upi : total;
         document.getElementById("rcUpiText").textContent = upi;
-        drawUpiQr(document.getElementById("upiQrCanvas"), `upi://pay?pa=${upi}&pn=${encodeURIComponent(state.shop.name || "Store")}&am=${total.toFixed(2)}&cu=INR`);
+        document.getElementById("rcQrAmtText").textContent = qrAmt > 0 ? `Amount: ₹${qrAmt.toFixed(2)}${state.status === "split" && pb.upi > 0 ? " (UPI part)" : ""}` : "Enter items for amount";
+        const upiUri = `upi://pay?pa=${upi}&pn=${encodeURIComponent(state.shop.name || "Store")}&am=${qrAmt.toFixed(2)}&cu=INR`;
+        drawUpiQr(document.getElementById("upiQrCanvas"), upiUri);
         rcFoot.innerHTML = `<div class="rc-thanks">Thank you — ${esc(state.shop.name || "Visit again")}</div>`;
       } else {
         rcLogo.textContent = "KB";
@@ -2216,6 +3639,7 @@
 
       document.getElementById("stockCount").textContent = state.catalog.length;
       document.getElementById("histCount").textContent = state.history.length;
+      updateSplitUI();
       updateCashChange();
       updateStockAlerts();
       updatePrintSizeUI();
@@ -2223,8 +3647,9 @@
     }
 
     function getStockAlerts() {
-      const out = state.catalog.filter(p => Number(p.qty) <= 0);
-      const low = state.catalog.filter(p => Number(p.qty) > 0 && Number(p.qty) <= Number(p.lowAlert || 5));
+      const totQ = p => Number(p.qty || 0) + Number(p.newQty || 0);
+      const out = state.catalog.filter(p => totQ(p) <= 0);
+      const low = state.catalog.filter(p => totQ(p) > 0 && totQ(p) <= Number(p.lowAlert || 5));
       return { out, low, total: out.length + low.length };
     }
 
@@ -2267,29 +3692,45 @@
         toast("Barcode not found — save to Stock");
         return;
       }
+      const avail = getAvailStock(prod);
+      const alreadyInCart = getCartQtyForProd(prod);
+      if (avail <= 0) {
+        document.getElementById("barcodeHintText").textContent = `OUT OF STOCK: ${prod.name} — Billing blocked!`;
+        hint.style.display = "flex";
+        document.getElementById("barcodeInput").value = "";
+        toast(`⛔ OUT OF STOCK: ${prod.name} — bill na bane!`);
+        return;
+      }
+      if (alreadyInCart + 1 > avail) {
+        document.getElementById("barcodeHintText").textContent = `Only ${avail} ${prod.unit} of ${prod.name} available in stock.`;
+        hint.style.display = "flex";
+        document.getElementById("barcodeInput").value = "";
+        toast(`⛔ Only ${avail} ${prod.unit} left for ${prod.name}`);
+        return;
+      }
       hint.style.display = "none";
       const existing = state.items.find(it => it.barcode === prod.barcode);
       if (existing) existing.qty = Math.round((existing.qty + 1) * 10) / 10;
-      else state.items.push({ id: "i" + Date.now() + Math.random().toString(36).slice(2, 5), barcode: prod.barcode, name: prod.name, qty: 1, unit: prod.unit, rate: prod.rate });
+      else state.items.push({ id: "i" + Date.now() + Math.random().toString(36).slice(2, 5), barcode: prod.barcode, name: prod.name, qty: 1, unit: prod.unit, rate: prod.rate, priceMode: "fifo" });
       Store.set("kb_draft_items", state.items);
       document.getElementById("barcodeInput").value = "";
       renderBill();
-      if (Number(prod.qty) <= 0) toast(`Added ${prod.name} (Out of stock!)`);
-      else if (Number(prod.qty) <= Number(prod.lowAlert || 5)) toast(`Added ${prod.name} (Low stock: ${prod.qty})`);
+      if (avail <= Number(prod.lowAlert || 5)) toast(`Added ${prod.name} (Low stock: ${avail})`);
       else toast(`Added ${prod.name}`);
     }
 
     function renderStock() {
       updateStockAlerts();
+      renderLabelPreview();
       const q = document.getElementById("stockSearch").value.trim().toLowerCase();
       document.getElementById("stockCount").textContent = state.catalog.length;
       const rows = state.catalog.filter(p => {
         const mq = !q || p.name.toLowerCase().includes(q) || p.barcode.toLowerCase().includes(q);
-        const qty = Number(p.qty);
+        const tot = Number(p.qty || 0) + Number(p.newQty || 0);
         const low = Number(p.lowAlert || 5);
         const mf = state.stockFilter === "all"
-          || (state.stockFilter === "out" && qty <= 0)
-          || (state.stockFilter === "low" && qty > 0 && qty <= low);
+          || (state.stockFilter === "out" && tot <= 0)
+          || (state.stockFilter === "low" && tot > 0 && tot <= low);
         return mq && mf;
       });
       const tbody = document.getElementById("stockList");
@@ -2298,19 +3739,25 @@
         return;
       }
       tbody.innerHTML = rows.map(p => {
-        const qty = Number(p.qty);
+        const oldQ = Number(p.qty || 0);
+        const newQ = Number(p.newQty || 0);
+        const newR = Number(p.newRate || 0);
+        const tot = oldQ + newQ;
         const low = Number(p.lowAlert || 5);
-        let cls = "tag-paid", label = `${qty} ${p.unit}`;
-        if (qty <= 0) { cls = "tag-due"; label = `Out (0)`; }
-        else if (qty <= low) { cls = "tag-warn"; label = `Low (${qty})`; }
+        let cls = "tag-paid", label = `${tot} ${p.unit}`;
+        if (tot <= 0) { cls = "tag-due"; label = `Out (0)`; }
+        else if (tot <= low) { cls = "tag-warn"; label = `Low (${tot})`; }
+        const batchSub = (newQ > 0 && newR > 0)
+          ? `<div style="font-size:10.5px;color:var(--warn);font-weight:600;">Old: ${oldQ}@₹${p.rate} • Next: ${newQ}@₹${newR}</div>`
+          : `<div style="font-size:11px;color:var(--muted);">Alert ≤ ${low} ${p.unit}</div>`;
         return `
         <tr>
-          <td><strong>${esc(p.name)}</strong><div style="font-size:11px;color:var(--muted);">Alert ≤ ${low} ${p.unit}</div></td>
+          <td><strong>${esc(p.name)}</strong>${batchSub}</td>
           <td class="mono" style="font-size:12px;color:var(--ink-2);">${esc(p.barcode)}</td>
-          <td class="num" style="text-align:right;font-weight:700;">₹${p.rate}</td>
+          <td class="num" style="text-align:right;font-weight:700;">₹${p.rate}${newQ > 0 && newR > 0 ? `<div style="font-size:10px;color:var(--accent);font-weight:600;">Next ₹${newR}</div>` : ""}</td>
           <td style="text-align:center;"><span class="tag ${cls} num">${label}</span></td>
           <td style="text-align:right;white-space:nowrap;">
-            <button class="btn btn-xs btn-outline" type="button" data-sact="restock" data-sbc="${esc(p.barcode)}" title="Add +10 stock">+10</button>
+            <button class="btn btn-xs btn-outline" type="button" data-sact="edit" data-sbc="${esc(p.barcode)}">Edit</button>
             <button class="btn btn-xs btn-outline" type="button" data-sact="bill" data-sbc="${esc(p.barcode)}">+ Bill</button>
             <button class="btn btn-xs btn-danger-ghost" type="button" data-sact="del" data-sbc="${esc(p.barcode)}">Del</button>
           </td>
@@ -2322,16 +3769,18 @@
           const bc = btn.dataset.sbc;
           const act = btn.dataset.sact;
           if (act === "bill") {
+            const prod = state.catalog.find(x => x.barcode === bc);
+            if (prod && getAvailStock(prod) <= 0) {
+              toast(`⛔ OUT OF STOCK: ${prod.name} — Restock first!`);
+              return;
+            }
             handleBarcodeLookup(bc);
             switchTab("bill");
-          } else if (act === "restock") {
-            const p = state.catalog.find(x => x.barcode === bc);
-            if (p) {
-              p.qty = Number(p.qty) + 10;
-              Store.set("kb_catalog", state.catalog);
-              renderStock();
-              toast(`Restocked ${p.name} → ${p.qty} ${p.unit}`);
-            }
+          } else if (act === "edit") {
+            document.getElementById("stkBarcode").value = bc;
+            lookupStockBarcode(bc);
+            document.getElementById("stkNewRate").focus();
+            window.scrollTo({ top: 0, behavior: "smooth" });
           } else {
             state.catalog = state.catalog.filter(x => x.barcode !== bc);
             Store.set("kb_catalog", state.catalog);
@@ -2343,14 +3792,22 @@
     }
 
     function renderHistory() {
-      let tot = 0, paid = 0, due = 0;
+      let tot = 0, cashTot = 0, upiTot = 0, due = 0;
       state.history.forEach(b => {
         tot += b.total;
-        if (b.status === "paid") paid += b.total;
-        else due += b.total;
+        if (b.status === "split") {
+          cashTot += Number(b.cashAmt || 0);
+          upiTot += Number(b.upiAmt || 0);
+          due += Number(b.udharAmt || 0);
+        } else if (b.status === "paid") {
+          cashTot += b.total;
+        } else {
+          due += b.total;
+        }
       });
       document.getElementById("kpiTotal").textContent = fmtShort(tot);
-      document.getElementById("kpiPaid").textContent = fmtShort(paid);
+      document.getElementById("kpiPaid").textContent = fmtShort(cashTot + upiTot);
+      document.getElementById("kpiPaidBreak").textContent = `Cash ${fmtShort(cashTot)} • UPI ${fmtShort(upiTot)}`;
       document.getElementById("kpiDue").textContent = fmtShort(due);
       document.getElementById("histCount").textContent = state.history.length;
 
@@ -2370,9 +3827,9 @@
           <td class="mono" style="font-weight:700;">#${b.billNo}<div style="font-size:10.5px;color:var(--muted);font-family:var(--sans);font-weight:400;">${b.date}</div></td>
           <td><strong>${esc(b.cust)}</strong><div style="font-size:11px;color:var(--muted);">${b.items.length} item${b.items.length > 1 ? "s" : ""}</div></td>
           <td class="num" style="text-align:right;font-weight:700;">${fmtShort(b.total)}</td>
-          <td><span class="tag ${b.status === "paid" ? "tag-paid" : "tag-due"}">${b.status === "paid" ? "CASH" : "UDHAR"}</span></td>
+          <td><span class="tag ${b.status === "paid" ? "tag-paid" : b.status === "pending" ? "tag-due" : "tag-accent"}">${b.status === "paid" ? "CASH" : b.status === "pending" ? "UDHAR" : "SPLIT"}</span>${b.status === "split" ? `<div style="font-size:10px;color:var(--muted);margin-top:2px;" class="num">C:${Math.round(b.cashAmt||0)} U:${Math.round(b.upiAmt||0)} D:${Math.round(b.udharAmt||0)}</div>` : ""}</td>
           <td style="text-align:right;white-space:nowrap;">
-            <button class="btn btn-xs btn-outline" type="button" data-hact="toggle" data-hid="${b.id}">${b.status === "paid" ? "Mark Udhar" : "Mark Cash"}</button>
+            <button class="btn btn-xs btn-outline" type="button" data-hact="toggle" data-hid="${b.id}">${b.status === "paid" ? "Mark Udhar" : (b.status === "split" && Number(b.udharAmt) > 0 ? "Settle Udhar" : "Mark Cash")}</button>
             <button class="btn btn-xs btn-outline" type="button" data-hact="load" data-hid="${b.id}">Open</button>
             <button class="btn btn-xs btn-danger-ghost" type="button" data-hact="del" data-hid="${b.id}">Del</button>
           </td>
@@ -2384,10 +3841,18 @@
           const idx = state.history.findIndex(x => x.id === btn.dataset.hid);
           if (idx === -1) return;
           if (btn.dataset.hact === "toggle") {
-            state.history[idx].status = state.history[idx].status === "paid" ? "pending" : "paid";
+            const b = state.history[idx];
+            if (b.status === "split") {
+              b.cashAmt = Number(b.cashAmt || 0) + Number(b.udharAmt || 0);
+              b.udharAmt = 0;
+              b.status = "paid";
+              toast("Udhar settled into Cash!");
+            } else {
+              b.status = b.status === "paid" ? "pending" : "paid";
+              toast("Payment status updated");
+            }
             Store.set("kb_history", state.history);
             renderHistory();
-            toast("Payment status updated");
           } else if (btn.dataset.hact === "load") {
             const b = state.history[idx];
             state.billNo = b.billNo;
@@ -2396,6 +3861,9 @@
             document.getElementById("custName").value = b.cust || "";
             document.getElementById("custPhone").value = b.phone || "";
             document.getElementById("discountInput").value = b.disc || 0;
+            document.getElementById("splitCashInput").value = b.cashAmt || "";
+            document.getElementById("splitUpiInput").value = b.upiAmt || "";
+            document.getElementById("splitUdharInput").value = b.udharAmt || "";
             updateStatusSeg();
             switchTab("bill");
             renderBill();
@@ -2417,16 +3885,24 @@
       const lines = [
         pro ? `*${state.shop.name || "Store"}*` : `*General Store Bill*`,
         `Bill #${state.billNo} | ${new Date().toLocaleDateString("en-IN")}`,
-        `To: ${cust} (${state.status === "paid" ? "CASH" : "UDHAR"})`,
+        `To: ${cust} (${state.status === "paid" ? "CASH" : state.status === "pending" ? "UDHAR" : "SPLIT"})`,
         "----------------------"
       ];
-      state.items.forEach(it => lines.push(`${it.name} (${it.qty} ${it.unit} x ${it.rate}) = Rs.${(it.qty * it.rate).toFixed(0)}`));
+      state.items.forEach(it => {
+        const pr = computeLinePricing(it);
+        if (pr.isSplit) lines.push(`${it.name} [${pr.detail}] = Rs.${pr.amount.toFixed(0)}`);
+        else lines.push(`${it.name} (${it.qty} ${it.unit} x ${pr.displayRate}) = Rs.${pr.amount.toFixed(0)}`);
+      });
       lines.push("----------------------");
       if (disc > 0) {
         lines.push(`Subtotal: Rs.${subtotal.toFixed(0)}`);
         lines.push(`Discount: -Rs.${disc.toFixed(0)}`);
       }
       lines.push(`*Total: Rs.${total.toFixed(0)}*`);
+      if (state.status === "split") {
+        const pbW = getPaymentBreakdown();
+        lines.push(`Payment: Cash Rs.${pbW.cash.toFixed(0)} | UPI Rs.${pbW.upi.toFixed(0)} | Udhar Rs.${pbW.udhar.toFixed(0)}`);
+      }
       if (pro && state.shop.upi) lines.push(`\nUPI Pay: ${state.shop.upi}\nThank you - ${state.shop.name}`);
       else lines.push(`\n_Powered by KiranaBill (Free Version)_`);
       return lines.join("\n");
@@ -2476,6 +3952,7 @@
       closeScanner();
       if (scanTarget === "stock") {
         document.getElementById("stkBarcode").value = code;
+        lookupStockBarcode(code);
         toast(`Scanned ${code}`);
       } else {
         document.getElementById("barcodeInput").value = code;
@@ -2492,6 +3969,251 @@
     function updateStatusSeg() {
       document.getElementById("statusPaidBtn").className = state.status === "paid" ? "active-paid" : "";
       document.getElementById("statusPendingBtn").className = state.status === "pending" ? "active-due" : "";
+      document.getElementById("statusSplitBtn").className = state.status === "split" ? "active-split" : "";
+    }
+
+    function getPlanMeta(code) {
+      const c = state.subConfig;
+      if (code === "1m") return { code: "1m", label: "1 Month", days: 30, price: Number(c.p1m) || 99 };
+      if (code === "3m") return { code: "3m", label: "3 Months", days: 92, price: Number(c.p3m) || 249 };
+      return { code: "1y", label: "1 Year", days: 365, price: Number(c.p1y) || 599 };
+    }
+
+    function renderSubPlansAndAdmin() {
+      document.getElementById("price1M").textContent = "₹" + (Number(state.subConfig.p1m) || 99);
+      document.getElementById("price3M").textContent = "₹" + (Number(state.subConfig.p3m) || 249);
+      document.getElementById("price1Y").textContent = "₹" + (Number(state.subConfig.p1y) || 599);
+
+      document.getElementById("admUpiId").value = state.subConfig.adminUpi || "";
+      const cm = document.getElementById("admCredMobile");
+      if (cm) cm.value = state.adminCreds.mobile || "";
+      const cc = document.getElementById("admCredCode");
+      if (cc) cc.value = state.adminCreds.code || "";
+      document.getElementById("admPrice1M").value = state.subConfig.p1m || 99;
+      document.getElementById("admPrice3M").value = state.subConfig.p3m || 249;
+      document.getElementById("admPrice1Y").value = state.subConfig.p1y || 599;
+
+      // Show "Waiting for Approval" banner if latest request is pending
+      const pending = state.subRequests.filter(r => r.status === "pending");
+      const banner = document.getElementById("waitingApprovalBanner");
+      if (pending.length > 0 && !isPro()) {
+        const r = pending[0];
+        banner.classList.add("open");
+        document.getElementById("waitingApprovalText").textContent =
+          `Request ${r.id} • ${r.planLabel} (₹${r.amount}) • Mobile: ${r.phone}${r.utr ? " • UTR: " + r.utr : ""} — Waiting for Admin Approval.`;
+      } else {
+        banner.classList.remove("open");
+      }
+
+      renderAdminStores();
+      // Render Admin Panel requests queue
+      document.getElementById("admPendingCount").textContent = `${pending.length} pending`;
+      const list = document.getElementById("admRequestsList");
+      if (state.subRequests.length === 0) {
+        list.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:8px 0;">No subscription requests yet. Select a plan above to test!</div>`;
+        return;
+      }
+      list.innerHTML = state.subRequests.map(r => {
+        const cls = r.status === "approved" ? "tag-paid" : r.status === "rejected" ? "tag-due" : "tag-warn";
+        const lbl = r.status === "approved" ? "Approved" : r.status === "rejected" ? "Rejected" : "Waiting";
+        return `
+        <div class="req-row">
+          <div style="min-width:0;">
+            <strong style="font-size:12.5px;">${esc(r.id)} — ${esc(r.planLabel)} (₹${r.amount})</strong>
+            <div style="font-size:11px;color:var(--muted);">Ph: ${esc(r.phone)}${r.utr ? " • UTR: " + esc(r.utr) : ""} • ${esc(r.date)}</div>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+            <span class="tag ${cls}">${lbl}</span>
+            ${r.status === "pending" ? `
+              <button class="btn btn-xs btn-primary" type="button" data-ract="approve" data-rid="${esc(r.id)}">Approve</button>
+              <button class="btn btn-xs btn-outline" type="button" data-ract="key" data-rid="${esc(r.id)}">Copy Key</button>
+              <button class="btn btn-xs btn-danger-ghost" type="button" data-ract="reject" data-rid="${esc(r.id)}">Reject</button>
+            ` : ""}
+          </div>
+        </div>`;
+      }).join("");
+
+      list.querySelectorAll("button[data-rid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!state.adminUnlocked) {
+            toast("Admin login required");
+            return;
+          }
+          const req = state.subRequests.find(x => x.id === btn.dataset.rid);
+          if (!req) return;
+          const act = btn.dataset.ract;
+          if (act === "approve") {
+            req.status = "approved";
+            const exp = Date.now() + Number(req.days) * 24 * 60 * 60 * 1000;
+            state.proExpiresAt = Math.max(state.proExpiresAt > Date.now() ? state.proExpiresAt : Date.now(), 0) + Number(req.days) * 24 * 60 * 60 * 1000;
+            state.demoPro = false;
+            Store.set("kb_pro_expires", state.proExpiresAt);
+            Store.set("kb_demo_pro", false);
+            Store.set("kb_sub_requests", state.subRequests);
+            const exSt = state.stores.find(x => x.phone === req.phone);
+            if (exSt) { exSt.plan = req.planLabel; exSt.expiresAt = state.proExpiresAt; }
+            else { state.stores.unshift({ id: "st" + Date.now(), name: state.shop.name || "Store " + req.phone.slice(-4), phone: req.phone, plan: req.planLabel, expiresAt: state.proExpiresAt }); }
+            Store.set("kb_stores", state.stores);
+            fbWrite("subRequests/" + req.id, req);
+            const savedSt = state.stores.find(x => x.phone === req.phone);
+            if (savedSt) fbWrite("stores/" + req.phone, savedSt);
+            renderBill();
+            renderSubPlansAndAdmin();
+            toast(`Approved ${req.id} — PRO active for ${req.planLabel}!`);
+          } else if (act === "reject") {
+            req.status = "rejected";
+            Store.set("kb_sub_requests", state.subRequests);
+            fbWrite("subRequests/" + req.id, req);
+            renderSubPlansAndAdmin();
+            toast(`Rejected ${req.id}`);
+          } else if (act === "key") {
+            const key = makeActivationCode(req.phone, req.days);
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(key).catch(() => fallbackCopy(key));
+            else fallbackCopy(key);
+            toast(`Copied key: ${key}`);
+          }
+        });
+      });
+    }
+
+    function openSubPaymentBox(planCode) {
+      const meta = getPlanMeta(planCode);
+      state.selectedPlan = meta;
+      const upi = (state.subConfig.adminUpi || "zalasb007@okaxis").trim();
+      const upiUri = `upi://pay?pa=${upi}&pn=${encodeURIComponent("KiranaBill Pro")}&am=${meta.price.toFixed(2)}&cu=INR&tn=${encodeURIComponent("Pro " + meta.label)}`;
+      document.getElementById("subPayTitle").textContent = `Pay for ${meta.label} Pro — ₹${meta.price}`;
+      document.getElementById("subPayQrSvg").innerHTML = buildQrSvg(upiUri, 128);
+      document.getElementById("subPayUpiLbl").textContent = upi;
+      document.getElementById("subPayAmtLbl").textContent = `₹${meta.price.toFixed(2)}`;
+      if (state.shop.phone && !document.getElementById("subPhoneInput").value) {
+        document.getElementById("subPhoneInput").value = state.shop.phone;
+      }
+      document.getElementById("subPayBox").classList.add("open");
+      document.getElementById("subPayBox").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    let maintInterval = null;
+    function renderMaintenance() {
+      const ov = document.getElementById("maintOverlay");
+      const st = document.getElementById("admMaintStatus");
+      if (!state.maint || !state.maint.active || state.maint.until <= Date.now()) {
+        if (state.maint && state.maint.active && state.maint.until <= Date.now()) {
+          state.maint.active = false;
+          Store.set("kb_maint", state.maint);
+        }
+        ov.classList.remove("open");
+        if (st) { st.className = "tag"; st.textContent = "OFF"; }
+        clearInterval(maintInterval);
+        maintInterval = null;
+        return;
+      }
+      ov.classList.add("open");
+      document.getElementById("maintOverlayMsg").textContent = state.maint.msg || "Maintenance in progress.";
+      if (st) { st.className = "tag tag-due"; st.textContent = "ACTIVE"; }
+
+      const tick = () => {
+        const diff = Math.max(0, state.maint.until - Date.now());
+        if (diff <= 0) {
+          state.maint.active = false;
+          Store.set("kb_maint", state.maint);
+          renderMaintenance();
+          toast("Maintenance mode ended — app is live!");
+          return;
+        }
+        const hrs = Math.floor(diff / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        document.getElementById("maintTimerDisplay").textContent =
+          `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        document.getElementById("maintUntilLabel").textContent =
+          "Back around " + new Date(state.maint.until).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      };
+      tick();
+      clearInterval(maintInterval);
+      maintInterval = setInterval(tick, 1000);
+    }
+
+    function renderNotifBar() {
+      const bar = document.getElementById("ownerNotifBar");
+      const dot = document.getElementById("bellDot");
+      if (!state.notif || !state.notif.body) {
+        bar.className = "notif-bar no-print";
+        dot.classList.remove("show");
+        return;
+      }
+      const isDismissed = state.notifDismissedId === state.notif.id;
+      dot.classList.toggle("show", true);
+      if (isDismissed) {
+        bar.className = "notif-bar no-print";
+        return;
+      }
+      document.getElementById("ownerNotifTitle").textContent = state.notif.title || "Notice";
+      document.getElementById("ownerNotifBody").textContent = state.notif.body;
+      bar.className = `notif-bar no-print open type-${state.notif.type || "info"}`;
+    }
+
+    function toDateInputVal(ms) {
+      const d = new Date(Number(ms) || Date.now());
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function renderAdminStores() {
+      const wrap = document.getElementById("admStoresList");
+      if (!wrap) return;
+      document.getElementById("admStoreCount").textContent = `${state.stores.length} stores`;
+      wrap.innerHTML = state.stores.map(st => {
+        const active = Number(st.expiresAt) > Date.now();
+        return `
+        <div class="store-row-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:12.5px;">${esc(st.name)}</strong>
+              <span style="font-size:11px;color:var(--muted);"> • ${esc(st.phone)} (${esc(st.plan)})</span>
+            </div>
+            <span class="tag ${active ? "tag-paid" : "tag-due"}">${active ? "Active" : "Expired"}</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <input type="date" data-stdate="${esc(st.id)}" value="${toDateInputVal(st.expiresAt)}" style="height:28px;font-size:11.5px;width:138px;padding:0 6px;" />
+            <button class="btn btn-xs btn-primary" type="button" data-stact="save" data-stid="${esc(st.id)}">Save Date</button>
+            <button class="btn btn-xs btn-outline" type="button" data-stact="p30" data-stid="${esc(st.id)}">+30d</button>
+            <button class="btn btn-xs btn-outline" type="button" data-stact="p365" data-stid="${esc(st.id)}">+1Y</button>
+            <button class="btn btn-xs btn-danger-ghost" type="button" data-stact="expire" data-stid="${esc(st.id)}">Expire</button>
+          </div>
+        </div>`;
+      }).join("");
+
+      wrap.querySelectorAll("button[data-stid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!state.adminUnlocked) {
+            toast("Admin login required");
+            return;
+          }
+          const st = state.stores.find(x => x.id === btn.dataset.stid);
+          if (!st) return;
+          const act = btn.dataset.stact;
+          if (act === "save") {
+            const val = wrap.querySelector(`input[data-stdate="${st.id}"]`).value;
+            if (!val) return;
+            st.expiresAt = new Date(val + "T23:59:59").getTime();
+          } else if (act === "p30") {
+            st.expiresAt = Math.max(Date.now(), Number(st.expiresAt)) + 30 * 86400000;
+          } else if (act === "p365") {
+            st.expiresAt = Math.max(Date.now(), Number(st.expiresAt)) + 365 * 86400000;
+          } else if (act === "expire") {
+            st.expiresAt = Date.now() - 86400000;
+          }
+          Store.set("kb_stores", state.stores);
+          fbWrite("stores/" + st.phone, st);
+          // Sync current device expiry if phone matches
+          if (state.shop.phone && state.shop.phone === st.phone) {
+            state.proExpiresAt = st.expiresAt;
+            Store.set("kb_pro_expires", state.proExpiresAt);
+            renderBill();
+          }
+          renderAdminStores();
+          toast(`Updated expiry for ${st.name}`);
+        });
+      });
     }
 
     function loadShopForm() {
@@ -2499,8 +4221,10 @@
       document.getElementById("shopPhoneInput").value = state.shop.phone || "";
       document.getElementById("shopAddrInput").value = state.shop.addr || "";
       document.getElementById("shopUpiInput").value = state.shop.upi || "";
+      document.getElementById("shopGstInput").value = state.shop.gstin || "";
       document.getElementById("shopFooterNote").value = state.shop.footerNote || "";
       updatePrintSizeUI();
+      renderSubPlansAndAdmin();
       renderPlanUI();
     }
 
@@ -2522,6 +4246,36 @@
       if (e.key === "Enter") { e.preventDefault(); handleBarcodeLookup(e.target.value); }
     });
     document.getElementById("scanCamBtn").addEventListener("click", () => openScanner("bill"));
+    function lookupStockBarcode(rawCode) {
+      const code = String(rawCode || "").trim();
+      const hint = document.getElementById("stkLookupHint");
+      if (!code) { hint.textContent = ""; return; }
+      const existing = state.catalog.find(p => p.barcode === code);
+      if (existing) {
+        document.getElementById("stkName").value = existing.name;
+        document.getElementById("stkUnit").value = existing.unit;
+        document.getElementById("stkRate").value = existing.rate;
+        document.getElementById("stkQty").value = existing.qty;
+        document.getElementById("stkNewRate").value = existing.newRate > 0 ? existing.newRate : "";
+        document.getElementById("stkNewQty").value = existing.newQty || 0;
+        document.getElementById("stkLow").value = existing.lowAlert || 5;
+        hint.style.color = "var(--paid)";
+        hint.textContent = `Found: ${existing.name} • Old ${existing.qty}@₹${existing.rate}` + (existing.newQty > 0 ? ` | New ${existing.newQty}@₹${existing.newRate}` : "");
+        return;
+      }
+      const ref = BARCODE_DIRECTORY[code];
+      if (ref) {
+        document.getElementById("stkName").value = ref.name;
+        document.getElementById("stkUnit").value = ref.unit;
+        document.getElementById("stkRate").value = ref.rate;
+        hint.style.color = "var(--accent)";
+        hint.textContent = `Auto-filled: ${ref.name} (₹${ref.rate}) — verify & save`;
+        return;
+      }
+      hint.style.color = "var(--muted)";
+      hint.textContent = "New barcode — enter product name & rate to save.";
+    }
+    document.getElementById("stkBarcode").addEventListener("input", e => lookupStockBarcode(e.target.value));
     document.getElementById("stkScanBtn").addEventListener("click", () => openScanner("stock"));
     document.getElementById("closeScanModal").addEventListener("click", closeScanner);
     document.getElementById("quickAddStockBtn").addEventListener("click", () => {
@@ -2537,7 +4291,14 @@
       const unit = document.getElementById("itemUnit").value;
       const rate = parseFloat(document.getElementById("itemRate").value) || 0;
       if (!name || qty <= 0 || rate <= 0) { toast("Enter item name, qty & rate"); return; }
-      state.items.push({ id: "i" + Date.now() + Math.random().toString(36).slice(2, 5), name, qty, unit, rate });
+      const prod = state.catalog.find(p => p.name.toLowerCase() === name.toLowerCase());
+      if (prod) {
+        const avail = getAvailStock(prod);
+        const inCart = getCartQtyForProd(prod);
+        if (avail <= 0) { toast(`⛔ OUT OF STOCK: ${prod.name} — bill na bane!`); return; }
+        if (inCart + qty > avail) { toast(`⛔ Only ${avail} ${prod.unit} available for ${prod.name}`); return; }
+      }
+      state.items.push({ id: "i" + Date.now() + Math.random().toString(36).slice(2, 5), barcode: prod ? prod.barcode : "", name, qty, unit, rate, priceMode: "fifo" });
       document.getElementById("itemName").value = "";
       document.getElementById("itemRate").value = "";
       document.getElementById("itemQty").value = "1";
@@ -2556,12 +4317,32 @@
     ["custName", "custPhone", "discountInput"].forEach(id => document.getElementById(id).addEventListener("input", renderBill));
     document.getElementById("statusPaidBtn").addEventListener("click", () => { state.status = "paid"; updateStatusSeg(); renderBill(); });
     document.getElementById("statusPendingBtn").addEventListener("click", () => { state.status = "pending"; updateStatusSeg(); renderBill(); });
-
-    document.getElementById("newBillBtn").addEventListener("click", () => {
-      if (state.items.length > 0) {
-        const res = autoSaveCurrentBill(false);
-        if (!res.ok) return;
+    document.getElementById("statusSplitBtn").addEventListener("click", () => {
+      state.status = "split";
+      const { total } = calcTotals();
+      const c = Number(document.getElementById("splitCashInput").value) || 0;
+      const u = Number(document.getElementById("splitUpiInput").value) || 0;
+      const d = Number(document.getElementById("splitUdharInput").value) || 0;
+      if (c === 0 && u === 0 && d === 0 && total > 0) {
+        document.getElementById("splitCashInput").value = Math.round(total);
+        document.getElementById("splitUpiInput").value = 0;
+        document.getElementById("splitUdharInput").value = 0;
       }
+      updateStatusSeg();
+      renderBill();
+    });
+    ["splitCashInput", "splitUpiInput"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        const { total } = calcTotals();
+        const c = Math.max(0, Number(document.getElementById("splitCashInput").value) || 0);
+        const u = Math.max(0, Number(document.getElementById("splitUpiInput").value) || 0);
+        document.getElementById("splitUdharInput").value = Math.max(0, Math.round((total - c - u) * 100) / 100);
+        renderBill();
+      });
+    });
+    document.getElementById("splitUdharInput").addEventListener("input", renderBill);
+
+    function advanceToNextBill(showToastMsg) {
       const maxBill = state.history.reduce((m, b) => Math.max(m, Number(b.billNo) || 0), 1000);
       state.billNo = Math.max(state.billNo + 1, maxBill + 1);
       Store.set("kb_bill_no", state.billNo);
@@ -2572,10 +4353,21 @@
       document.getElementById("custPhone").value = "";
       document.getElementById("discountInput").value = "0";
       document.getElementById("cashReceivedInput").value = "";
+      document.getElementById("splitCashInput").value = "";
+      document.getElementById("splitUpiInput").value = "";
+      document.getElementById("splitUdharInput").value = "";
       updateStatusSeg();
       renderBill();
       renderStock();
-      toast(`Started New Bill #${state.billNo}`);
+      if (showToastMsg) toast(showToastMsg + ` • Next: #${state.billNo}`);
+    }
+
+    document.getElementById("newBillBtn").addEventListener("click", () => {
+      if (state.items.length > 0) {
+        const res = autoSaveCurrentBill(false);
+        if (!res.ok) return;
+      }
+      advanceToNextBill("Ready");
     });
 
     document.getElementById("cashReceivedInput").addEventListener("input", updateCashChange);
@@ -2586,7 +4378,9 @@
       if (!saved.ok) return;
       const txt = encodeURIComponent(buildWhatsAppText());
       const phone = document.getElementById("custPhone").value.replace(/\D/g, "");
+      const oldNo = state.billNo;
       window.open(phone.length === 10 ? `https://wa.me/91${phone}?text=${txt}` : `https://wa.me/?text=${txt}`, "_blank");
+      advanceToNextBill(`Saved #${oldNo}`);
     });
 
     document.getElementById("copyTextBtn").addEventListener("click", () => {
@@ -2594,9 +4388,10 @@
       const saved = autoSaveCurrentBill(true);
       if (!saved.ok) return;
       const txt = buildWhatsAppText();
+      const oldNo = state.billNo;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => toast(`Auto-saved #${state.billNo} & copied!`)).catch(() => fallbackCopy(txt));
-      } else fallbackCopy(txt);
+        navigator.clipboard.writeText(txt).then(() => advanceToNextBill(`Copied #${oldNo}`)).catch(() => { fallbackCopy(txt); advanceToNextBill(`Copied #${oldNo}`); });
+      } else { fallbackCopy(txt); advanceToNextBill(`Copied #${oldNo}`); }
     });
     function fallbackCopy(txt) {
       const ta = document.createElement("textarea");
@@ -2614,7 +4409,19 @@
       applyPageSizeCSS();
       updatePrintSizeUI();
       if ((state.shop.printSize || "80mm") === "a4") renderA4DualSheet();
+      const oldNo = state.billNo;
+      const done = () => {
+        window.removeEventListener("afterprint", done);
+        advanceToNextBill(`Printed #${oldNo}`);
+      };
+      window.addEventListener("afterprint", done);
       window.print();
+      setTimeout(() => {
+        if (state.billNo === oldNo && state.items.length > 0) {
+          window.removeEventListener("afterprint", done);
+          advanceToNextBill(`Saved #${oldNo}`);
+        }
+      }, 1500);
     });
 
     document.querySelectorAll(".print-opt-btn").forEach(btn => {
@@ -2633,17 +4440,23 @@
       const unit = document.getElementById("stkUnit").value;
       const rate = parseFloat(document.getElementById("stkRate").value) || 0;
       const qty = Math.max(0, parseFloat(document.getElementById("stkQty").value) || 0);
+      const newRate = Math.max(0, parseFloat(document.getElementById("stkNewRate").value) || 0);
+      const newQty = Math.max(0, parseFloat(document.getElementById("stkNewQty").value) || 0);
       const lowAlert = Math.max(1, parseFloat(document.getElementById("stkLow").value) || 5);
       if (!barcode || !name || rate <= 0) { toast("Enter barcode, product name & rate"); return; }
       const i = state.catalog.findIndex(p => p.barcode === barcode);
-      if (i >= 0) state.catalog[i] = { barcode, name, unit, rate, qty, lowAlert };
-      else state.catalog.unshift({ barcode, name, unit, rate, qty, lowAlert });
+      const obj = { barcode, name, unit, rate, qty, newRate, newQty, lowAlert };
+      if (i >= 0) state.catalog[i] = obj;
+      else state.catalog.unshift(obj);
       Store.set("kb_catalog", state.catalog);
       document.getElementById("stkBarcode").value = "";
       document.getElementById("stkName").value = "";
       document.getElementById("stkRate").value = "";
       document.getElementById("stkQty").value = "10";
+      document.getElementById("stkNewRate").value = "";
+      document.getElementById("stkNewQty").value = "0";
       document.getElementById("stkLow").value = "5";
+      document.getElementById("stkLookupHint").textContent = "";
       renderStock();
       toast(`Saved ${name} (${qty} ${unit})`);
     });
@@ -2728,6 +4541,7 @@
       state.shop.phone = document.getElementById("shopPhoneInput").value.trim();
       state.shop.addr = document.getElementById("shopAddrInput").value.trim();
       state.shop.upi = document.getElementById("shopUpiInput").value.trim();
+      state.shop.gstin = document.getElementById("shopGstInput").value.trim().toUpperCase();
       state.shop.footerNote = document.getElementById("shopFooterNote").value.trim();
       Store.set("kb_shop", state.shop);
       renderBill();
@@ -2751,6 +4565,13 @@
       const phone = document.getElementById("actPhone").value.replace(/\D/g, "");
       const code = document.getElementById("actCode").value.trim();
       if (phone.length !== 10) { toast("Enter 10-digit mobile number"); return; }
+      if (verifyAdminCreds(phone, code)) {
+        document.getElementById("actPhone").value = "";
+        document.getElementById("actCode").value = "";
+        setAdminVisibility(true);
+        toast("Admin Console unlocked");
+        return;
+      }
       const res = verifyActivationCode(phone, code);
       if (!res.ok) { toast(res.msg); return; }
       state.proExpiresAt = res.expiresAt;
@@ -2762,7 +4583,7 @@
     });
 
     document.getElementById("genKeyBtn").addEventListener("click", () => {
-      if (document.getElementById("admPin").value.trim() !== "1234") { toast("Wrong PIN (Demo: 1234)"); return; }
+      if (!state.adminUnlocked) { toast("Admin login required"); return; }
       const phone = document.getElementById("admPhone").value.replace(/\D/g, "");
       if (phone.length !== 10) { toast("Enter customer 10-digit mobile"); return; }
       const code = makeActivationCode(phone, document.getElementById("admDays").value);
@@ -2773,14 +4594,406 @@
       toast("Key generated & pre-filled");
     });
 
+    // Item Name Live Autocomplete Dropdown (from Stock Catalog + Built-in Directory)
+    const itemNameEl = document.getElementById("itemName");
+    const suggestBox = document.getElementById("itemSuggestBox");
+    function renderItemSuggestions(query) {
+      const q = String(query || "").trim().toLowerCase();
+      if (!q) { suggestBox.classList.remove("open"); suggestBox.innerHTML = ""; return; }
+      const catHits = state.catalog.filter(p =>
+        p.name.toLowerCase().includes(q) || p.barcode.toLowerCase().includes(q)
+      ).slice(0, 6);
+      const dirHits = Object.entries(BARCODE_DIRECTORY)
+        .filter(([bc, d]) => d.name.toLowerCase().includes(q) && !catHits.some(c => c.barcode === bc))
+        .slice(0, 3)
+        .map(([bc, d]) => ({ barcode: bc, name: d.name, unit: d.unit, rate: d.rate, isDir: true }));
+      const all = [...catHits, ...dirHits];
+      if (all.length === 0) {
+        suggestBox.classList.remove("open");
+        suggestBox.innerHTML = "";
+        return;
+      }
+      suggestBox.innerHTML = all.map((p, idx) => {
+        const avail = p.isDir ? Infinity : getAvailStock(p);
+        const isOut = !p.isDir && avail <= 0;
+        return `
+        <div class="suggest-item" data-sidx="${idx}" style="${isOut ? "opacity:0.6;background:#fef3f2;" : ""}">
+          <div style="min-width:0;">
+            <strong>${esc(p.name)}</strong> ${isOut ? `<span class="tag tag-due" style="padding:0 5px;font-size:10px;">OUT</span>` : ""}
+            <div class="suggest-meta">${p.isDir ? "Common item" : `Stock: ${avail} ${esc(p.unit)}`} • <span class="mono">${esc(p.barcode)}</span></div>
+          </div>
+          <strong class="num" style="color:${isOut ? "var(--due)" : "var(--accent)"};flex-shrink:0;">₹${p.rate}</strong>
+        </div>`;
+      }).join("");
+      suggestBox.classList.add("open");
+      suggestBox.querySelectorAll(".suggest-item").forEach(el => {
+        el.addEventListener("mousedown", (ev) => {
+          ev.preventDefault();
+          const p = all[Number(el.dataset.sidx)];
+          const qtyVal = parseFloat(document.getElementById("itemQty").value) || 1;
+          if (!p.isDir) {
+            const avail = getAvailStock(p);
+            const inCart = getCartQtyForProd(p);
+            if (avail <= 0) {
+              toast(`⛔ OUT OF STOCK: ${p.name} — bill na bane!`);
+              suggestBox.classList.remove("open");
+              return;
+            }
+            if (inCart + qtyVal > avail) {
+              toast(`⛔ Only ${avail} ${p.unit} available for ${p.name}`);
+              return;
+            }
+          }
+          const existing = state.items.find(x => x.barcode && x.barcode === p.barcode);
+          if (existing) existing.qty = Math.round((existing.qty + qtyVal) * 10) / 10;
+          else state.items.push({
+            id: "i" + Date.now() + Math.random().toString(36).slice(2, 5),
+            barcode: p.barcode,
+            name: p.name,
+            qty: qtyVal,
+            unit: p.unit,
+            rate: p.rate,
+            priceMode: "fifo"
+          });
+          Store.set("kb_draft_items", state.items);
+          itemNameEl.value = "";
+          document.getElementById("itemRate").value = "";
+          document.getElementById("itemQty").value = "1";
+          suggestBox.classList.remove("open");
+          renderBill();
+          toast(`Added ${p.name}`);
+        });
+      });
+    }
+    itemNameEl.addEventListener("input", e => renderItemSuggestions(e.target.value));
+    itemNameEl.addEventListener("focus", e => renderItemSuggestions(e.target.value));
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".suggest-wrap")) suggestBox.classList.remove("open");
+    });
+
+    // Quick Temporary Item Add
+    document.getElementById("toggleTempBtn").addEventListener("click", () => {
+      const bar = document.getElementById("tempItemBar");
+      bar.classList.toggle("open");
+      if (bar.classList.contains("open")) document.getElementById("tempPriceInput").focus();
+    });
+    const addTempItem = () => {
+      const rate = parseFloat(document.getElementById("tempPriceInput").value) || 0;
+      if (rate <= 0) { toast("Enter temporary item price (₹)"); return; }
+      const rawName = document.getElementById("tempNameInput").value.trim();
+      const name = rawName || `Loose / Temp Item`;
+      state.items.push({
+        id: "t" + Date.now() + Math.random().toString(36).slice(2, 5),
+        name,
+        qty: 1,
+        unit: "pcs",
+        rate
+      });
+      Store.set("kb_draft_items", state.items);
+      document.getElementById("tempNameInput").value = "";
+      document.getElementById("tempPriceInput").value = "";
+      renderBill();
+      toast(`Added ${name} (₹${rate})`);
+    };
+    document.getElementById("tempAddBtn").addEventListener("click", addTempItem);
+    document.getElementById("tempPriceInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); addTempItem(); }
+    });
+
+    // Barcode Label Maker Listeners
+    document.getElementById("lblProdSelect").addEventListener("change", renderLabelPreview);
+    document.getElementById("lblCount").addEventListener("input", renderLabelPreview);
+    document.getElementById("lblPreviewBtn").addEventListener("click", renderLabelPreview);
+    document.getElementById("lblPrintBtn").addEventListener("click", () => {
+      const bc = document.getElementById("lblProdSelect").value;
+      const count = parseInt(document.getElementById("lblCount").value, 10) || 6;
+      const prod = state.catalog.find(p => p.barcode === bc);
+      if (!prod) { toast("Select a product first"); return; }
+      document.getElementById("labelPrintSheet").innerHTML = buildLabelCardsHTML(prod, count);
+      const prevBodyCls = document.body.className;
+      document.body.className = "print-labels";
+      let styleTag = document.getElementById("dynamicPageStyle");
+      const prevStyle = styleTag ? styleTag.textContent : "";
+      if (styleTag) styleTag.textContent = "@media print { @page { size: A4 portrait; margin: 6mm; } }";
+      const cleanup = () => {
+        window.removeEventListener("afterprint", cleanup);
+        document.body.className = prevBodyCls;
+        if (styleTag) styleTag.textContent = prevStyle;
+      };
+      window.addEventListener("afterprint", cleanup);
+      window.print();
+      setTimeout(cleanup, 1200);
+    });
+
+    // Subscription Plans & Admin Approval Listeners
+    document.querySelectorAll(".select-plan-btn").forEach(btn => {
+      btn.addEventListener("click", () => openSubPaymentBox(btn.dataset.plan));
+    });
+    document.getElementById("closeSubPayBtn").addEventListener("click", () => {
+      document.getElementById("subPayBox").classList.remove("open");
+    });
+    document.getElementById("submitSubReqBtn").addEventListener("click", () => {
+      if (!state.selectedPlan) return;
+      const phone = document.getElementById("subPhoneInput").value.replace(/\D/g, "");
+      if (phone.length !== 10) { toast("Enter valid 10-digit mobile number"); return; }
+      const utr = document.getElementById("subUtrInput").value.trim();
+      const id = "KB-" + Math.floor(1000 + Math.random() * 9000);
+      const newReq = {
+        id,
+        ts: Date.now(),
+        planCode: state.selectedPlan.code,
+        planLabel: state.selectedPlan.label,
+        days: state.selectedPlan.days,
+        amount: state.selectedPlan.price,
+        phone,
+        storeName: state.shop.name || ("Store " + phone.slice(-4)),
+        utr,
+        date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short" }),
+        status: "pending"
+      };
+      state.subRequests.unshift(newReq);
+      Store.set("kb_sub_requests", state.subRequests);
+      fbWrite("subRequests/" + id, newReq);
+      document.getElementById("subPayBox").classList.remove("open");
+      document.getElementById("subUtrInput").value = "";
+      renderSubPlansAndAdmin();
+      toast(`Request ${id} submitted — Waiting for approval!`);
+    });
+    document.getElementById("cancelReqBtn").addEventListener("click", () => {
+      const idx = state.subRequests.findIndex(r => r.status === "pending");
+      if (idx >= 0) {
+        const rem = state.subRequests[idx];
+        state.subRequests.splice(idx, 1);
+        Store.set("kb_sub_requests", state.subRequests);
+        if (rem && rem.id) fbWrite("subRequests/" + rem.id, null);
+        renderSubPlansAndAdmin();
+        toast("Pending request cancelled");
+      }
+    });
+    document.getElementById("waAdminPingBtn").addEventListener("click", () => {
+      const r = state.subRequests.find(x => x.status === "pending");
+      if (!r) return;
+      const msg = encodeURIComponent("Hi Admin, I paid Rs." + r.amount + " for KiranaBill Pro (" + r.planLabel + ").\nRequest ID: " + r.id + "\nMobile: " + r.phone + (r.utr ? "\nUTR: " + r.utr : "") + "\nPlease approve!");
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    });
+    document.getElementById("admSavePlansBtn").addEventListener("click", () => {
+      if (!state.adminUnlocked) {
+        toast("Admin login required");
+        return;
+      }
+      state.subConfig.adminUpi = document.getElementById("admUpiId").value.trim() || "zalasb007@okaxis";
+      state.subConfig.p1m = Math.max(1, Number(document.getElementById("admPrice1M").value) || 99);
+      state.subConfig.p3m = Math.max(1, Number(document.getElementById("admPrice3M").value) || 249);
+      state.subConfig.p1y = Math.max(1, Number(document.getElementById("admPrice1Y").value) || 599);
+      Store.set("kb_sub_config", state.subConfig);
+      fbWrite("subConfig", state.subConfig);
+      renderSubPlansAndAdmin();
+      toast("Plan prices & Admin UPI updated!");
+    });
+
+    // Maintenance Mode Listeners
+    document.getElementById("admStartMaintBtn").addEventListener("click", () => {
+      if (!state.adminUnlocked) { toast("Admin login required"); return; }
+      const mins = Math.max(1, parseInt(document.getElementById("admMaintMins").value, 10) || 60);
+      const msg = document.getElementById("admMaintMsg").value.trim() || "Technical maintenance in progress.";
+      state.maint = { active: true, until: Date.now() + mins * 60000, msg };
+      Store.set("kb_maint", state.maint);
+      fbWrite("maint", state.maint);
+      renderMaintenance();
+      toast(`Maintenance mode ON for ${mins} mins`);
+    });
+    document.getElementById("admStopMaintBtn").addEventListener("click", () => {
+      if (!state.adminUnlocked) { toast("Admin login required"); return; }
+      state.maint.active = false;
+      Store.set("kb_maint", state.maint);
+      fbWrite("maint", state.maint);
+      renderMaintenance();
+      toast("Maintenance mode turned OFF");
+    });
+    function verifyAdminCreds(mobile, code) {
+      const m = String(mobile || "").replace(/\D/g, "");
+      const c = String(code || "").trim().toUpperCase();
+      return m === String(state.adminCreds.mobile).replace(/\D/g, "") && c === String(state.adminCreds.code).trim().toUpperCase();
+    }
+
+    function setAdminVisibility(open) {
+      state.adminUnlocked = Boolean(open);
+      const panel = document.getElementById("adminPanelDetails");
+      const demoBar = document.getElementById("demoPreviewBar");
+      panel.style.display = open ? "block" : "none";
+      demoBar.style.display = open ? "flex" : "none";
+      if (open) {
+        const fbUrlEl = document.getElementById("admFbUrl");
+        const fbAuthEl = document.getElementById("admFbAuth");
+        if (fbUrlEl) fbUrlEl.value = (state.fbCfg && state.fbCfg.url) || DEFAULT_FIREBASE_URL || "";
+        if (fbAuthEl) fbAuthEl.value = (state.fbCfg && state.fbCfg.auth) || "";
+        setFbBadge(getFbBase() ? "Cloud Ready" : "Offline Local", getFbBase() ? true : null);
+        panel.open = true;
+        switchTab("pro");
+        setTimeout(() => panel.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+      } else {
+        panel.open = false;
+      }
+    }
+
+    // Quiet long-press (2.5s) on Maintenance heading to reveal unlock box
+    let maintHoldTimer = null;
+    const maintTitleEl = document.getElementById("maintTitleTap");
+    const startMaintHold = () => {
+      clearTimeout(maintHoldTimer);
+      maintHoldTimer = setTimeout(() => {
+        document.getElementById("maintUnlockWrap").style.display = "block";
+      }, 2500);
+    };
+    const clearMaintHold = () => clearTimeout(maintHoldTimer);
+    maintTitleEl.addEventListener("pointerdown", startMaintHold);
+    maintTitleEl.addEventListener("pointerup", clearMaintHold);
+    maintTitleEl.addEventListener("pointerleave", clearMaintHold);
+    maintTitleEl.addEventListener("pointercancel", clearMaintHold);
+
+    // Desktop-only keyboard shortcut (Ctrl+Shift+K) for Admin Verification modal
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (state.maint && state.maint.active) {
+          document.getElementById("maintUnlockWrap").style.display = "block";
+        } else {
+          document.getElementById("adminLoginModal").classList.add("open");
+          document.getElementById("admLoginMobile").focus();
+        }
+      }
+    });
+
+    // Admin Login Modal buttons
+    document.getElementById("closeAdminLoginBtn").addEventListener("click", () => {
+      document.getElementById("adminLoginModal").classList.remove("open");
+    });
+    document.getElementById("admLoginSubmitBtn").addEventListener("click", () => {
+      const m = document.getElementById("admLoginMobile").value;
+      const c = document.getElementById("admLoginCode").value;
+      if (!verifyAdminCreds(m, c)) {
+        toast("Invalid Admin Mobile or Unique Code");
+        return;
+      }
+      document.getElementById("adminLoginModal").classList.remove("open");
+      document.getElementById("admLoginMobile").value = "";
+      document.getElementById("admLoginCode").value = "";
+      setAdminVisibility(true);
+      toast("Admin Console unlocked");
+    });
+    document.getElementById("admLockBtn").addEventListener("click", () => {
+      setAdminVisibility(false);
+      toast("Admin Console locked & hidden");
+    });
+    document.getElementById("admSaveCredBtn").addEventListener("click", () => {
+      if (!state.adminUnlocked) return;
+      const nm = document.getElementById("admCredMobile").value.replace(/\D/g, "");
+      const nc = document.getElementById("admCredCode").value.trim().toUpperCase();
+      if (nm.length !== 10 || nc.length < 6) {
+        toast("Enter valid 10-digit mobile & 6+ char code");
+        return;
+      }
+      state.adminCreds = { mobile: nm, code: nc };
+      Store.set("kb_admin_creds", state.adminCreds);
+      toast("Admin Mobile & Unique Code updated!");
+    });
+
+    // Maintenance Unlock using Admin Mobile + Unique Code
+    document.getElementById("maintUnlockBtn").addEventListener("click", () => {
+      const m = document.getElementById("maintUnlockMobile").value;
+      const c = document.getElementById("maintUnlockCode").value;
+      if (!verifyAdminCreds(m, c)) { toast("Invalid Admin Mobile or Code"); return; }
+      state.maint.active = false;
+      Store.set("kb_maint", state.maint);
+      fbWrite("maint", state.maint);
+      document.getElementById("maintUnlockMobile").value = "";
+      document.getElementById("maintUnlockCode").value = "";
+      document.getElementById("maintUnlockWrap").style.display = "none";
+      renderMaintenance();
+      toast("Unlocked & Maintenance OFF");
+    });
+
+
+
+    // Cloud Live Sync (Firebase RTDB REST) Listeners
+    document.getElementById("admFbSaveBtn").addEventListener("click", async () => {
+      if (!state.adminUnlocked) { toast("Admin login required"); return; }
+      const url = document.getElementById("admFbUrl").value.trim().replace(/\/+$/, "");
+      const auth = document.getElementById("admFbAuth").value.trim();
+      state.fbCfg = { url, auth };
+      Store.set("kb_fb_cfg", state.fbCfg);
+      if (!url) {
+        setFbBadge("Offline Local", null);
+        toast("Switched to local-only mode");
+        return;
+      }
+      const ok = await fbWrite("meta", { app: "KiranaBill", updatedAt: Date.now() });
+      if (ok) {
+        await fbWrite("subConfig", state.subConfig);
+        if (state.notif) await fbWrite("notif", state.notif);
+        await fbWrite("maint", state.maint);
+        toast("Firebase Cloud Live Sync connected!");
+      } else {
+        toast("Connection failed — check Firebase URL & Rules");
+      }
+    });
+    document.getElementById("admFbPullBtn").addEventListener("click", () => {
+      syncFromCloud(true);
+    });
+    // Initial pull + periodic live refresh every 15s when visible & online
+    setTimeout(() => { if (navigator.onLine && getFbBase()) syncFromCloud(false); }, 800);
+    setInterval(() => {
+      if (!document.hidden && navigator.onLine && getFbBase()) syncFromCloud(false);
+    }, 15000);
+
+        // Notification Broadcast Listeners
+    document.getElementById("admSendNotifBtn").addEventListener("click", () => {
+      if (!state.adminUnlocked) { toast("Admin login required"); return; }
+      const title = document.getElementById("admNotifTitle").value.trim() || "Store Notice";
+      const body = document.getElementById("admNotifBody").value.trim();
+      const type = document.getElementById("admNotifType").value;
+      if (!body) { toast("Enter notification message"); return; }
+      state.notif = { id: "n" + Date.now(), title, body, type };
+      state.notifDismissedId = "";
+      Store.set("kb_notif", state.notif);
+      Store.set("kb_notif_dismissed", "");
+      fbWrite("notif", state.notif);
+      document.getElementById("admNotifBody").value = "";
+      renderNotifBar();
+      toast(getFbBase() ? "Notification broadcast LIVE to all mobiles!" : "Notification saved locally (connect Cloud Sync for all mobiles)");
+    });
+    document.getElementById("admClearNotifBtn").addEventListener("click", () => {
+      if (!state.adminUnlocked) { toast("Admin login required"); return; }
+      state.notif = null;
+      Store.set("kb_notif", null);
+      fbWrite("notif", null);
+      renderNotifBar();
+      toast("Notification cleared");
+    });
+    document.getElementById("dismissNotifBtn").addEventListener("click", () => {
+      if (state.notif) {
+        state.notifDismissedId = state.notif.id;
+        Store.set("kb_notif_dismissed", state.notifDismissedId);
+      }
+      renderNotifBar();
+    });
+    document.getElementById("bellNotifBtn").addEventListener("click", () => {
+      if (!state.notif || !state.notif.body) { toast("No new notifications"); return; }
+      state.notifDismissedId = "";
+      Store.set("kb_notif_dismissed", "");
+      renderNotifBar();
+    });
+
     // Init
     applyPageSizeCSS();
+    renderMaintenance();
+    renderNotifBar();
     renderQuickChips();
     renderBill();
     renderStock();
     renderHistory();
-  
-    // Offline PWA Service Worker registration
+  </script>
+  <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
