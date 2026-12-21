@@ -201,6 +201,37 @@
       background: var(--accent-soft);
       color: var(--accent);
     }
+    .tab-count.alert-dot {
+      background: var(--due-bg);
+      color: var(--due);
+      border: 1px solid var(--due-border);
+    }
+    .alert-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: var(--radius);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+    .alert-banner.critical {
+      background: var(--due-bg);
+      border-color: var(--due-border);
+      color: var(--due);
+    }
+    .alert-banner strong { font-weight: 700; }
+    .alert-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
 
     /* Main Container */
     .container {
@@ -288,8 +319,14 @@
       grid-template-columns: 1.7fr 0.75fr 0.8fr 0.95fr;
       gap: 8px;
     }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
     @media (max-width: 560px) {
       .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
       .grid-add { grid-template-columns: 1fr 1fr; }
     }
     .field label {
@@ -942,13 +979,128 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
+    .change-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .change-val {
+      font-weight: 800;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      color: var(--paid);
+    }
+    .change-val.short { color: var(--due); }
+
+    /* A4 Dual Copy Print Container (hidden on screen, shown only when printing A4) */
+    #a4PrintSheet { display: none; }
+    .a4-copy {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 14px 16px;
+      background: #fff;
+      color: #111827;
+      font-size: 11.5px;
+      page-break-inside: avoid;
+    }
+    .a4-copy-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1.5px solid #0f172a;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .a4-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border: 1.5px solid #0f172a;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .a4-cut {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0;
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .a4-cut::before, .a4-cut::after {
+      content: "";
+      flex: 1;
+      border-top: 1px dashed #94a3b8;
+    }
+    .a4-signs {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 6px;
+      font-size: 10.5px;
+      color: #334155;
+    }
+    .a4-signs div {
+      border-top: 1px solid #94a3b8;
+      padding-top: 4px;
+      min-width: 120px;
+      text-align: center;
+    }
+
     @media print {
-      body { background: #fff; }
-      .header, .no-print, .toast, .modal-bg, .rc-upsell, .receipt-zigzag { display: none !important; }
-      .container { max-width: 100%; padding: 0; }
-      .pos-grid { display: block; }
-      .receipt-shell { filter: none; }
-      .receipt { border: none; padding: 6px; }
+      body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      .header, .no-print, .toast, .modal-bg, .rc-upsell, .receipt-zigzag, .alert-banner { display: none !important; }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      .pos-grid { display: block !important; }
+      .receipt-shell { filter: none !important; }
+
+      body.print-58mm #a4PrintSheet { display: none !important; }
+      body.print-58mm .receipt {
+        width: 54mm !important;
+        margin: 0 auto !important;
+        border: none !important;
+        padding: 2mm !important;
+        font-size: 9.5px !important;
+      }
+      body.print-58mm .rc-shop { font-size: 12px !important; }
+      body.print-58mm .rc-grand { font-size: 12.5px !important; }
+      body.print-58mm .rc-table td, body.print-58mm .rc-table th { font-size: 9px !important; padding: 3px 1px !important; }
+      body.print-58mm .rc-qr canvas { width: 48px !important; height: 48px !important; }
+
+      body.print-80mm #a4PrintSheet { display: none !important; }
+      body.print-80mm .receipt {
+        width: 74mm !important;
+        margin: 0 auto !important;
+        border: none !important;
+        padding: 3mm !important;
+        font-size: 11px !important;
+      }
+      body.print-80mm .rc-shop { font-size: 14px !important; }
+      body.print-80mm .rc-grand { font-size: 14px !important; }
+
+      body.print-a4 #view-bill,
+      body.print-a4 #view-stock,
+      body.print-a4 #view-history,
+      body.print-a4 #view-pro { display: none !important; }
+      body.print-a4 #a4PrintSheet {
+        display: block !important;
+        width: 100% !important;
+        padding: 8mm !important;
+      }
     }
   </style>
   <meta name="theme-color" content="#0f172a" />
@@ -969,7 +1121,7 @@
           <h1>KiranaBill</h1>
           <div class="brand-meta">
             <span class="offline-dot"></span>
-            <span>Offline POS &amp; Ledger</span>
+            <span>Offline POS • Cash &amp; Udhar</span>
           </div>
         </div>
       </div>
@@ -986,7 +1138,7 @@
       </button>
       <button class="tab-btn" data-tab="stock" type="button">
         <svg class="ico" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-        Stock <span class="tab-count" id="stockCount">0</span>
+        Stock <span class="tab-count" id="stockCount">0</span> <span class="tab-count alert-dot" id="stockAlertBadge" style="display:none;">0!</span>
       </button>
       <button class="tab-btn" data-tab="history" type="button">
         <svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
@@ -1000,6 +1152,14 @@
   </header>
 
   <main class="container">
+    <div id="globalStockAlert" class="alert-banner no-print">
+      <div class="alert-left">
+        <svg class="ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <span id="globalStockAlertText">Low stock alert</span>
+      </div>
+      <button id="viewLowStockBtn" class="btn btn-xs btn-outline" type="button">Review Stock</button>
+    </div>
+
     <!-- TAB 1: NEW BILL -->
     <section id="view-bill" class="view active">
       <div class="pos-grid">
@@ -1100,9 +1260,19 @@
                 <div class="field">
                   <label>Payment Status</label>
                   <div class="seg">
-                    <button id="statusPaidBtn" class="active-paid" type="button">Jama (Paid)</button>
+                    <button id="statusPaidBtn" class="active-paid" type="button">Cash</button>
                     <button id="statusPendingBtn" type="button">Udhar (Due)</button>
                   </div>
+                </div>
+              </div>
+              <div class="change-box" id="cashChangeBox">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <label for="cashReceivedInput" style="margin:0;white-space:nowrap;font-size:12px;color:var(--ink-2);">Cash Received (₹)</label>
+                  <input id="cashReceivedInput" type="number" min="0" step="1" placeholder="e.g. 500" class="num" style="height:32px;width:110px;" />
+                </div>
+                <div>
+                  <span style="color:var(--muted);font-size:12px;" id="changeLabel">Change:</span>
+                  <span class="change-val" id="changeVal">₹0.00</span>
                 </div>
               </div>
             </div>
@@ -1125,7 +1295,7 @@
               </div>
               <div class="rc-meta" style="align-items:center;">
                 <span>TO: <strong id="rcCust">Walk-in</strong></span>
-                <span id="rcStatusBadge" class="tag tag-paid">JAMA</span>
+                <span id="rcStatusBadge" class="tag tag-paid">CASH</span>
               </div>
 
               <table class="rc-table">
@@ -1179,25 +1349,25 @@
           </div>
 
           <div class="action-grid no-print">
-            <button id="saveBillBtn" class="btn btn-primary" type="button">
-              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-              Save Bill
-            </button>
             <button id="waShareBtn" class="btn btn-wa" type="button">
               <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               WhatsApp Bill
+            </button>
+            <button id="printBtn" class="btn btn-primary" type="button">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span id="printBtnLabel">Print (80mm)</span>
             </button>
             <button id="copyTextBtn" class="btn btn-outline" type="button">
               <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               Copy Text
             </button>
-            <button id="printBtn" class="btn btn-outline" type="button">
-              <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              Print / PDF
+            <button id="newBillBtn" class="btn btn-outline" type="button">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              New Bill
             </button>
           </div>
           <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:8px;" class="no-print">
-            <span id="previewPlanPill">Free watermark active</span>
+            Auto-save ON • <span id="previewPlanPill">Free watermark active</span>
           </div>
         </div>
       </div>
@@ -1205,10 +1375,25 @@
 
     <!-- TAB 2: STOCK / BARCODE CATALOG -->
     <section id="view-stock" class="view">
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Products</div>
+          <div class="kpi-val" id="stkKpiTotal">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" style="color:var(--warn);">Low Stock Alert</div>
+          <div class="kpi-val" id="stkKpiLow" style="color:var(--warn);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" style="color:var(--due);">Out of Stock</div>
+          <div class="kpi-val" id="stkKpiOut" style="color:var(--due);">0</div>
+        </div>
+      </div>
+
       <div class="panel">
         <div class="panel-head">
-          <h2 class="panel-title">Add Product to Barcode Catalog</h2>
-          <span class="tag">Stored locally</span>
+          <h2 class="panel-title">Add / Update Product</h2>
+          <span class="tag">Auto-deduct on bill save</span>
         </div>
         <div class="panel-body">
           <div class="grid-2">
@@ -1225,6 +1410,8 @@
               <label for="stkName">Product Name</label>
               <input id="stkName" type="text" placeholder="Maggi Noodles 70g" />
             </div>
+          </div>
+          <div class="grid-3" style="margin-top:10px;">
             <div class="field">
               <label for="stkUnit">Unit</label>
               <select id="stkUnit">
@@ -1240,17 +1427,31 @@
               <label for="stkRate">Selling Rate (₹)</label>
               <input id="stkRate" type="number" min="0" step="0.5" placeholder="14.00" class="num" />
             </div>
+            <div class="field">
+              <label for="stkQty">Stock Qty</label>
+              <input id="stkQty" type="number" min="0" step="1" value="10" class="num" />
+            </div>
           </div>
-          <button id="saveStockBtn" class="btn btn-primary btn-block" type="button" style="margin-top:12px;">
-            Save Product
-          </button>
+          <div class="grid-2" style="margin-top:10px;align-items:end;">
+            <div class="field">
+              <label for="stkLow">Low Stock Alert At (≤ Qty)</label>
+              <input id="stkLow" type="number" min="1" step="1" value="5" class="num" />
+            </div>
+            <button id="saveStockBtn" class="btn btn-primary btn-block" type="button">
+              Save Product
+            </button>
+          </div>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-head" style="flex-wrap:wrap;">
-          <h2 class="panel-title">Barcode Catalog</h2>
-          <input id="stockSearch" type="text" placeholder="Filter name or barcode..." style="height:32px;max-width:220px;font-size:12.5px;" />
+          <input id="stockSearch" type="text" placeholder="Filter name or barcode..." style="height:32px;flex:1;min-width:150px;max-width:240px;font-size:12.5px;" />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-xs btn-dark stk-filter-btn" data-sfilter="all" type="button">All</button>
+            <button class="btn btn-xs btn-outline stk-filter-btn" data-sfilter="low" type="button">Low Stock</button>
+            <button class="btn btn-xs btn-outline stk-filter-btn" data-sfilter="out" type="button">Out</button>
+          </div>
         </div>
         <div class="table-scroll">
           <table class="data-table">
@@ -1259,6 +1460,7 @@
                 <th>Product</th>
                 <th>Barcode</th>
                 <th style="text-align:right;">Rate</th>
+                <th style="text-align:center;">Stock</th>
                 <th style="text-align:right;">Action</th>
               </tr>
             </thead>
@@ -1276,7 +1478,7 @@
           <div class="kpi-val" id="kpiTotal">₹0</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label" style="color:var(--paid);">Jama (Collected)</div>
+          <div class="kpi-label" style="color:var(--paid);">Cash (Collected)</div>
           <div class="kpi-val" id="kpiPaid" style="color:var(--paid);">₹0</div>
         </div>
         <div class="kpi-card">
@@ -1290,7 +1492,7 @@
           <input id="histSearch" type="text" placeholder="Search customer or bill #..." style="height:32px;flex:1;min-width:160px;max-width:280px;font-size:12.5px;" />
           <div style="display:flex;gap:6px;">
             <button class="btn btn-xs btn-dark filter-btn" data-filter="all" type="button">All</button>
-            <button class="btn btn-xs btn-outline filter-btn" data-filter="paid" type="button">Jama</button>
+            <button class="btn btn-xs btn-outline filter-btn" data-filter="paid" type="button">Cash</button>
             <button class="btn btn-xs btn-outline filter-btn" data-filter="pending" type="button">Udhar</button>
           </div>
         </div>
@@ -1368,15 +1570,64 @@
               <input id="shopUpiInput" type="text" class="mono" placeholder="shopname@okaxis" />
             </div>
           </div>
-          <div class="grid-2" style="margin-top:10px;align-items:end;">
+          <div class="grid-2" style="margin-top:10px;">
             <div class="field">
               <label for="shopLogoInput">Shop Logo (PNG/JPG)</label>
               <input id="shopLogoInput" type="file" accept="image/*" style="padding:6px 8px;" />
             </div>
-            <div style="display:flex;gap:8px;">
-              <button id="saveShopBtn" class="btn btn-primary" style="flex:1;" type="button">Save Profile</button>
-              <button id="clearLogoBtn" class="btn btn-outline" type="button">Reset Logo</button>
+            <div class="field">
+              <label for="shopFooterNote">Invoice Note / Terms (Optional)</label>
+              <input id="shopFooterNote" type="text" placeholder="Goods once sold will not be returned." />
             </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button id="saveShopBtn" class="btn btn-primary" style="flex:1;" type="button">Save Profile</button>
+            <button id="clearLogoBtn" class="btn btn-outline" type="button">Reset Logo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Print Size &amp; Receipt Format</h2>
+          <span class="tag tag-accent" id="printSizeBadge">80mm Thermal</span>
+        </div>
+        <div class="panel-body">
+          <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+            Select your ordinary thermal printer roll or A4 sheet (prints <strong>Customer Copy + Store Copy</strong> on one page with a cut line).
+          </p>
+          <div class="grid-3">
+            <button class="btn btn-outline print-opt-btn" data-psize="58mm" type="button" style="height:auto;padding:10px;flex-direction:column;gap:2px;">
+              <strong>58mm</strong>
+              <span style="font-size:10.5px;color:var(--muted);font-weight:500;">Mini Thermal</span>
+            </button>
+            <button class="btn btn-dark print-opt-btn" data-psize="80mm" type="button" style="height:auto;padding:10px;flex-direction:column;gap:2px;">
+              <strong>80mm</strong>
+              <span style="font-size:10.5px;opacity:0.85;font-weight:500;">Standard POS</span>
+            </button>
+            <button class="btn btn-outline print-opt-btn" data-psize="a4" type="button" style="height:auto;padding:10px;flex-direction:column;gap:2px;">
+              <strong>A4 (2 Copy)</strong>
+              <span style="font-size:10.5px;color:var(--muted);font-weight:500;">Customer + Store</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Offline Backup &amp; Restore</h2>
+          <span class="tag">JSON Export</span>
+        </div>
+        <div class="panel-body">
+          <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+            Save a local backup of all bills, stock quantities, and shop settings before clearing browser data or switching phones.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="exportBackupBtn" class="btn btn-outline" type="button">Export Backup (.json)</button>
+            <label class="btn btn-outline" style="margin:0;cursor:pointer;">
+              Import Backup
+              <input id="importBackupInput" type="file" accept=".json,application/json" style="display:none;" />
+            </label>
           </div>
         </div>
       </div>
@@ -1439,6 +1690,9 @@
     </section>
   </main>
 
+  <!-- A4 Dual Copy Print Sheet (Customer Copy + Store Copy) -->
+  <div id="a4PrintSheet"></div>
+
   <!-- Camera Barcode Modal -->
   <div id="scanModal" class="modal-bg" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -1481,12 +1735,12 @@
     const SECRET_SALT = "KIRANABILL_2026_GUJ";
 
     const DEFAULT_CATALOG = [
-      { barcode: "8901262010016", name: "Amul Gold 500ml", unit: "pack", rate: 33 },
-      { barcode: "8901058851234", name: "Maggi Noodles 70g", unit: "pack", rate: 14 },
-      { barcode: "8901030865214", name: "Parle-G Biscuit", unit: "pack", rate: 10 },
-      { barcode: "8901063151017", name: "Tata Salt 1kg", unit: "kg", rate: 28 },
-      { barcode: "8901030704017", name: "Lifebuoy Soap", unit: "pcs", rate: 35 },
-      { barcode: "8901491101837", name: "Kurkure Masala", unit: "pack", rate: 20 }
+      { barcode: "8901262010016", name: "Amul Gold 500ml", unit: "pack", rate: 33, qty: 4, lowAlert: 6 },
+      { barcode: "8901058851234", name: "Maggi Noodles 70g", unit: "pack", rate: 14, qty: 18, lowAlert: 5 },
+      { barcode: "8901030865214", name: "Parle-G Biscuit", unit: "pack", rate: 10, qty: 0, lowAlert: 8 },
+      { barcode: "8901063151017", name: "Tata Salt 1kg", unit: "kg", rate: 28, qty: 12, lowAlert: 4 },
+      { barcode: "8901030704017", name: "Lifebuoy Soap", unit: "pcs", rate: 35, qty: 3, lowAlert: 5 },
+      { barcode: "8901491101837", name: "Kurkure Masala", unit: "pack", rate: 20, qty: 15, lowAlert: 5 }
     ];
 
     const QUICK_ITEMS = [
@@ -1505,16 +1759,24 @@
         { id: "d2", name: "Tata Salt 1kg", barcode: "8901063151017", qty: 1, unit: "kg", rate: 28 }
       ]),
       status: "paid",
-      catalog: Store.get("kb_catalog", DEFAULT_CATALOG),
+      catalog: Store.get("kb_catalog", DEFAULT_CATALOG).map(p => ({
+        ...p,
+        qty: p.qty !== undefined ? Number(p.qty) : 10,
+        lowAlert: p.lowAlert !== undefined ? Number(p.lowAlert) : 5
+      })),
+      stockFilter: "all",
       history: Store.get("kb_history", []),
       filter: "all",
-      shop: Store.get("kb_shop", {
+      shop: {
         name: "Shreeji General Store",
         phone: "9876543210",
         addr: "Main Bazaar, Rajkot",
         upi: "shreejistore@okaxis",
-        logoData: ""
-      }),
+        logoData: "",
+        printSize: "80mm",
+        footerNote: "Goods once sold will not be returned.",
+        ...(Store.get("kb_shop", {}) || {})
+      },
       proExpiresAt: Number(Store.get("kb_pro_expires", 0)) || 0,
       demoPro: Boolean(Store.get("kb_demo_pro", false))
     };
@@ -1616,6 +1878,214 @@
       });
     }
 
+    function amountInWords(num) {
+      const n = Math.round(Number(num) || 0);
+      if (n === 0) return "Rupees Zero Only";
+      const ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+      const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+      const two = (x) => x < 20 ? ones[x] : tens[Math.floor(x / 10)] + (x % 10 ? " " + ones[x % 10] : "");
+      const three = (x) => (x >= 100 ? ones[Math.floor(x / 100)] + " Hundred" + (x % 100 ? " " : "") : "") + (x % 100 ? two(x % 100) : "");
+      let out = "";
+      let rem = n;
+      if (rem >= 10000000) { out += two(Math.floor(rem / 10000000)) + " Crore "; rem %= 10000000; }
+      if (rem >= 100000) { out += two(Math.floor(rem / 100000)) + " Lakh "; rem %= 100000; }
+      if (rem >= 1000) { out += two(Math.floor(rem / 1000)) + " Thousand "; rem %= 1000; }
+      if (rem > 0) out += three(rem);
+      return "Rupees " + out.trim() + " Only";
+    }
+
+    function updatePrintSizeUI() {
+      const sz = state.shop.printSize || "80mm";
+      const labelMap = { "58mm": "58mm Thermal", "80mm": "80mm Thermal", "a4": "A4 (2 Copy)" };
+      const btnMap = { "58mm": "Print (58mm)", "80mm": "Print (80mm)", "a4": "Print A4 (2)" };
+      document.getElementById("printBtnLabel").textContent = btnMap[sz] || "Print (80mm)";
+      document.getElementById("printSizeBadge").textContent = labelMap[sz] || "80mm Thermal";
+      document.body.classList.remove("print-58mm", "print-80mm", "print-a4");
+      document.body.classList.add("print-" + sz);
+      document.querySelectorAll(".print-opt-btn").forEach(b => {
+        const active = b.dataset.psize === sz;
+        b.className = "btn print-opt-btn " + (active ? "btn-dark" : "btn-outline");
+      });
+    }
+
+    function applyPageSizeCSS() {
+      const sz = state.shop.printSize || "80mm";
+      let styleTag = document.getElementById("dynamicPageStyle");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "dynamicPageStyle";
+        document.head.appendChild(styleTag);
+      }
+      if (sz === "58mm") styleTag.textContent = "@media print { @page { size: 58mm auto; margin: 2mm; } }";
+      else if (sz === "80mm") styleTag.textContent = "@media print { @page { size: 80mm auto; margin: 2mm; } }";
+      else styleTag.textContent = "@media print { @page { size: A4 portrait; margin: 6mm; } }";
+    }
+
+    function buildA4CopyHTML(copyTitle) {
+      const pro = isPro();
+      const { subtotal, disc, total } = calcTotals();
+      const cust = document.getElementById("custName").value.trim() || "Walk-in Customer";
+      const custPhone = document.getElementById("custPhone").value.trim();
+      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      const shopName = pro ? (state.shop.name || "My General Store") : "General Store Bill";
+      const shopSub = pro ? [state.shop.addr, state.shop.phone ? "Ph: " + state.shop.phone : ""].filter(Boolean).join(" • ") : "Digital Cash & Udhar Invoice";
+      const rows = state.items.map((it, idx) => `
+        <tr>
+          <td style="padding:4px 6px;border-bottom:1px solid #e2e8f0;">${idx + 1}</td>
+          <td style="padding:4px 6px;border-bottom:1px solid #e2e8f0;"><strong>${esc(it.name)}</strong>${it.barcode ? ` <span style="font-size:9px;color:#64748b;">(${esc(it.barcode)})</span>` : ""}</td>
+          <td style="padding:4px 6px;border-bottom:1px solid #e2e8f0;text-align:right;" class="num">${it.qty} ${esc(it.unit)}</td>
+          <td style="padding:4px 6px;border-bottom:1px solid #e2e8f0;text-align:right;" class="num">${fmtINR(it.rate)}</td>
+          <td style="padding:4px 6px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;" class="num">${fmtINR(it.qty * it.rate)}</td>
+        </tr>
+      `).join("");
+
+      const foot = pro
+        ? `<div>${esc(state.shop.footerNote || "Thank you for your business!")}</div>${state.shop.upi ? `<div style="margin-top:2px;font-family:var(--mono);font-size:10px;">UPI: ${esc(state.shop.upi)}</div>` : ""}`
+        : `<div>${esc(state.shop.footerNote || "Thank you for shopping with us.")}</div><div style="margin-top:2px;font-weight:700;color:#475569;">Powered by KiranaBill • Free Version</div>`;
+
+      return `
+        <div class="a4-copy">
+          <div class="a4-copy-head">
+            <div>
+              <div style="font-size:16px;font-weight:800;">${esc(shopName)}</div>
+              <div style="font-size:10.5px;color:#475569;">${esc(shopSub)}</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="a4-badge">${copyTitle}</span>
+              <div style="font-family:var(--mono);font-size:11px;margin-top:4px;"><strong>INV #${state.billNo}</strong> • ${dateStr}</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px;">
+            <div><strong>Bill To:</strong> ${esc(cust)}${custPhone ? ` (${esc(custPhone)})` : ""}</div>
+            <div><strong>Payment:</strong> <span style="font-weight:800;color:${state.status === "paid" ? "#067647" : "#b42318"};">${state.status === "paid" ? "CASH" : "UDHAR"}</span></div>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:6px;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="padding:4px 6px;text-align:left;width:28px;">#</th>
+                <th style="padding:4px 6px;text-align:left;">Item Description</th>
+                <th style="padding:4px 6px;text-align:right;">Qty</th>
+                <th style="padding:4px 6px;text-align:right;">Rate</th>
+                <th style="padding:4px 6px;text-align:right;">Amount</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:6px;">
+            <div style="font-size:10px;color:#334155;max-width:60%;">
+              <strong>Amount in Words:</strong> ${amountInWords(total)}
+              <div style="margin-top:4px;color:#64748b;">${foot}</div>
+            </div>
+            <div style="min-width:160px;font-size:11px;">
+              <div style="display:flex;justify-content:space-between;padding:2px 0;"><span>Subtotal:</span><span class="num">${fmtINR(subtotal)}</span></div>
+              ${disc > 0 ? `<div style="display:flex;justify-content:space-between;padding:2px 0;color:#b54708;"><span>Discount:</span><span class="num">-${fmtINR(disc)}</span></div>` : ""}
+              <div style="display:flex;justify-content:space-between;padding:4px 0;border-top:1.5px solid #0f172a;font-size:13.5px;font-weight:800;"><span>Grand Total:</span><span class="num">${fmtINR(total)}</span></div>
+            </div>
+          </div>
+          <div class="a4-signs">
+            <div>Customer Signature</div>
+            <div>For ${esc(shopName)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderA4DualSheet() {
+      document.getElementById("a4PrintSheet").innerHTML =
+        buildA4CopyHTML("CUSTOMER COPY") +
+        `<div class="a4-cut">Cut Here</div>` +
+        buildA4CopyHTML("STORE COPY");
+    }
+
+    // Auto-save / update current bill without duplicating or double-deducting stock
+    function autoSaveCurrentBill(reason) {
+      if (state.items.length === 0) return { ok: false, reason: "empty" };
+      const existingIdx = state.history.findIndex(b => Number(b.billNo) === Number(state.billNo));
+      if (existingIdx === -1 && !isPro() && state.history.length >= 15) {
+        toast("Free limit (15 bills) reached — upgrade to Pro");
+        switchTab("pro");
+        return { ok: false, reason: "limit" };
+      }
+
+      const prevDeducted = existingIdx >= 0 ? (state.history[existingIdx].deductedMap || {}) : {};
+      const nextDeducted = {};
+      state.items.forEach(it => {
+        const key = it.barcode ? "bc:" + it.barcode : "nm:" + it.name.toLowerCase();
+        nextDeducted[key] = (nextDeducted[key] || 0) + Number(it.qty);
+      });
+
+      // Apply only delta to stock quantities
+      const allKeys = new Set([...Object.keys(prevDeducted), ...Object.keys(nextDeducted)]);
+      const newlyLow = [];
+      allKeys.forEach(key => {
+        const delta = (nextDeducted[key] || 0) - (prevDeducted[key] || 0);
+        if (delta === 0) return;
+        const prod = key.startsWith("bc:")
+          ? state.catalog.find(p => p.barcode === key.slice(3))
+          : state.catalog.find(p => p.name.toLowerCase() === key.slice(3));
+        if (prod) {
+          prod.qty = Math.max(0, Math.round((Number(prod.qty) - delta) * 10) / 10);
+          if (delta > 0 && prod.qty <= Number(prod.lowAlert || 5)) {
+            newlyLow.push(`${prod.name} (${prod.qty})`);
+          }
+        }
+      });
+      Store.set("kb_catalog", state.catalog);
+
+      const { disc, total } = calcTotals();
+      const rec = {
+        id: existingIdx >= 0 ? state.history[existingIdx].id : "b" + Date.now(),
+        billNo: state.billNo,
+        date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+        cust: document.getElementById("custName").value.trim() || "Walk-in",
+        phone: document.getElementById("custPhone").value.trim(),
+        items: state.items.map(x => ({ ...x })),
+        disc,
+        total,
+        status: state.status,
+        deductedMap: nextDeducted
+      };
+
+      if (existingIdx >= 0) state.history[existingIdx] = rec;
+      else state.history.unshift(rec);
+
+      Store.set("kb_history", state.history);
+      document.getElementById("histCount").textContent = state.history.length;
+      updateStockAlerts();
+
+      if (newlyLow.length > 0 && reason) {
+        toast(`Auto-saved #${rec.billNo} • Low Stock: ${newlyLow[0]}`);
+      } else if (reason) {
+        toast(`Auto-saved Bill #${rec.billNo}`);
+      }
+      return { ok: true, rec };
+    }
+
+    function updateCashChange() {
+      const box = document.getElementById("cashChangeBox");
+      box.style.display = state.status === "paid" ? "flex" : "none";
+      const { total } = calcTotals();
+      const rec = parseFloat(document.getElementById("cashReceivedInput").value);
+      const valEl = document.getElementById("changeVal");
+      const lblEl = document.getElementById("changeLabel");
+      if (isNaN(rec) || rec === 0) {
+        lblEl.textContent = "Change:";
+        valEl.textContent = "₹0.00";
+        valEl.className = "change-val";
+        return;
+      }
+      const diff = rec - total;
+      if (diff >= 0) {
+        lblEl.textContent = "Return Change:";
+        valEl.textContent = fmtINR(diff);
+        valEl.className = "change-val";
+      } else {
+        lblEl.textContent = "Short By:";
+        valEl.textContent = fmtINR(Math.abs(diff));
+        valEl.className = "change-val short";
+      }
+    }
+
     function renderPlanUI() {
       const pro = isPro();
       const hdrBtn = document.getElementById("headerPlanBtn");
@@ -1654,7 +2124,7 @@
 
       const sBadge = document.getElementById("rcStatusBadge");
       sBadge.className = "tag " + (state.status === "paid" ? "tag-paid" : "tag-due");
-      sBadge.textContent = state.status === "paid" ? "JAMA" : "UDHAR";
+      sBadge.textContent = state.status === "paid" ? "CASH" : "UDHAR";
 
       const list = document.getElementById("itemList");
       if (state.items.length === 0) {
@@ -1746,7 +2216,42 @@
 
       document.getElementById("stockCount").textContent = state.catalog.length;
       document.getElementById("histCount").textContent = state.history.length;
+      updateCashChange();
+      updateStockAlerts();
+      updatePrintSizeUI();
       renderPlanUI();
+    }
+
+    function getStockAlerts() {
+      const out = state.catalog.filter(p => Number(p.qty) <= 0);
+      const low = state.catalog.filter(p => Number(p.qty) > 0 && Number(p.qty) <= Number(p.lowAlert || 5));
+      return { out, low, total: out.length + low.length };
+    }
+
+    function updateStockAlerts() {
+      const { out, low, total } = getStockAlerts();
+      const badge = document.getElementById("stockAlertBadge");
+      const banner = document.getElementById("globalStockAlert");
+      const text = document.getElementById("globalStockAlertText");
+      if (total > 0) {
+        badge.style.display = "inline-block";
+        badge.textContent = total + "!";
+        banner.style.display = "flex";
+        banner.classList.toggle("critical", out.length > 0);
+        const parts = [];
+        if (out.length > 0) parts.push(`${out.length} Out of Stock (${out.slice(0, 2).map(x => x.name).join(", ")})`);
+        if (low.length > 0) parts.push(`${low.length} Low Stock (${low.slice(0, 2).map(x => `${x.name}: ${x.qty}`).join(", ")})`);
+        text.innerHTML = `<strong>Stock Alert:</strong> ${esc(parts.join(" • "))}`;
+      } else {
+        badge.style.display = "none";
+        banner.style.display = "none";
+      }
+      const stTot = document.getElementById("stkKpiTotal");
+      if (stTot) {
+        stTot.textContent = state.catalog.length;
+        document.getElementById("stkKpiLow").textContent = low.length;
+        document.getElementById("stkKpiOut").textContent = out.length;
+      }
     }
 
     let lastUnknownBarcode = "";
@@ -1769,36 +2274,64 @@
       Store.set("kb_draft_items", state.items);
       document.getElementById("barcodeInput").value = "";
       renderBill();
-      toast(`Added ${prod.name}`);
+      if (Number(prod.qty) <= 0) toast(`Added ${prod.name} (Out of stock!)`);
+      else if (Number(prod.qty) <= Number(prod.lowAlert || 5)) toast(`Added ${prod.name} (Low stock: ${prod.qty})`);
+      else toast(`Added ${prod.name}`);
     }
 
     function renderStock() {
+      updateStockAlerts();
       const q = document.getElementById("stockSearch").value.trim().toLowerCase();
       document.getElementById("stockCount").textContent = state.catalog.length;
-      const rows = state.catalog.filter(p => !q || p.name.toLowerCase().includes(q) || p.barcode.toLowerCase().includes(q));
+      const rows = state.catalog.filter(p => {
+        const mq = !q || p.name.toLowerCase().includes(q) || p.barcode.toLowerCase().includes(q);
+        const qty = Number(p.qty);
+        const low = Number(p.lowAlert || 5);
+        const mf = state.stockFilter === "all"
+          || (state.stockFilter === "out" && qty <= 0)
+          || (state.stockFilter === "low" && qty > 0 && qty <= low);
+        return mq && mf;
+      });
       const tbody = document.getElementById("stockList");
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:18px;">No matching barcode items.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;">No matching barcode items.</td></tr>`;
         return;
       }
-      tbody.innerHTML = rows.map(p => `
+      tbody.innerHTML = rows.map(p => {
+        const qty = Number(p.qty);
+        const low = Number(p.lowAlert || 5);
+        let cls = "tag-paid", label = `${qty} ${p.unit}`;
+        if (qty <= 0) { cls = "tag-due"; label = `Out (0)`; }
+        else if (qty <= low) { cls = "tag-warn"; label = `Low (${qty})`; }
+        return `
         <tr>
-          <td><strong>${esc(p.name)}</strong><div style="font-size:11px;color:var(--muted);">per ${p.unit}</div></td>
+          <td><strong>${esc(p.name)}</strong><div style="font-size:11px;color:var(--muted);">Alert ≤ ${low} ${p.unit}</div></td>
           <td class="mono" style="font-size:12px;color:var(--ink-2);">${esc(p.barcode)}</td>
           <td class="num" style="text-align:right;font-weight:700;">₹${p.rate}</td>
+          <td style="text-align:center;"><span class="tag ${cls} num">${label}</span></td>
           <td style="text-align:right;white-space:nowrap;">
+            <button class="btn btn-xs btn-outline" type="button" data-sact="restock" data-sbc="${esc(p.barcode)}" title="Add +10 stock">+10</button>
             <button class="btn btn-xs btn-outline" type="button" data-sact="bill" data-sbc="${esc(p.barcode)}">+ Bill</button>
-            <button class="btn btn-xs btn-danger-ghost" type="button" data-sact="del" data-sbc="${esc(p.barcode)}">Remove</button>
+            <button class="btn btn-xs btn-danger-ghost" type="button" data-sact="del" data-sbc="${esc(p.barcode)}">Del</button>
           </td>
-        </tr>
-      `).join("");
+        </tr>`;
+      }).join("");
 
       tbody.querySelectorAll("button[data-sbc]").forEach(btn => {
         btn.addEventListener("click", () => {
           const bc = btn.dataset.sbc;
-          if (btn.dataset.sact === "bill") {
+          const act = btn.dataset.sact;
+          if (act === "bill") {
             handleBarcodeLookup(bc);
             switchTab("bill");
+          } else if (act === "restock") {
+            const p = state.catalog.find(x => x.barcode === bc);
+            if (p) {
+              p.qty = Number(p.qty) + 10;
+              Store.set("kb_catalog", state.catalog);
+              renderStock();
+              toast(`Restocked ${p.name} → ${p.qty} ${p.unit}`);
+            }
           } else {
             state.catalog = state.catalog.filter(x => x.barcode !== bc);
             Store.set("kb_catalog", state.catalog);
@@ -1837,9 +2370,9 @@
           <td class="mono" style="font-weight:700;">#${b.billNo}<div style="font-size:10.5px;color:var(--muted);font-family:var(--sans);font-weight:400;">${b.date}</div></td>
           <td><strong>${esc(b.cust)}</strong><div style="font-size:11px;color:var(--muted);">${b.items.length} item${b.items.length > 1 ? "s" : ""}</div></td>
           <td class="num" style="text-align:right;font-weight:700;">${fmtShort(b.total)}</td>
-          <td><span class="tag ${b.status === "paid" ? "tag-paid" : "tag-due"}">${b.status === "paid" ? "JAMA" : "UDHAR"}</span></td>
+          <td><span class="tag ${b.status === "paid" ? "tag-paid" : "tag-due"}">${b.status === "paid" ? "CASH" : "UDHAR"}</span></td>
           <td style="text-align:right;white-space:nowrap;">
-            <button class="btn btn-xs btn-outline" type="button" data-hact="toggle" data-hid="${b.id}">${b.status === "paid" ? "Mark Udhar" : "Mark Jama"}</button>
+            <button class="btn btn-xs btn-outline" type="button" data-hact="toggle" data-hid="${b.id}">${b.status === "paid" ? "Mark Udhar" : "Mark Cash"}</button>
             <button class="btn btn-xs btn-outline" type="button" data-hact="load" data-hid="${b.id}">Open</button>
             <button class="btn btn-xs btn-danger-ghost" type="button" data-hact="del" data-hid="${b.id}">Del</button>
           </td>
@@ -1884,7 +2417,7 @@
       const lines = [
         pro ? `*${state.shop.name || "Store"}*` : `*General Store Bill*`,
         `Bill #${state.billNo} | ${new Date().toLocaleDateString("en-IN")}`,
-        `To: ${cust} (${state.status === "paid" ? "JAMA" : "UDHAR"})`,
+        `To: ${cust} (${state.status === "paid" ? "CASH" : "UDHAR"})`,
         "----------------------"
       ];
       state.items.forEach(it => lines.push(`${it.name} (${it.qty} ${it.unit} x ${it.rate}) = Rs.${(it.qty * it.rate).toFixed(0)}`));
@@ -1966,6 +2499,8 @@
       document.getElementById("shopPhoneInput").value = state.shop.phone || "";
       document.getElementById("shopAddrInput").value = state.shop.addr || "";
       document.getElementById("shopUpiInput").value = state.shop.upi || "";
+      document.getElementById("shopFooterNote").value = state.shop.footerNote || "";
+      updatePrintSizeUI();
       renderPlanUI();
     }
 
@@ -2022,40 +2557,45 @@
     document.getElementById("statusPaidBtn").addEventListener("click", () => { state.status = "paid"; updateStatusSeg(); renderBill(); });
     document.getElementById("statusPendingBtn").addEventListener("click", () => { state.status = "pending"; updateStatusSeg(); renderBill(); });
 
-    document.getElementById("saveBillBtn").addEventListener("click", () => {
-      if (state.items.length === 0) { toast("Add at least 1 item"); return; }
-      if (!isPro() && state.history.length >= 15) { toast("Free limit (15 bills) reached — upgrade to Pro"); switchTab("pro"); return; }
-      const { disc, total } = calcTotals();
-      const rec = {
-        id: "b" + Date.now(),
-        billNo: state.billNo,
-        date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
-        cust: document.getElementById("custName").value.trim() || "Walk-in",
-        phone: document.getElementById("custPhone").value.trim(),
-        items: state.items.map(x => ({ ...x })),
-        disc,
-        total,
-        status: state.status
-      };
-      state.history.unshift(rec);
-      Store.set("kb_history", state.history);
-      state.billNo += 1;
+    document.getElementById("newBillBtn").addEventListener("click", () => {
+      if (state.items.length > 0) {
+        const res = autoSaveCurrentBill(false);
+        if (!res.ok) return;
+      }
+      const maxBill = state.history.reduce((m, b) => Math.max(m, Number(b.billNo) || 0), 1000);
+      state.billNo = Math.max(state.billNo + 1, maxBill + 1);
       Store.set("kb_bill_no", state.billNo);
+      state.items = [];
+      state.status = "paid";
+      Store.set("kb_draft_items", state.items);
+      document.getElementById("custName").value = "";
+      document.getElementById("custPhone").value = "";
+      document.getElementById("discountInput").value = "0";
+      document.getElementById("cashReceivedInput").value = "";
+      updateStatusSeg();
       renderBill();
-      toast(`Saved Bill #${rec.billNo}`);
+      renderStock();
+      toast(`Started New Bill #${state.billNo}`);
     });
+
+    document.getElementById("cashReceivedInput").addEventListener("input", updateCashChange);
 
     document.getElementById("waShareBtn").addEventListener("click", () => {
       if (state.items.length === 0) { toast("Add items first"); return; }
+      const saved = autoSaveCurrentBill(true);
+      if (!saved.ok) return;
       const txt = encodeURIComponent(buildWhatsAppText());
       const phone = document.getElementById("custPhone").value.replace(/\D/g, "");
       window.open(phone.length === 10 ? `https://wa.me/91${phone}?text=${txt}` : `https://wa.me/?text=${txt}`, "_blank");
     });
 
     document.getElementById("copyTextBtn").addEventListener("click", () => {
+      if (state.items.length === 0) { toast("Add items first"); return; }
+      const saved = autoSaveCurrentBill(true);
+      if (!saved.ok) return;
       const txt = buildWhatsAppText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => toast("Copied bill text")).catch(() => fallbackCopy(txt));
+        navigator.clipboard.writeText(txt).then(() => toast(`Auto-saved #${state.billNo} & copied!`)).catch(() => fallbackCopy(txt));
       } else fallbackCopy(txt);
     });
     function fallbackCopy(txt) {
@@ -2063,27 +2603,105 @@
       ta.value = txt;
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand("copy"); toast("Copied bill text"); } catch (e) { toast("Copy failed"); }
+      try { document.execCommand("copy"); toast(`Auto-saved #${state.billNo} & copied!`); } catch (e) { toast("Copy failed"); }
       document.body.removeChild(ta);
     }
 
-    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("printBtn").addEventListener("click", () => {
+      if (state.items.length === 0) { toast("Add items first"); return; }
+      const saved = autoSaveCurrentBill(true);
+      if (!saved.ok) return;
+      applyPageSizeCSS();
+      updatePrintSizeUI();
+      if ((state.shop.printSize || "80mm") === "a4") renderA4DualSheet();
+      window.print();
+    });
+
+    document.querySelectorAll(".print-opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.shop.printSize = btn.dataset.psize;
+        Store.set("kb_shop", state.shop);
+        applyPageSizeCSS();
+        updatePrintSizeUI();
+        toast(`Print size set to ${btn.dataset.psize.toUpperCase()}`);
+      });
+    });
 
     document.getElementById("saveStockBtn").addEventListener("click", () => {
       const barcode = document.getElementById("stkBarcode").value.trim();
       const name = document.getElementById("stkName").value.trim();
       const unit = document.getElementById("stkUnit").value;
       const rate = parseFloat(document.getElementById("stkRate").value) || 0;
+      const qty = Math.max(0, parseFloat(document.getElementById("stkQty").value) || 0);
+      const lowAlert = Math.max(1, parseFloat(document.getElementById("stkLow").value) || 5);
       if (!barcode || !name || rate <= 0) { toast("Enter barcode, product name & rate"); return; }
       const i = state.catalog.findIndex(p => p.barcode === barcode);
-      if (i >= 0) state.catalog[i] = { barcode, name, unit, rate };
-      else state.catalog.unshift({ barcode, name, unit, rate });
+      if (i >= 0) state.catalog[i] = { barcode, name, unit, rate, qty, lowAlert };
+      else state.catalog.unshift({ barcode, name, unit, rate, qty, lowAlert });
       Store.set("kb_catalog", state.catalog);
       document.getElementById("stkBarcode").value = "";
       document.getElementById("stkName").value = "";
       document.getElementById("stkRate").value = "";
+      document.getElementById("stkQty").value = "10";
+      document.getElementById("stkLow").value = "5";
       renderStock();
-      toast(`Saved ${name}`);
+      toast(`Saved ${name} (${qty} ${unit})`);
+    });
+
+    // Review Stock Alert Banner button & Stock filter buttons
+    document.getElementById("viewLowStockBtn").addEventListener("click", () => {
+      state.stockFilter = "low";
+      document.querySelectorAll(".stk-filter-btn").forEach(b => {
+        b.className = "btn btn-xs stk-filter-btn " + (b.dataset.sfilter === "low" ? "btn-dark" : "btn-outline");
+      });
+      switchTab("stock");
+    });
+    document.querySelectorAll(".stk-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.stockFilter = btn.dataset.sfilter;
+        document.querySelectorAll(".stk-filter-btn").forEach(b => {
+          b.className = "btn btn-xs stk-filter-btn " + (b === btn ? "btn-dark" : "btn-outline");
+        });
+        renderStock();
+      });
+    });
+
+    // Offline JSON Backup & Restore
+    document.getElementById("exportBackupBtn").addEventListener("click", () => {
+      const payload = {
+        app: "KiranaBill",
+        exportedAt: new Date().toISOString(),
+        billNo: state.billNo,
+        shop: state.shop,
+        catalog: state.catalog,
+        history: state.history
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `kiranabill-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      toast("Backup JSON downloaded");
+    });
+    document.getElementById("importBackupInput").addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const data = JSON.parse(r.result);
+          if (Array.isArray(data.catalog)) { state.catalog = data.catalog; Store.set("kb_catalog", state.catalog); }
+          if (Array.isArray(data.history)) { state.history = data.history; Store.set("kb_history", state.history); }
+          if (data.shop && typeof data.shop === "object") { state.shop = data.shop; Store.set("kb_shop", state.shop); }
+          if (data.billNo) { state.billNo = Number(data.billNo) || state.billNo; Store.set("kb_bill_no", state.billNo); }
+          renderBill(); renderStock(); renderHistory(); loadShopForm();
+          toast("Backup restored successfully");
+        } catch (err) {
+          toast("Invalid backup file");
+        }
+      };
+      r.readAsText(f);
     });
     document.getElementById("stockSearch").addEventListener("input", renderStock);
 
@@ -2110,6 +2728,7 @@
       state.shop.phone = document.getElementById("shopPhoneInput").value.trim();
       state.shop.addr = document.getElementById("shopAddrInput").value.trim();
       state.shop.upi = document.getElementById("shopUpiInput").value.trim();
+      state.shop.footerNote = document.getElementById("shopFooterNote").value.trim();
       Store.set("kb_shop", state.shop);
       renderBill();
       toast("Shop profile saved");
@@ -2155,6 +2774,7 @@
     });
 
     // Init
+    applyPageSizeCSS();
     renderQuickChips();
     renderBill();
     renderStock();
