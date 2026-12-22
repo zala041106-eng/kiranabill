@@ -1,4 +1,4 @@
-const CACHE_NAME = "kiranabill-offline-v15";
+const CACHE_NAME = "kiranabill-offline-v19";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

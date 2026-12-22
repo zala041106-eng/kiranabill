@@ -634,9 +634,14 @@
       color: var(--due);
       box-shadow: var(--shadow-sm);
     }
+    .seg button.active-upi {
+      background: var(--surface);
+      color: #1d4ed8;
+      box-shadow: var(--shadow-sm);
+    }
     .seg button.active-split {
       background: var(--surface);
-      color: var(--accent);
+      color: #4f46e5;
       box-shadow: var(--shadow-sm);
     }
     .split-box {
@@ -1491,6 +1496,122 @@
         padding: 0 !important;
       }
     }
+    /* HIGH-PROFILE DAILY SELL REPORT & GRAPHS */
+    .hist-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .hist-subtab {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .hist-subtab.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15,23,42,.12);
+    }
+    .rpt-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 8px 20px -10px rgba(29,78,216,.5);
+    }
+    .rpt-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .rpt-pill {
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.08);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .rpt-pill.active { background: #fff; color: #0f172a; border-color: #fff; }
+    .rpt-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .rpt-kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .rpt-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .rpt-kpi::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--accent);
+    }
+    .rpt-kpi.cash::before { background: #10b981; }
+    .rpt-kpi.upi::before { background: #2563eb; }
+    .rpt-kpi.udhar::before { background: #f59e0b; }
+    .rpt-kpi-lbl { font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+    .rpt-kpi-val { font-size: 18px; font-weight: 800; color: var(--ink); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .rpt-kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .rpt-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+    @media (min-width: 720px) {
+      .rpt-grid { grid-template-columns: 1.55fr 1fr; }
+    }
+    .rpt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .rpt-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .rpt-card-title { font-size: 13px; font-weight: 700; color: var(--ink); margin: 0; }
+    .rpt-card-sub { font-size: 11px; color: var(--muted); }
+    .rpt-donut-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 6px 0;
+    }
+    .rpt-legend { display: flex; flex-direction: column; gap: 8px; min-width: 130px; }
+    .rpt-leg-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
+    .rpt-dot { width: 9px; height: 9px; border-radius: 99px; display: inline-block; margin-right: 6px; flex-shrink: 0; }
+    .rpt-bar-row { margin-bottom: 9px; }
+    .rpt-bar-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; gap: 8px; }
+    .rpt-bar-track { height: 8px; background: #f1f5f9; border-radius: 99px; overflow: hidden; }
+    .rpt-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #1e3a8a, #2563eb, #38bdf8); transition: width .3s ease; }
+
   </style>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="manifest" href="./manifest.json" />
@@ -1724,6 +1845,7 @@
                   <label>Payment Status</label>
                   <div class="seg">
                     <button id="statusPaidBtn" class="active-paid" type="button">Cash</button>
+                    <button id="statusUpiBtn" type="button">UPI</button>
                     <button id="statusPendingBtn" type="button">Udhar</button>
                     <button id="statusSplitBtn" type="button">Split</button>
                   </div>
@@ -1998,6 +2120,12 @@
 
     <!-- TAB 3: BILL HISTORY -->
     <section id="view-history" class="view">
+      <div class="hist-subtabs" role="tablist">
+        <button id="subTabLedger" class="hist-subtab active" type="button">Bills &amp; Ledger</button>
+        <button id="subTabReport" class="hist-subtab" type="button">Daily Report &amp; Graphs</button>
+      </div>
+
+      <div id="histLedgerWrap">
       <div class="kpi-row">
         <div class="kpi-card">
           <div class="kpi-label">Total Sales</div>
@@ -2020,6 +2148,7 @@
           <div style="display:flex;gap:6px;">
             <button class="btn btn-xs btn-dark filter-btn" data-filter="all" type="button">All</button>
             <button class="btn btn-xs btn-outline filter-btn" data-filter="paid" type="button">Cash</button>
+            <button class="btn btn-xs btn-outline filter-btn" data-filter="upi" type="button">UPI</button>
             <button class="btn btn-xs btn-outline filter-btn" data-filter="pending" type="button">Udhar</button>
             <button class="btn btn-xs btn-outline filter-btn" data-filter="split" type="button">Split</button>
           </div>
@@ -2037,6 +2166,107 @@
             </thead>
             <tbody id="historyList"></tbody>
           </table>
+        </div>
+      </div>
+      </div>
+
+      <!-- HIGH-PROFILE DAILY SELL REPORT & GRAPHS -->
+      <div id="histReportWrap" style="display:none;">
+        <div class="rpt-hero">
+          <div>
+            <div style="font-size:15px;font-weight:800;letter-spacing:-.01em;">Daily Sales Analytics</div>
+            <div id="rptSubtitle" style="font-size:11.5px;color:#cbd5e1;margin-top:2px;">Live revenue trend, payment mix &amp; top items</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+            <div class="rpt-pills">
+              <button class="rpt-pill" data-rwin="today" type="button">Today</button>
+              <button class="rpt-pill active" data-rwin="7d" type="button">7 Days</button>
+              <button class="rpt-pill" data-rwin="30d" type="button">30 Days</button>
+              <button class="rpt-pill" data-rwin="all" type="button">All</button>
+            </div>
+            <button id="rptShareWaBtn" class="btn btn-xs" type="button" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);">Share WhatsApp Report</button>
+          </div>
+        </div>
+
+        <div class="rpt-kpi-grid">
+          <div class="rpt-kpi">
+            <div class="rpt-kpi-lbl">Total Sales</div>
+            <div class="rpt-kpi-val" id="rptTotal">₹0</div>
+            <div class="rpt-kpi-sub" id="rptAvgBill">0 bills • Avg ₹0</div>
+          </div>
+          <div class="rpt-kpi cash">
+            <div class="rpt-kpi-lbl" style="color:#047857;">Cash</div>
+            <div class="rpt-kpi-val" id="rptCash" style="color:#047857;">₹0</div>
+            <div class="rpt-kpi-sub" id="rptCashPct">0% of sales</div>
+          </div>
+          <div class="rpt-kpi upi">
+            <div class="rpt-kpi-lbl" style="color:#1d4ed8;">UPI / Online</div>
+            <div class="rpt-kpi-val" id="rptUpi" style="color:#1d4ed8;">₹0</div>
+            <div class="rpt-kpi-sub" id="rptUpiPct">0% of sales</div>
+          </div>
+          <div class="rpt-kpi udhar">
+            <div class="rpt-kpi-lbl" style="color:#b45309;">Udhar Pending</div>
+            <div class="rpt-kpi-val" id="rptUdhar" style="color:#b45309;">₹0</div>
+            <div class="rpt-kpi-sub" id="rptUdharPct">0% of sales</div>
+          </div>
+        </div>
+
+        <div class="rpt-grid">
+          <div class="rpt-card">
+            <div class="rpt-card-head">
+              <div>
+                <h4 class="rpt-card-title">Sales Revenue Trend</h4>
+                <div class="rpt-card-sub" id="rptTrendMeta">Daily billing totals (₹)</div>
+              </div>
+              <span class="tag tag-accent num" id="rptPeakBadge">Peak ₹0</span>
+            </div>
+            <div id="rptTrendChart" style="width:100%;overflow-x:auto;"></div>
+          </div>
+
+          <div class="rpt-card">
+            <div class="rpt-card-head">
+              <div>
+                <h4 class="rpt-card-title">Payment Split</h4>
+                <div class="rpt-card-sub">Cash vs UPI vs Udhar</div>
+              </div>
+            </div>
+            <div class="rpt-donut-wrap">
+              <div id="rptDonutChart"></div>
+              <div class="rpt-legend" id="rptDonutLegend"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rpt-card" style="margin-bottom:12px;">
+          <div class="rpt-card-head">
+            <div>
+              <h4 class="rpt-card-title">Top Selling Items</h4>
+              <div class="rpt-card-sub">Ranked by revenue in selected period</div>
+            </div>
+          </div>
+          <div id="rptTopItems"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h4 class="panel-title">Daily Sell Breakdown</h4>
+            <span class="tag" id="rptDaysCount">0 days</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th style="text-align:right;">Bills</th>
+                  <th style="text-align:right;">Cash</th>
+                  <th style="text-align:right;">UPI</th>
+                  <th style="text-align:right;">Udhar</th>
+                  <th style="text-align:right;">Total</th>
+                </tr>
+              </thead>
+              <tbody id="rptDailyBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -2629,9 +2859,44 @@
       el.style.background = ok === true ? "#dcfce7" : (ok === false ? "#fee2e2" : "");
       el.style.color = ok === true ? "#166534" : (ok === false ? "#991b1b" : "");
     }
-    async function fbWrite(path, data, method = "PUT") {
+    function getFbQueue() {
+      const q = Store.get("kb_fb_queue", {});
+      return (q && typeof q === "object") ? q : {};
+    }
+    function setFbQueue(q) {
+      Store.set("kb_fb_queue", q || {});
+      updateFbQueueBadge();
+    }
+    function updateFbQueueBadge() {
+      const count = Object.keys(getFbQueue()).length;
+      if (!getFbBase()) {
+        setFbBadge("Offline Local", null);
+        return;
+      }
+      if (!navigator.onLine) {
+        setFbBadge(count ? `Offline (${count} queued)` : "Offline", false);
+        return;
+      }
+      if (count) {
+        setFbBadge(`Pending (${count})`, false);
+      } else {
+        setFbBadge("Cloud Live", true);
+      }
+    }
+    function queueFbWrite(path, data, method = "PUT") {
+      if (!path) return;
+      const q = getFbQueue();
+      q[path] = { path, data, method, ts: Date.now() };
+      setFbQueue(q);
+    }
+    async function fbWrite(path, data, method = "PUT", fromQueue = false) {
       const url = fbEndpoint(path);
       if (!url) return false;
+      if (!navigator.onLine) {
+        if (!fromQueue) queueFbWrite(path, data, method);
+        updateFbQueueBadge();
+        return false;
+      }
       try {
         const res = await fetch(url, {
           method,
@@ -2639,12 +2904,39 @@
           body: JSON.stringify(data)
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        setFbBadge("Cloud Live", true);
+        if (!fromQueue) {
+          const q = getFbQueue();
+          if (path in q) { delete q[path]; setFbQueue(q); }
+        }
+        updateFbQueueBadge();
         return true;
       } catch (e) {
-        setFbBadge("Sync Error", false);
+        if (!fromQueue) queueFbWrite(path, data, method);
+        setFbBadge(Object.keys(getFbQueue()).length ? `Pending (${Object.keys(getFbQueue()).length})` : "Sync Error", false);
         return false;
       }
+    }
+    let fbFlushing = false;
+    async function flushFbQueue() {
+      if (fbFlushing || !navigator.onLine || !getFbBase()) return 0;
+      const q = getFbQueue();
+      const entries = Object.values(q).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      if (!entries.length) return 0;
+      fbFlushing = true;
+      let pushed = 0;
+      try {
+        for (const item of entries) {
+          const ok = await fbWrite(item.path, item.data, item.method || "PUT", true);
+          if (ok) {
+            delete q[item.path];
+            pushed++;
+          }
+        }
+        setFbQueue(q);
+      } finally {
+        fbFlushing = false;
+      }
+      return pushed;
     }
     async function fbRead(path) {
       const url = fbEndpoint(path);
@@ -2682,6 +2974,14 @@
           state.maint = data.maint;
           Store.set("kb_maint", state.maint);
           renderMaintenance();
+        }
+        // Admin login credentials (sync across admin devices)
+        if (data.adminCreds && typeof data.adminCreds === "object" && data.adminCreds.mobile && data.adminCreds.code) {
+          state.adminCreds = {
+            mobile: String(data.adminCreds.mobile).replace(/\D/g, ""),
+            code: String(data.adminCreds.code).trim().toUpperCase()
+          };
+          Store.set("kb_admin_creds", state.adminCreds);
         }
         // Subscription plan config
         if (data.subConfig && typeof data.subConfig === "object") {
@@ -2721,7 +3021,24 @@
       return true;
     }
 
-        const isPro = () => state.demoPro || Date.now() < state.proExpiresAt;
+    async function flushAndSync(showToast) {
+      if (!navigator.onLine || !getFbBase()) {
+        updateFbQueueBadge();
+        return false;
+      }
+      const pushed = await flushFbQueue();
+      const pulled = await syncFromCloud(false);
+      if (pulled) {
+        Store.set("kb_last_sync", Date.now());
+      }
+      updateFbQueueBadge();
+      if (showToast && (pushed > 0 || pulled)) {
+        toast(pushed > 0 ? `Synced ${pushed} offline update(s) & latest cloud data!` : "Synced live from Firebase!");
+      }
+      return pulled;
+    }
+
+    const isPro = () => state.demoPro || Date.now() < state.proExpiresAt;
     const fmtINR = (n) => "₹" + (Number(n) || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmtShort = (n) => "₹" + (Number(n) || 0).toLocaleString("en-IN", { maximumFractionDigits: 0 });
     const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -3237,7 +3554,7 @@
                 <div><strong>Inv No:</strong> #${state.billNo}</div>
                 <div><strong>Date:</strong> ${dateStr}</div>
                 <div><strong>Time:</strong> ${timeStr}</div>
-                <div><strong>Mode:</strong> <span style="font-weight:800;color:${state.status === "paid" ? "#067647" : state.status === "pending" ? "#b42318" : "#1d4ed8"};">${state.status === "paid" ? "CASH" : state.status === "pending" ? "UDHAR" : "SPLIT"}</span></div>
+                <div><strong>Mode:</strong> <span style="font-weight:800;color:${state.status === "paid" ? "#067647" : state.status === "upi" ? "#1d4ed8" : state.status === "pending" ? "#b42318" : "#4f46e5"};">${state.status === "paid" ? "CASH" : state.status === "upi" ? "UPI" : state.status === "pending" ? "UDHAR" : "SPLIT"}</span></div>
               </div>
             </div>
             <div class="a4-buyer">
@@ -3369,8 +3686,10 @@
       Store.set("kb_catalog", state.catalog);
 
       const { disc, total } = calcTotals();
+      const pbSave = getPaymentBreakdown();
       const rec = {
         id: existingIdx >= 0 ? state.history[existingIdx].id : "b" + Date.now(),
+        isoDate: existingIdx >= 0 && state.history[existingIdx].isoDate ? state.history[existingIdx].isoDate : new Date().toISOString(),
         billNo: state.billNo,
         date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
         cust: document.getElementById("custName").value.trim() || "Walk-in",
@@ -3379,9 +3698,9 @@
         disc,
         total,
         status: state.status,
-        cashAmt: getPaymentBreakdown().cash,
-        upiAmt: getPaymentBreakdown().upi,
-        udharAmt: getPaymentBreakdown().udhar,
+        cashAmt: pbSave.cash,
+        upiAmt: pbSave.upi,
+        udharAmt: pbSave.udhar,
         deductedMap: nextDeducted
       };
 
@@ -3390,6 +3709,7 @@
 
       Store.set("kb_history", state.history);
       document.getElementById("histCount").textContent = state.history.length;
+      if (document.getElementById("histReportWrap") && document.getElementById("histReportWrap").style.display !== "none") renderSalesReport();
       updateStockAlerts();
 
       if (newlyLow.length > 0 && reason) {
@@ -3404,6 +3724,9 @@
       const { total } = calcTotals();
       if (state.status === "paid") {
         return { mode: "paid", label: "CASH", cash: total, upi: 0, udhar: 0, sum: total, diff: 0 };
+      }
+      if (state.status === "upi") {
+        return { mode: "upi", label: "UPI", cash: 0, upi: total, udhar: 0, sum: total, diff: 0 };
       }
       if (state.status === "pending") {
         return { mode: "pending", label: "UDHAR", cash: 0, upi: 0, udhar: total, sum: total, diff: 0 };
@@ -3498,6 +3821,7 @@
       const pb = getPaymentBreakdown();
       const sBadge = document.getElementById("rcStatusBadge");
       if (state.status === "paid") { sBadge.className = "tag tag-paid"; sBadge.textContent = "CASH"; }
+      else if (state.status === "upi") { sBadge.className = "tag tag-accent"; sBadge.textContent = "UPI"; }
       else if (state.status === "pending") { sBadge.className = "tag tag-due"; sBadge.textContent = "UDHAR"; }
       else { sBadge.className = "tag tag-accent"; sBadge.textContent = "SPLIT"; }
       const spStrip = document.getElementById("rcSplitStrip");
@@ -3791,6 +4115,247 @@
       });
     }
 
+    // --- HIGH-PROFILE DAILY SELL REPORT & GRAPHS (100% OFFLINE PURE SVG) ---
+    let rptWindow = "7d";
+    function toLocalIsoDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+    function parseBillDateObj(b) {
+      if (b.isoDate) {
+        const dt = new Date(b.isoDate);
+        if (!isNaN(dt.getTime())) return dt;
+      }
+      if (b.date) {
+        const dt = new Date(b.date);
+        if (!isNaN(dt.getTime())) return dt;
+      }
+      if (typeof b.id === "string" && /^b?\d{13}/.test(b.id)) {
+        const ms = Number(b.id.replace(/\D/g, "").slice(0, 13));
+        const dt = new Date(ms);
+        if (!isNaN(dt.getTime())) return dt;
+      }
+      return new Date();
+    }
+    function getBillSplitNums(b) {
+      const tot = Number(b.total) || 0;
+      if (b.status === "split") {
+        return { tot, cash: Number(b.cashAmt || 0), upi: Number(b.upiAmt || 0), udhar: Number(b.udharAmt || 0) };
+      }
+      if (b.status === "paid") return { tot, cash: tot, upi: 0, udhar: 0 };
+      if (b.status === "upi") return { tot, cash: 0, upi: tot, udhar: 0 };
+      return { tot, cash: 0, upi: 0, udhar: tot };
+    }
+    function getReportFilteredBills() {
+      const now = new Date();
+      const todayIso = toLocalIsoDate(now);
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let cutoff = 0;
+      if (rptWindow === "today") cutoff = start.getTime();
+      else if (rptWindow === "7d") cutoff = start.getTime() - 6 * 86400000;
+      else if (rptWindow === "30d") cutoff = start.getTime() - 29 * 86400000;
+      return state.history.filter(b => {
+        const dt = parseBillDateObj(b);
+        if (rptWindow === "all") return true;
+        if (rptWindow === "today") return toLocalIsoDate(dt) === todayIso;
+        return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime() >= cutoff;
+      });
+    }
+    function renderSalesReport() {
+      const bills = getReportFilteredBills();
+      let tot = 0, cash = 0, upi = 0, udhar = 0;
+      const dayMap = {};
+      const itemMap = {};
+      bills.forEach(b => {
+        const s = getBillSplitNums(b);
+        tot += s.tot; cash += s.cash; upi += s.upi; udhar += s.udhar;
+        const dt = parseBillDateObj(b);
+        const key = toLocalIsoDate(dt);
+        if (!dayMap[key]) {
+          dayMap[key] = {
+            key,
+            label: dt.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }),
+            bills: 0, cash: 0, upi: 0, udhar: 0, total: 0
+          };
+        }
+        dayMap[key].bills += 1;
+        dayMap[key].cash += s.cash;
+        dayMap[key].upi += s.upi;
+        dayMap[key].udhar += s.udhar;
+        dayMap[key].total += s.tot;
+        (b.items || []).forEach(it => {
+          const nm = (it.name || "Item").trim();
+          if (!itemMap[nm]) itemMap[nm] = { name: nm, qty: 0, unit: it.unit || "pcs", rev: 0 };
+          const q = Number(it.qty) || 0;
+          const r = Number(it.rate) || 0;
+          itemMap[nm].qty += q;
+          itemMap[nm].rev += Number(it.lineTotal != null ? it.lineTotal : q * r);
+        });
+      });
+
+      const pct = (v) => tot > 0 ? Math.round((v / tot) * 100) + "%" : "0%";
+      const avgBill = bills.length ? tot / bills.length : 0;
+      document.getElementById("rptTotal").textContent = fmtShort(tot);
+      document.getElementById("rptAvgBill").textContent = `${bills.length} bill${bills.length !== 1 ? "s" : ""} • Avg ${fmtShort(avgBill)}`;
+      document.getElementById("rptCash").textContent = fmtShort(cash);
+      document.getElementById("rptCashPct").textContent = `${pct(cash)} of sales`;
+      document.getElementById("rptUpi").textContent = fmtShort(upi);
+      document.getElementById("rptUpiPct").textContent = `${pct(upi)} of sales`;
+      document.getElementById("rptUdhar").textContent = fmtShort(udhar);
+      document.getElementById("rptUdharPct").textContent = `${pct(udhar)} of sales`;
+
+      const winNames = { today: "Today", "7d": "Last 7 Days", "30d": "Last 30 Days", all: "All Time" };
+      document.getElementById("rptSubtitle").textContent = `${winNames[rptWindow]} • ${bills.length} bills analyzed offline`;
+
+      let series = [];
+      if (rptWindow === "7d" || rptWindow === "30d") {
+        const count = rptWindow === "7d" ? 7 : 14;
+        const now = new Date();
+        for (let i = count - 1; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          const k = toLocalIsoDate(d);
+          series.push(dayMap[k] || {
+            key: k,
+            label: d.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }),
+            bills: 0, cash: 0, upi: 0, udhar: 0, total: 0
+          });
+        }
+      } else {
+        series = Object.values(dayMap).sort((a, b) => a.key.localeCompare(b.key));
+      }
+      if (!series.length) {
+        const d = new Date();
+        series = [{ key: toLocalIsoDate(d), label: d.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }), bills: 0, cash: 0, upi: 0, udhar: 0, total: 0 }];
+      }
+
+      const W = Math.max(320, series.length * (series.length > 10 ? 34 : 52));
+      const H = 190;
+      const padL = 42, padR = 14, padT = 22, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = Math.max(100, ...series.map(d => d.total));
+      const avgDay = series.reduce((a, b) => a + b.total, 0) / series.length;
+      const peakDay = series.reduce((a, b) => b.total > a.total ? b : a, series[0]);
+      document.getElementById("rptPeakBadge").textContent = `Peak ${fmtShort(peakDay.total)}`;
+      document.getElementById("rptTrendMeta").textContent = `Daily average: ${fmtShort(avgDay)}`;
+
+      const slotW = plotW / series.length;
+      const barW = Math.min(28, slotW * 0.56);
+      const yFor = (v) => padT + plotH - (v / maxVal) * plotH;
+
+      let gridSvg = "";
+      [0, 0.25, 0.5, 0.75, 1].forEach(f => {
+        const gv = maxVal * f;
+        const gy = yFor(gv);
+        gridSvg += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
+        gridSvg += `<text x="${padL - 6}" y="${(gy + 3.5).toFixed(1)}" font-size="9.5" fill="#64748b" text-anchor="end">${gv >= 1000 ? (gv / 1000).toFixed(gv % 1000 === 0 ? 0 : 1) + "k" : Math.round(gv)}</text>`;
+      });
+
+      const linePts = series.map((d, i) => {
+        const cx = padL + i * slotW + slotW / 2;
+        return `${cx.toFixed(1)},${yFor(d.total).toFixed(1)}`;
+      });
+      const areaPts = `${(padL + slotW / 2).toFixed(1)},${(padT + plotH).toFixed(1)} ` + linePts.join(" ") + ` ${(padL + (series.length - 1) * slotW + slotW / 2).toFixed(1)},${(padT + plotH).toFixed(1)}`;
+
+      let barsSvg = "";
+      series.forEach((d, i) => {
+        const cx = padL + i * slotW + slotW / 2;
+        const bx = cx - barW / 2;
+        const by = yFor(d.total);
+        const bh = Math.max(d.total > 0 ? 3 : 1, padT + plotH - by);
+        const isPeak = d.total > 0 && d.key === peakDay.key;
+        barsSvg += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${isPeak ? "url(#kbBarPeak)" : "url(#kbBarGrad)"}"><title>${d.label}: ${fmtShort(d.total)} (${d.bills} bills)</title></rect>`;
+        if (d.total > 0) {
+          barsSvg += `<text x="${cx.toFixed(1)}" y="${(by - 5).toFixed(1)}" font-size="9" font-weight="700" fill="${isPeak ? "#1d4ed8" : "#334155"}" text-anchor="middle">${d.total >= 1000 ? (d.total / 1000).toFixed(1) + "k" : Math.round(d.total)}</text>`;
+        }
+        barsSvg += `<circle cx="${cx.toFixed(1)}" cy="${by.toFixed(1)}" r="${isPeak ? 3.8 : 2.6}" fill="#fff" stroke="${isPeak ? "#1d4ed8" : "#0ea5e9"}" stroke-width="2"/>`;
+        const showLbl = series.length <= 10 || i % 2 === 0 || i === series.length - 1;
+        if (showLbl) {
+          barsSvg += `<text x="${cx.toFixed(1)}" y="${H - 11}" font-size="9.5" fill="#475569" text-anchor="middle">${d.label}</text>`;
+        }
+      });
+      const avgY = yFor(avgDay);
+      document.getElementById("rptTrendChart").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:${Math.min(W, 340)}px;display:block;font-family:var(--sans);">
+          <defs>
+            <linearGradient id="kbBarGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.65"/>
+            </linearGradient>
+            <linearGradient id="kbBarPeak" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e3a8a"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+            <linearGradient id="kbAreaFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          ${gridSvg}
+          ${series.length > 1 ? `<polygon points="${areaPts}" fill="url(#kbAreaFade)"/>` : ""}
+          ${barsSvg}
+          ${series.length > 1 ? `<polyline points="${linePts.join(" ")}" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>` : ""}
+          ${avgDay > 0 ? `<line x1="${padL}" y1="${avgY.toFixed(1)}" x2="${W - padR}" y2="${avgY.toFixed(1)}" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4 3"/>` : ""}
+        </svg>`;
+
+      const R = 54, C = 2 * Math.PI * R;
+      const segs = [
+        { lbl: "Cash", val: cash, col: "#10b981" },
+        { lbl: "UPI", val: upi, col: "#2563eb" },
+        { lbl: "Udhar", val: udhar, col: "#f59e0b" }
+      ];
+      let offset = 0;
+      let circles = `<circle cx="72" cy="72" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="18"/>`;
+      if (tot > 0) {
+        segs.forEach(s => {
+          if (s.val <= 0) return;
+          const len = (s.val / tot) * C;
+          circles += `<circle cx="72" cy="72" r="${R}" fill="none" stroke="${s.col}" stroke-width="18" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 72 72)"/>`;
+          offset += len;
+        });
+      }
+      document.getElementById("rptDonutChart").innerHTML = `
+        <svg viewBox="0 0 144 144" width="144" height="144" style="display:block;">
+          ${circles}
+          <text x="72" y="68" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">TOTAL</text>
+          <text x="72" y="85" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">${fmtShort(tot)}</text>
+        </svg>`;
+      document.getElementById("rptDonutLegend").innerHTML = segs.map(s => `
+        <div class="rpt-leg-row">
+          <span><span class="rpt-dot" style="background:${s.col};"></span>${s.lbl}</span>
+          <strong class="num">${fmtShort(s.val)} <span style="color:var(--muted);font-weight:500;">(${pct(s.val)})</span></strong>
+        </div>`).join("");
+
+      const topArr = Object.values(itemMap).sort((a, b) => b.rev - a.rev).slice(0, 6);
+      const topMax = topArr.length ? Math.max(1, topArr[0].rev) : 1;
+      document.getElementById("rptTopItems").innerHTML = topArr.length
+        ? topArr.map((it, idx) => `
+          <div class="rpt-bar-row">
+            <div class="rpt-bar-meta">
+              <span><strong>${idx + 1}. ${esc(it.name)}</strong> <span style="color:var(--muted);font-size:11px;">(${it.qty % 1 === 0 ? it.qty : it.qty.toFixed(2)} ${esc(it.unit)})</span></span>
+              <strong class="num">${fmtShort(it.rev)}</strong>
+            </div>
+            <div class="rpt-bar-track"><div class="rpt-bar-fill" style="width:${Math.max(4, Math.round((it.rev / topMax) * 100))}%;"></div></div>
+          </div>`).join("")
+        : `<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:12px 0;">Save bills to see top selling items analytics.</div>`;
+
+      const dailyRows = Object.values(dayMap).sort((a, b) => b.key.localeCompare(a.key));
+      document.getElementById("rptDaysCount").textContent = `${dailyRows.length} day${dailyRows.length !== 1 ? "s" : ""}`;
+      document.getElementById("rptDailyBody").innerHTML = dailyRows.length
+        ? dailyRows.map(d => `
+          <tr>
+            <td><strong>${d.label}</strong></td>
+            <td class="num" style="text-align:right;">${d.bills}</td>
+            <td class="num" style="text-align:right;color:#047857;">${fmtShort(d.cash)}</td>
+            <td class="num" style="text-align:right;color:#1d4ed8;">${fmtShort(d.upi)}</td>
+            <td class="num" style="text-align:right;color:#b45309;">${fmtShort(d.udhar)}</td>
+            <td class="num" style="text-align:right;font-weight:800;">${fmtShort(d.total)}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">No sales recorded in this period.</td></tr>`;
+    }
+
     function renderHistory() {
       let tot = 0, cashTot = 0, upiTot = 0, due = 0;
       state.history.forEach(b => {
@@ -3801,6 +4366,8 @@
           due += Number(b.udharAmt || 0);
         } else if (b.status === "paid") {
           cashTot += b.total;
+        } else if (b.status === "upi") {
+          upiTot += b.total;
         } else {
           due += b.total;
         }
@@ -3827,9 +4394,9 @@
           <td class="mono" style="font-weight:700;">#${b.billNo}<div style="font-size:10.5px;color:var(--muted);font-family:var(--sans);font-weight:400;">${b.date}</div></td>
           <td><strong>${esc(b.cust)}</strong><div style="font-size:11px;color:var(--muted);">${b.items.length} item${b.items.length > 1 ? "s" : ""}</div></td>
           <td class="num" style="text-align:right;font-weight:700;">${fmtShort(b.total)}</td>
-          <td><span class="tag ${b.status === "paid" ? "tag-paid" : b.status === "pending" ? "tag-due" : "tag-accent"}">${b.status === "paid" ? "CASH" : b.status === "pending" ? "UDHAR" : "SPLIT"}</span>${b.status === "split" ? `<div style="font-size:10px;color:var(--muted);margin-top:2px;" class="num">C:${Math.round(b.cashAmt||0)} U:${Math.round(b.upiAmt||0)} D:${Math.round(b.udharAmt||0)}</div>` : ""}</td>
+          <td><span class="tag ${b.status === "paid" ? "tag-paid" : b.status === "upi" ? "tag-accent" : b.status === "pending" ? "tag-due" : "tag-accent"}">${b.status === "paid" ? "CASH" : b.status === "upi" ? "UPI" : b.status === "pending" ? "UDHAR" : "SPLIT"}</span>${b.status === "split" ? `<div style="font-size:10px;color:var(--muted);margin-top:2px;" class="num">C:${Math.round(b.cashAmt||0)} U:${Math.round(b.upiAmt||0)} D:${Math.round(b.udharAmt||0)}</div>` : ""}</td>
           <td style="text-align:right;white-space:nowrap;">
-            <button class="btn btn-xs btn-outline" type="button" data-hact="toggle" data-hid="${b.id}">${b.status === "paid" ? "Mark Udhar" : (b.status === "split" && Number(b.udharAmt) > 0 ? "Settle Udhar" : "Mark Cash")}</button>
+            <button class="btn btn-xs btn-outline" type="button" data-hact="toggle" data-hid="${b.id}">${b.status === "paid" || b.status === "upi" ? "Mark Udhar" : (b.status === "split" && Number(b.udharAmt) > 0 ? "Settle Udhar" : "Mark Cash")}</button>
             <button class="btn btn-xs btn-outline" type="button" data-hact="load" data-hid="${b.id}">Open</button>
             <button class="btn btn-xs btn-danger-ghost" type="button" data-hact="del" data-hid="${b.id}">Del</button>
           </td>
@@ -3842,14 +4409,31 @@
           if (idx === -1) return;
           if (btn.dataset.hact === "toggle") {
             const b = state.history[idx];
+            const bTot = Number(b.total) || 0;
             if (b.status === "split") {
               b.cashAmt = Number(b.cashAmt || 0) + Number(b.udharAmt || 0);
               b.udharAmt = 0;
-              b.status = "paid";
-              toast("Udhar settled into Cash!");
+              if (Number(b.upiAmt || 0) > 0) {
+                b.status = b.cashAmt > 0 ? "split" : "upi";
+                toast("Udhar settled (UPI kept intact!)");
+              } else {
+                b.status = "paid";
+                b.cashAmt = bTot;
+                b.upiAmt = 0;
+                toast("Udhar settled into Cash!");
+              }
+            } else if (b.status === "paid" || b.status === "upi") {
+              b.status = "pending";
+              b.cashAmt = 0;
+              b.upiAmt = 0;
+              b.udharAmt = bTot;
+              toast("Marked as Udhar");
             } else {
-              b.status = b.status === "paid" ? "pending" : "paid";
-              toast("Payment status updated");
+              b.status = "paid";
+              b.cashAmt = bTot;
+              b.upiAmt = 0;
+              b.udharAmt = 0;
+              toast("Marked as Cash");
             }
             Store.set("kb_history", state.history);
             renderHistory();
@@ -3885,7 +4469,7 @@
       const lines = [
         pro ? `*${state.shop.name || "Store"}*` : `*General Store Bill*`,
         `Bill #${state.billNo} | ${new Date().toLocaleDateString("en-IN")}`,
-        `To: ${cust} (${state.status === "paid" ? "CASH" : state.status === "pending" ? "UDHAR" : "SPLIT"})`,
+        `To: ${cust} (${state.status === "paid" ? "CASH" : state.status === "upi" ? "UPI" : state.status === "pending" ? "UDHAR" : "SPLIT"})`,
         "----------------------"
       ];
       state.items.forEach(it => {
@@ -3968,6 +4552,7 @@
 
     function updateStatusSeg() {
       document.getElementById("statusPaidBtn").className = state.status === "paid" ? "active-paid" : "";
+      document.getElementById("statusUpiBtn").className = state.status === "upi" ? "active-upi" : "";
       document.getElementById("statusPendingBtn").className = state.status === "pending" ? "active-due" : "";
       document.getElementById("statusSplitBtn").className = state.status === "split" ? "active-split" : "";
     }
@@ -4308,7 +4893,12 @@
 
     document.getElementById("clearBillBtn").addEventListener("click", () => {
       state.items = [];
+      state.status = "paid";
       document.getElementById("discountInput").value = "0";
+      document.getElementById("splitCashInput").value = "";
+      document.getElementById("splitUpiInput").value = "";
+      document.getElementById("splitUdharInput").value = "";
+      updateStatusSeg();
       Store.set("kb_draft_items", state.items);
       renderBill();
       toast("Bill cleared");
@@ -4316,6 +4906,7 @@
 
     ["custName", "custPhone", "discountInput"].forEach(id => document.getElementById(id).addEventListener("input", renderBill));
     document.getElementById("statusPaidBtn").addEventListener("click", () => { state.status = "paid"; updateStatusSeg(); renderBill(); });
+    document.getElementById("statusUpiBtn").addEventListener("click", () => { state.status = "upi"; updateStatusSeg(); renderBill(); });
     document.getElementById("statusPendingBtn").addEventListener("click", () => { state.status = "pending"; updateStatusSeg(); renderBill(); });
     document.getElementById("statusSplitBtn").addEventListener("click", () => {
       state.status = "split";
@@ -4895,7 +5486,8 @@
       }
       state.adminCreds = { mobile: nm, code: nc };
       Store.set("kb_admin_creds", state.adminCreds);
-      toast("Admin Mobile & Unique Code updated!");
+      fbWrite("adminCreds", state.adminCreds);
+      toast(navigator.onLine ? "Admin Mobile & Code synced to Firebase!" : "Saved offline — will sync when data turns ON!");
     });
 
     // Maintenance Unlock using Admin Mobile + Unique Code
@@ -4927,26 +5519,76 @@
         toast("Switched to local-only mode");
         return;
       }
-      const ok = await fbWrite("meta", { app: "KiranaBill", updatedAt: Date.now() });
+      const ok = await fbWrite("meta", { app: "KiranaBill", version: "v16", updatedAt: Date.now() });
       if (ok) {
+        await fbWrite("adminCreds", state.adminCreds);
         await fbWrite("subConfig", state.subConfig);
-        if (state.notif) await fbWrite("notif", state.notif);
+        await fbWrite("notif", state.notif || null);
         await fbWrite("maint", state.maint);
-        toast("Firebase Cloud Live Sync connected!");
+        for (const st of state.stores) {
+          if (st && st.phone) await fbWrite("stores/" + st.phone, st);
+        }
+        await flushFbQueue();
+        Store.set("kb_last_sync", Date.now());
+        toast("All admin settings synced live to Firebase!");
       } else {
-        toast("Connection failed — check Firebase URL & Rules");
+        toast("Offline/Error — queued to auto-sync when data turns ON");
       }
     });
     document.getElementById("admFbPullBtn").addEventListener("click", () => {
-      syncFromCloud(true);
+      flushAndSync(true);
     });
-    // Initial pull + periodic live refresh every 15s when visible & online
-    setTimeout(() => { if (navigator.onLine && getFbBase()) syncFromCloud(false); }, 800);
+    // Auto-sync ALL queued offline updates & pull latest cloud settings the instant data/Wi-Fi turns ON
+    window.addEventListener("online", () => {
+      if (getFbBase()) flushAndSync(true);
+    });
+    window.addEventListener("offline", () => {
+      updateFbQueueBadge();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && navigator.onLine && getFbBase()) flushAndSync(false);
+    });
+    // Initial sync on app open + periodic live refresh every 15s when visible & online
+    setTimeout(() => {
+      updateFbQueueBadge();
+      if (navigator.onLine && getFbBase()) flushAndSync(false);
+    }, 600);
     setInterval(() => {
-      if (!document.hidden && navigator.onLine && getFbBase()) syncFromCloud(false);
+      if (!document.hidden && navigator.onLine && getFbBase()) flushAndSync(false);
     }, 15000);
 
-        // Notification Broadcast Listeners
+    // Daily Sell Report & Sub-Tab Listeners
+    document.getElementById("subTabLedger").addEventListener("click", () => {
+      document.getElementById("subTabLedger").classList.add("active");
+      document.getElementById("subTabReport").classList.remove("active");
+      document.getElementById("histLedgerWrap").style.display = "block";
+      document.getElementById("histReportWrap").style.display = "none";
+    });
+    document.getElementById("subTabReport").addEventListener("click", () => {
+      document.getElementById("subTabReport").classList.add("active");
+      document.getElementById("subTabLedger").classList.remove("active");
+      document.getElementById("histLedgerWrap").style.display = "none";
+      document.getElementById("histReportWrap").style.display = "block";
+      renderSalesReport();
+    });
+    document.querySelectorAll(".rpt-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".rpt-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        rptWindow = btn.dataset.rwin;
+        renderSalesReport();
+      });
+    });
+    document.getElementById("rptShareWaBtn").addEventListener("click", () => {
+      const bills = getReportFilteredBills();
+      let tot = 0, cash = 0, upi = 0, udhar = 0;
+      bills.forEach(b => { const s = getBillSplitNums(b); tot += s.tot; cash += s.cash; upi += s.upi; udhar += s.udhar; });
+      const winNames = { today: "Today", "7d": "Last 7 Days", "30d": "Last 30 Days", all: "All Time" };
+      const msg = `*${state.shop.name || "KiranaBill"} — Sales Report (${winNames[rptWindow]})*\nBills: ${bills.length}\nTotal Sales: ${fmtINR(tot)}\nCash: ${fmtINR(cash)}\nUPI: ${fmtINR(upi)}\nUdhar: ${fmtINR(udhar)}\nAvg Bill: ${fmtINR(bills.length ? tot / bills.length : 0)}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    // Notification Broadcast Listeners
     document.getElementById("admSendNotifBtn").addEventListener("click", () => {
       if (!state.adminUnlocked) { toast("Admin login required"); return; }
       const title = document.getElementById("admNotifTitle").value.trim() || "Store Notice";
