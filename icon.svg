@@ -1,52 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
-  <defs>
-    <linearGradient id="kbBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="52%" stop-color="#1e3a8a"/>
-      <stop offset="100%" stop-color="#2563eb"/>
-    </linearGradient>
-    <radialGradient id="kbGlow" cx="28%" cy="18%" r="72%">
-      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.65"/>
-      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="kbOrb" cx="85%" cy="88%" r="55%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="kbGlass" x1="22" y1="16" x2="106" y2="112" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22"/>
-    </linearGradient>
-    <linearGradient id="kbSheen" x1="0" y1="0" x2="0" y2="62" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="kbBill" x1="36" y1="24" x2="92" y2="104" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.88"/>
-    </linearGradient>
-  </defs>
-  <!-- Base rounded icon -->
-  <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#kbBg)"/>
-  <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#kbGlow)"/>
-  <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#kbOrb)"/>
-  <!-- Outer glass rim -->
-  <rect x="1.5" y="1.5" width="125" height="125" rx="28.5" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2"/>
-  <!-- Top curved glass reflection -->
-  <path d="M18 30C18 16 28 8 42 8H86C100 8 110 16 110 30V38C88 52 40 52 18 38V30Z" fill="url(#kbSheen)" opacity="0.48"/>
-  <!-- Tilted frosted back receipt -->
-  <g transform="rotate(-7 64 66)">
-    <rect x="31" y="25" width="60" height="76" rx="11" fill="url(#kbGlass)" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.5"/>
-  </g>
-  <!-- Front serrated receipt card -->
-  <path d="M36 33C36 27.5 40.5 23 46 23H82C87.5 23 92 27.5 92 33V100L84 94.5L76 100L68 94.5L60 100L52 94.5L44 100L36 94.5V33Z" fill="url(#kbBill)"/>
-  <!-- Crisp Rupee glyph inside receipt -->
-  <path d="M51 39H77M51 47H77M60 39C66 39 70 42.5 70 48C70 54 65 58 58 58H51L69 74" stroke="#1d4ed8" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Minimal bill lines -->
-  <rect x="47" y="81" width="22" height="4.2" rx="2.1" fill="#0f172a" fill-opacity="0.18"/>
-  <rect x="73" y="81" width="9" height="4.2" rx="2.1" fill="#2563eb" fill-opacity="0.55"/>
-  <!-- Corner live cyan dot -->
-  <circle cx="93" cy="29" r="7.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="2.5"/>
+  <rect width="128" height="128" rx="28" fill="#1d4ed8"/>
+  <path d="M35 28C35 24.7 37.7 22 41 22H87C90.3 22 93 24.7 93 28V102L83 94L73.5 102L64 94L54.5 102L45 94L35 102V28Z" fill="#ffffff"/>
+  <path d="M49 41H79M49 51H79M57 41C65 41 69 45.2 69 52C69 59 64 64 55.5 64H49L68.5 81" stroke="#0f172a" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect x="49" y="84" width="30" height="5" fill="#10b981"/>
 </svg>
