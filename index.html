@@ -1614,7 +1614,7 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="theme-color" content="#1d4ed8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="KiranaBill" />
@@ -2247,10 +2247,14 @@
       </div>
 
       <!-- 3-Tier Subscription Plans (1 Month / 3 Months / 1 Year) -->
+      <div id="planSyncNotice" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:12.5px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span>Connect internet once to load latest official plan prices.</span>
+        <button id="retrySubSyncBtn" class="btn btn-xs btn-primary" type="button">Retry Sync</button>
+      </div>
       <div class="plan-grid">
         <div class="plan-box">
           <span class="tag">1 Month</span>
-          <div class="plan-price"><span style="font-size:22px;font-weight:800;color:var(--ink);" id="price1M">₹99</span> <span>/ 30 days</span></div>
+          <div class="plan-price"><span style="font-size:22px;font-weight:800;color:var(--ink);" id="price1M">—</span> <span>/ 30 days</span></div>
           <ul class="plan-list" style="margin-bottom:12px;">
             <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> No watermark + Logo</li>
             <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Real UPI QR on bills</li>
@@ -2264,7 +2268,7 @@
             <span class="tag tag-accent">3 Months</span>
             <span class="tag tag-paid">Popular</span>
           </div>
-          <div class="plan-price"><span style="font-size:22px;font-weight:800;color:var(--ink);" id="price3M">₹249</span> <span>/ 92 days</span></div>
+          <div class="plan-price"><span style="font-size:22px;font-weight:800;color:var(--ink);" id="price3M">—</span> <span>/ 92 days</span></div>
           <ul class="plan-list" style="margin-bottom:12px;">
             <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Everything in Pro</li>
             <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save ₹48 vs monthly</li>
@@ -2278,11 +2282,11 @@
             <span class="tag">1 Year</span>
             <span class="tag tag-warn">Best Value</span>
           </div>
-          <div class="plan-price"><span style="font-size:22px;font-weight:800;color:var(--ink);" id="price1Y">₹599</span> <span>/ 365 days</span></div>
+          <div class="plan-price"><span style="font-size:22px;font-weight:800;color:var(--ink);" id="price1Y">—</span> <span>/ 365 days</span></div>
           <ul class="plan-list" style="margin-bottom:12px;">
             <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Full year Pro access</li>
             <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Priority WhatsApp support</li>
-            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save ₹589 vs monthly</li>
+            <li><svg class="ico ico-sm" style="color:var(--paid);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> <span id="save1YText">Best value annual plan</span></li>
           </ul>
           <button class="btn btn-primary btn-block btn-sm select-plan-btn" data-plan="1y" type="button">Select &amp; Pay</button>
         </div>
@@ -2291,7 +2295,7 @@
       <!-- Subscription Payment QR Box -->
       <div id="subPayBox" class="sub-pay-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <strong style="font-size:14px;" id="subPayTitle">Pay for 3 Months Pro — ₹249</strong>
+          <strong style="font-size:14px;" id="subPayTitle">Pay for Pro Plan</strong>
           <button id="closeSubPayBtn" class="btn btn-xs btn-outline" type="button">Close</button>
         </div>
         <div class="sub-pay-flex">
@@ -2769,6 +2773,7 @@
         p1y: 599,
         ...(Store.get("kb_sub_config", {}) || {})
       },
+      subConfigSynced: Boolean(Store.get("kb_sub_synced", false)),
       subRequests: Store.get("kb_sub_requests", []),
       selectedPlan: null,
       maint: Store.get("kb_maint", { active: false, until: 0, msg: "We are fixing a technical update. Back shortly!" }),
@@ -2939,7 +2944,9 @@
         // Subscription plan config
         if (data.subConfig && typeof data.subConfig === "object") {
           state.subConfig = { ...state.subConfig, ...data.subConfig };
+          state.subConfigSynced = true;
           Store.set("kb_sub_config", state.subConfig);
+          Store.set("kb_sub_synced", true);
         }
         // Pending / processed requests map
         if (data.subRequests && typeof data.subRequests === "object") {
@@ -4518,9 +4525,28 @@
     }
 
     function renderSubPlansAndAdmin() {
-      document.getElementById("price1M").textContent = "₹" + (Number(state.subConfig.p1m) || 99);
-      document.getElementById("price3M").textContent = "₹" + (Number(state.subConfig.p3m) || 249);
-      document.getElementById("price1Y").textContent = "₹" + (Number(state.subConfig.p1y) || 599);
+      const p1m = Number(state.subConfig.p1m) || 99;
+      const p3m = Number(state.subConfig.p3m) || 249;
+      const p1y = Number(state.subConfig.p1y) || 599;
+      const showLive = state.subConfigSynced || state.adminUnlocked;
+      document.getElementById("price1M").textContent = showLive ? "₹" + p1m : "—";
+      document.getElementById("price3M").textContent = showLive ? "₹" + p3m : "—";
+      document.getElementById("price1Y").textContent = showLive ? "₹" + p1y : "—";
+      const saveEl = document.getElementById("save1YText");
+      if (saveEl) {
+        const diff = (p1m * 12) - p1y;
+        saveEl.textContent = showLive && diff > 0 ? `Save ₹${diff} vs monthly` : "Best value annual plan";
+      }
+      const syncBanner = document.getElementById("planSyncNotice");
+      if (syncBanner) syncBanner.style.display = showLive ? "none" : "flex";
+      const retrySubBtn = document.getElementById("retrySubSyncBtn");
+    if (retrySubBtn) {
+      retrySubBtn.addEventListener("click", () => flushAndSync(true));
+    }
+    document.querySelectorAll(".select-plan-btn").forEach(btn => {
+        btn.disabled = !showLive;
+        btn.textContent = showLive ? "Select & Pay" : "Online Sync Required";
+      });
 
       document.getElementById("admUpiId").value = state.subConfig.adminUpi || "";
       const cm = document.getElementById("admCredMobile");
@@ -5329,7 +5355,9 @@
       state.subConfig.p1m = Math.max(1, Number(document.getElementById("admPrice1M").value) || 99);
       state.subConfig.p3m = Math.max(1, Number(document.getElementById("admPrice3M").value) || 249);
       state.subConfig.p1y = Math.max(1, Number(document.getElementById("admPrice1Y").value) || 599);
+      state.subConfigSynced = true;
       Store.set("kb_sub_config", state.subConfig);
+      Store.set("kb_sub_synced", true);
       fbWrite("subConfig", state.subConfig);
       renderSubPlansAndAdmin();
       toast("Plan prices & Admin UPI updated!");
