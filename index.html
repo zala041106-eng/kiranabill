@@ -1611,6 +1611,76 @@
     .rpt-bar-track { height: 8px; background: #f1f5f9; border-radius: 99px; overflow: hidden; }
     .rpt-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #1e3a8a, #2563eb, #38bdf8); transition: width .3s ease; }
 
+    /* CLEAN COLLAPSIBLE DROP-DOWN FEATURE SECTIONS */
+    details.kb-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color .15s ease;
+    }
+    details.kb-acc[open] {
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, .04);
+    }
+    details.kb-acc > summary.kb-acc-head {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      user-select: none;
+      background: var(--surface);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    details.kb-acc > summary.kb-acc-head::-webkit-details-marker {
+      display: none;
+    }
+    details.kb-acc[open] > summary.kb-acc-head {
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .kb-acc-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .kb-acc-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .kb-acc-chev {
+      width: 16px;
+      height: 16px;
+      color: #64748b;
+      transition: transform .18s ease;
+      flex-shrink: 0;
+    }
+    details.kb-acc[open] > summary.kb-acc-head .kb-acc-chev {
+      transform: rotate(180deg);
+      color: #1d4ed8;
+    }
+    details.kb-acc > .kb-acc-body {
+      padding: 0;
+    }
+    details.kb-acc > .kb-acc-body > .panel {
+      border: none;
+      border-radius: 0;
+      margin: 0;
+      box-shadow: none;
+    }
+    details.kb-acc > .kb-acc-body > .panel > .panel-head {
+      border-top: none;
+    }
+
   </style>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="manifest" href="./manifest.json" />
@@ -1752,7 +1822,14 @@
                     <option value="kg">kg</option>
                     <option value="g">g</option>
                     <option value="L">L</option>
+                    <option value="ml">ml</option>
                     <option value="pack">pack</option>
+                    <option value="box">box</option>
+                    <option value="bottle">bottle</option>
+                    <option value="pair">pair</option>
+                    <option value="set">set</option>
+                    <option value="mtr">mtr</option>
+                    <option value="bag">bag</option>
                     <option value="dozen">dozen</option>
                   </select>
                 </div>
@@ -1760,6 +1837,21 @@
                   <label for="itemRate">Rate (₹)</label>
                   <input id="itemRate" type="number" min="0" step="0.5" placeholder="0.00" class="num" />
                 </div>
+              </div>
+              <div id="clothesSizeBar" style="display:none;margin-top:8px;padding:7px 8px;background:#f8fafc;border:1px solid var(--border);border-radius:8px;align-items:center;gap:5px;flex-wrap:wrap;">
+                <span style="font-size:10.5px;font-weight:700;color:var(--muted);margin-right:2px;">SIZE:</span>
+                <button type="button" class="btn btn-xs btn-outline size-chip" data-sz="XS">XS</button>
+                <button type="button" class="btn btn-xs btn-outline size-chip" data-sz="S">S</button>
+                <button type="button" class="btn btn-xs btn-outline size-chip" data-sz="M">M</button>
+                <button type="button" class="btn btn-xs btn-outline size-chip" data-sz="L">L</button>
+                <button type="button" class="btn btn-xs btn-outline size-chip" data-sz="XL">XL</button>
+                <button type="button" class="btn btn-xs btn-outline size-chip" data-sz="XXL">XXL</button>
+                <button type="button" class="btn btn-xs btn-outline size-chip" data-sz="28">28</button>
+                <button type="button" class="btn btn-xs btn-outline size-chip" data-sz="30">30</button>
+                <button type="button" class="btn btn-xs btn-outline size-chip" data-sz="32">32</button>
+                <button type="button" class="btn btn-xs btn-outline size-chip" data-sz="34">34</button>
+                <button type="button" class="btn btn-xs btn-outline size-chip" data-sz="36">36</button>
+                <button type="button" class="btn btn-xs btn-outline size-chip" data-sz="Free">Free</button>
               </div>
               <div style="display:flex;gap:8px;margin-top:10px;">
                 <button id="addItemBtn" class="btn btn-primary" type="button" style="flex:1;">
@@ -2325,6 +2417,36 @@
         </div>
       </div>
 
+      <div class="panel" style="margin-bottom:12px;">
+        <div class="panel-head">
+          <h2 class="panel-title">Store Type Mode</h2>
+          <span id="storeTypeBadge" class="tag tag-accent">Kirana</span>
+        </div>
+        <div class="panel-body">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
+            <div class="field" style="flex:1;min-width:190px;">
+              <label for="storeTypeSelect">Select Business Category</label>
+              <select id="storeTypeSelect">
+                <option value="kirana">Kirana / General &amp; Provision</option>
+                <option value="clothes">Clothes / Garment &amp; Saree</option>
+                <option value="dairy">Dairy, Bakery &amp; Sweets</option>
+                <option value="veg">Fruits, Veg &amp; Dry Fruits</option>
+                <option value="stationery">Stationery, Books &amp; Gift</option>
+                <option value="hardware">Hardware, Electrical &amp; Paint</option>
+                <option value="cosmetics">Cosmetics, Novelty &amp; Fancy</option>
+                <option value="mobile">Mobile Acc. &amp; Electronics</option>
+                <option value="agro">Agro Seeds, Fertilizer &amp; Feed</option>
+                <option value="custom">Other / Universal Store</option>
+              </select>
+            </div>
+            <button id="loadPresetStockBtn" class="btn btn-sm btn-outline" type="button" style="height:36px;">Add Sample Stock</button>
+          </div>
+          <div id="storeTypeHint" style="font-size:11.5px;color:var(--muted);margin-top:6px;">
+            First-time setup loads sample products for your chosen store. Once you save your own products or bills, your saved data stays untouched on future visits.
+          </div>
+        </div>
+      </div>
+
       <div class="panel">
         <div class="panel-head">
           <h2 class="panel-title">Shop Branding &amp; UPI</h2>
@@ -2759,6 +2881,7 @@
         upi: "shreejistore@okaxis",
         gstin: "",
         logoData: "",
+        storeType: "kirana",
         printSize: "80mm",
         footerNote: "Goods once sold will not be returned.",
         ...(Store.get("kb_shop", {}) || {})
@@ -3400,9 +3523,19 @@
       return { subtotal, disc, total: Math.max(0, subtotal - disc) };
     }
 
+    function getActiveQuickItems() {
+      const t = (typeof STORE_PRESETS !== "undefined" && STORE_PRESETS[state.shop.storeType]) ? state.shop.storeType : "kirana";
+      if (typeof STORE_PRESETS !== "undefined" && STORE_PRESETS[t] && STORE_PRESETS[t].samples && t !== "kirana") {
+        return STORE_PRESETS[t].samples.slice(0, 6).map(p => ({ name: p.name, qty: 1, unit: p.unit || "pcs", rate: p.rate, barcode: p.barcode || "" }));
+      }
+      return QUICK_ITEMS;
+    }
+
     function renderQuickChips() {
       const wrap = document.getElementById("quickChips");
-      wrap.innerHTML = QUICK_ITEMS.map((it, i) => `
+      if (!wrap) return;
+      const items = getActiveQuickItems();
+      wrap.innerHTML = items.map((it, i) => `
         <button class="quick-tile" type="button" data-qi="${i}">
           <span class="quick-tile-name">${esc(it.name)}</span>
           <span class="quick-tile-rate">₹${it.rate}</span>
@@ -3410,8 +3543,23 @@
       `).join("");
       wrap.querySelectorAll(".quick-tile").forEach(btn => {
         btn.addEventListener("click", () => {
-          const q = QUICK_ITEMS[Number(btn.dataset.qi)];
-          state.items.push({ id: "i" + Date.now() + Math.random().toString(36).slice(2, 5), name: q.name, qty: q.qty, unit: q.unit, rate: q.rate });
+          const q = items[Number(btn.dataset.qi)];
+          if (!q) return;
+          const catMatch = q.barcode ? state.catalog.find(p => p.barcode === q.barcode) : null;
+          if (catMatch) {
+            if (typeof getAvailStock === "function" && getAvailStock(catMatch) <= 0) {
+              toast(`Out of stock: ${catMatch.name}`);
+              return;
+            }
+          }
+          state.items.push({
+            id: "i" + Date.now() + Math.random().toString(36).slice(2, 5),
+            barcode: q.barcode || "",
+            name: q.name,
+            qty: q.qty,
+            unit: q.unit,
+            rate: q.rate
+          });
           Store.set("kb_draft_items", state.items);
           renderBill();
         });
@@ -3668,6 +3816,7 @@
       else state.history.unshift(rec);
 
       Store.set("kb_history", state.history);
+      Store.set("kb_catalog_customized", true);
       document.getElementById("histCount").textContent = state.history.length;
       if (document.getElementById("histReportWrap") && document.getElementById("histReportWrap").style.display !== "none") renderSalesReport();
       updateStockAlerts();
@@ -4780,6 +4929,190 @@
       });
     }
 
+    const STORE_PRESETS = {
+      kirana: {
+        badge: "Kirana",
+        meta: "Kirana POS • Live Cloud Sync",
+        placeholder: "Sugar, Oil, Atta, Soap...",
+        footer: "Goods once sold will not be returned.",
+        samples: [
+          { barcode: "8901063151099", name: "Sugar (Chini)", unit: "kg", rate: 42, qty: 2, newRate: 48, newQty: 10, lowAlert: 5 },
+          { barcode: "8901058851234", name: "Maggi Noodles 70g", unit: "pack", rate: 14, qty: 18, newRate: 15, newQty: 20, lowAlert: 5 },
+          { barcode: "8901725181222", name: "Aashirvaad Atta 5kg", unit: "bag", rate: 235, qty: 10, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8901396381105", name: "Fortune Sunflower Oil 1L", unit: "L", rate: 145, qty: 14, newRate: 0, newQty: 0, lowAlert: 4 },
+          { barcode: "8901030865213", name: "Lifebuoy Soap 100g", unit: "pcs", rate: 36, qty: 25, newRate: 0, newQty: 0, lowAlert: 6 },
+          { barcode: "8901058875126", name: "Tata Salt 1kg", unit: "pack", rate: 28, qty: 20, newRate: 0, newQty: 0, lowAlert: 5 },
+          { barcode: "8901233020112", name: "Red Label Tea 250g", unit: "pack", rate: 155, qty: 12, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8901491101837", name: "Toor Dal Loose", unit: "kg", rate: 160, qty: 15, newRate: 0, newQty: 0, lowAlert: 4 }
+        ]
+      },
+      clothes: {
+        badge: "Clothes",
+        meta: "Garment POS • Live Cloud Sync",
+        placeholder: "Shirt, Jeans, Kurti, Saree...",
+        footer: "Exchange within 7 days with price tag & bill. No cash refund.",
+        samples: [
+          { barcode: "8909001000011", name: "Cotton Casual Shirt (M)", unit: "pcs", rate: 699, qty: 12, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8909001000028", name: "Slim Fit Denim Jeans (32)", unit: "pcs", rate: 1199, qty: 8, newRate: 0, newQty: 0, lowAlert: 2 },
+          { barcode: "8909001000035", name: "Printed Cotton Kurti (L)", unit: "pcs", rate: 549, qty: 10, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8909001000042", name: "Kids Graphic T-Shirt (26)", unit: "pcs", rate: 299, qty: 15, newRate: 0, newQty: 0, lowAlert: 4 },
+          { barcode: "8909001000059", name: "Plain Art Silk Saree", unit: "pcs", rate: 1299, qty: 6, newRate: 0, newQty: 0, lowAlert: 2 },
+          { barcode: "8909001000066", name: "Formal Trouser (34)", unit: "pcs", rate: 899, qty: 9, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8909001000073", name: "Cotton Dupatta (2.25m)", unit: "pcs", rate: 199, qty: 20, newRate: 0, newQty: 0, lowAlert: 5 },
+          { barcode: "8909001000080", name: "Cotton Socks Pack (Free)", unit: "pair", rate: 120, qty: 25, newRate: 0, newQty: 0, lowAlert: 6 }
+        ]
+      },
+      dairy: {
+        badge: "Dairy & Bakery",
+        meta: "Dairy & Bakery POS • Live Cloud Sync",
+        placeholder: "Milk, Paneer, Bread, Farsan...",
+        footer: "Check items at counter. Perishable goods are non-returnable.",
+        samples: [
+          { barcode: "8909002000018", name: "Full Cream Milk 500ml", unit: "pack", rate: 33, qty: 40, newRate: 0, newQty: 0, lowAlert: 10 },
+          { barcode: "8909002000025", name: "Fresh Paneer 200g", unit: "pack", rate: 92, qty: 18, newRate: 0, newQty: 0, lowAlert: 4 },
+          { barcode: "8909002000032", name: "Fresh Curd (Dahi) 400g", unit: "pack", rate: 35, qty: 25, newRate: 0, newQty: 0, lowAlert: 6 },
+          { barcode: "8909002000049", name: "Desi Cow Ghee 500ml", unit: "bottle", rate: 340, qty: 10, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8909002000056", name: "Sandwich White Bread", unit: "pack", rate: 40, qty: 20, newRate: 0, newQty: 0, lowAlert: 5 },
+          { barcode: "8909002000063", name: "Masala Khakhra 200g", unit: "pack", rate: 65, qty: 22, newRate: 0, newQty: 0, lowAlert: 5 },
+          { barcode: "8909002000070", name: "Besan Laddu Fresh", unit: "kg", rate: 420, qty: 8, newRate: 0, newQty: 0, lowAlert: 2 },
+          { barcode: "8909002000087", name: "Mix Farsan / Gathiya", unit: "kg", rate: 280, qty: 12, newRate: 0, newQty: 0, lowAlert: 3 }
+        ]
+      },
+      veg: {
+        badge: "Veg & Fruits",
+        meta: "Veg & Fruits POS • Live Cloud Sync",
+        placeholder: "Potato, Onion, Apple, Almonds...",
+        footer: "Thank you for shopping fresh. Check weight before leaving.",
+        samples: [
+          { barcode: "8909003000015", name: "Fresh Potato (Batata)", unit: "kg", rate: 30, qty: 50, newRate: 0, newQty: 0, lowAlert: 10 },
+          { barcode: "8909003000022", name: "Red Onion (Dungli)", unit: "kg", rate: 40, qty: 45, newRate: 0, newQty: 0, lowAlert: 10 },
+          { barcode: "8909003000039", name: "Fresh Tomato (Tameta)", unit: "kg", rate: 35, qty: 30, newRate: 0, newQty: 0, lowAlert: 8 },
+          { barcode: "8909003000046", name: "Shimla Apple", unit: "kg", rate: 160, qty: 15, newRate: 0, newQty: 0, lowAlert: 4 },
+          { barcode: "8909003000053", name: "Robusta Banana", unit: "dozen", rate: 50, qty: 20, newRate: 0, newQty: 0, lowAlert: 5 },
+          { barcode: "8909003000060", name: "California Almonds (Badam)", unit: "kg", rate: 780, qty: 6, newRate: 0, newQty: 0, lowAlert: 2 },
+          { barcode: "8909003000077", name: "Whole Cashew (Kaju W320)", unit: "kg", rate: 890, qty: 5, newRate: 0, newQty: 0, lowAlert: 2 },
+          { barcode: "8909003000084", name: "Kimia Dates (Khajur) 500g", unit: "box", rate: 220, qty: 12, newRate: 0, newQty: 0, lowAlert: 3 }
+        ]
+      },
+      stationery: {
+        badge: "Stationery",
+        meta: "Stationery POS • Live Cloud Sync",
+        placeholder: "Notebook, Pen, Box, A4 Paper...",
+        footer: "Goods once sold will not be returned.",
+        samples: [
+          { barcode: "8909004000012", name: "A4 Long Notebook 172pg", unit: "pcs", rate: 55, qty: 50, newRate: 0, newQty: 0, lowAlert: 10 },
+          { barcode: "8909004000029", name: "Blue Gel Pen Pack", unit: "pack", rate: 50, qty: 40, newRate: 0, newQty: 0, lowAlert: 10 },
+          { barcode: "8909004000036", name: "Geometry Compass Box", unit: "box", rate: 165, qty: 15, newRate: 0, newQty: 0, lowAlert: 4 },
+          { barcode: "8909004000043", name: "Sketch Color Set (12)", unit: "set", rate: 45, qty: 30, newRate: 0, newQty: 0, lowAlert: 6 },
+          { barcode: "8909004000050", name: "A4 Copier Paper Rim 500", unit: "pack", rate: 265, qty: 12, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8909004000067", name: "Fevicol Glue 100g", unit: "bottle", rate: 38, qty: 24, newRate: 0, newQty: 0, lowAlert: 6 },
+          { barcode: "8909004000074", name: "Printed Gift Bag Medium", unit: "pcs", rate: 35, qty: 30, newRate: 0, newQty: 0, lowAlert: 8 },
+          { barcode: "8909004000081", name: "12-Digit Desk Calculator", unit: "pcs", rate: 299, qty: 8, newRate: 0, newQty: 0, lowAlert: 2 }
+        ]
+      },
+      hardware: {
+        badge: "Hardware",
+        meta: "Hardware POS • Live Cloud Sync",
+        placeholder: "LED Bulb, Switch, Tape, Paint...",
+        footer: "Warranty as per company policy with original bill.",
+        samples: [
+          { barcode: "8909005000019", name: "9W LED Bulb Cool White", unit: "pcs", rate: 85, qty: 40, newRate: 0, newQty: 0, lowAlert: 10 },
+          { barcode: "8909005000026", name: "4-Socket Extension Board", unit: "pcs", rate: 320, qty: 12, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8909005000033", name: "PVC Insulation Tape", unit: "pcs", rate: 20, qty: 60, newRate: 0, newQty: 0, lowAlert: 15 },
+          { barcode: "8909005000040", name: "Modular Switch 6A", unit: "pcs", rate: 42, qty: 50, newRate: 0, newQty: 0, lowAlert: 12 },
+          { barcode: "8909005000057", name: "Interior Wall Paint 1L", unit: "bottle", rate: 340, qty: 14, newRate: 0, newQty: 0, lowAlert: 4 },
+          { barcode: "8909005000064", name: "2-in-1 Screwdriver", unit: "pcs", rate: 95, qty: 18, newRate: 0, newQty: 0, lowAlert: 5 },
+          { barcode: "8909005000071", name: "Brass Padlock 50mm", unit: "pcs", rate: 240, qty: 10, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8909005000088", name: "SS Door Hinge 4 Inch", unit: "pair", rate: 110, qty: 20, newRate: 0, newQty: 0, lowAlert: 5 }
+        ]
+      },
+      cosmetics: {
+        badge: "Cosmetics",
+        meta: "Cosmetics POS • Live Cloud Sync",
+        placeholder: "Face Wash, Perfume, Bangles...",
+        footer: "Opened beauty & hygiene items are non-returnable.",
+        samples: [
+          { barcode: "8909006000016", name: "Neem Face Wash 100ml", unit: "bottle", rate: 145, qty: 20, newRate: 0, newQty: 0, lowAlert: 5 },
+          { barcode: "8909006000023", name: "Matte Lipstick Shade Red", unit: "pcs", rate: 199, qty: 16, newRate: 0, newQty: 0, lowAlert: 4 },
+          { barcode: "8909006000030", name: "Almond Hair Oil 200ml", unit: "bottle", rate: 135, qty: 22, newRate: 0, newQty: 0, lowAlert: 5 },
+          { barcode: "8909006000047", name: "Glossy Nail Enamel 10ml", unit: "pcs", rate: 55, qty: 35, newRate: 0, newQty: 0, lowAlert: 8 },
+          { barcode: "8909006000054", name: "Pocket Perfume Spray", unit: "bottle", rate: 99, qty: 25, newRate: 0, newQty: 0, lowAlert: 6 },
+          { barcode: "8909006000061", name: "Compact Face Powder", unit: "pcs", rate: 210, qty: 12, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8909006000078", name: "Designer Glass Bangles", unit: "set", rate: 180, qty: 15, newRate: 0, newQty: 0, lowAlert: 4 },
+          { barcode: "8909006000085", name: "Keratin Shampoo 180ml", unit: "bottle", rate: 175, qty: 18, newRate: 0, newQty: 0, lowAlert: 4 }
+        ]
+      },
+      mobile: {
+        badge: "Mobile Acc.",
+        meta: "Mobile & Elec. POS • Live Cloud Sync",
+        placeholder: "Charger, Cable, Glass, Cover...",
+        footer: "Check accessories at counter. Warranty as per brand terms.",
+        samples: [
+          { barcode: "8909007000013", name: "Type-C Fast Cable 1m", unit: "pcs", rate: 199, qty: 30, newRate: 0, newQty: 0, lowAlert: 8 },
+          { barcode: "8909007000020", name: "20W PD Fast Charger", unit: "pcs", rate: 499, qty: 15, newRate: 0, newQty: 0, lowAlert: 4 },
+          { barcode: "8909007000037", name: "11D Tempered Glass", unit: "pcs", rate: 120, qty: 40, newRate: 0, newQty: 0, lowAlert: 10 },
+          { barcode: "8909007000044", name: "Silicone Back Cover", unit: "pcs", rate: 150, qty: 35, newRate: 0, newQty: 0, lowAlert: 8 },
+          { barcode: "8909007000051", name: "Wired Earphones 3.5mm", unit: "pcs", rate: 249, qty: 20, newRate: 0, newQty: 0, lowAlert: 5 },
+          { barcode: "8909007000068", name: "10000mAh Power Bank", unit: "pcs", rate: 899, qty: 8, newRate: 0, newQty: 0, lowAlert: 2 },
+          { barcode: "8909007000075", name: "Bluetooth Neckband", unit: "pcs", rate: 699, qty: 10, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8909007000082", name: "64GB MicroSD Card", unit: "pcs", rate: 449, qty: 12, newRate: 0, newQty: 0, lowAlert: 3 }
+        ]
+      },
+      agro: {
+        badge: "Agro Store",
+        meta: "Agro & Feed POS • Live Cloud Sync",
+        placeholder: "Urea, Seeds, Cattle Feed...",
+        footer: "Store seeds & fertilizers in cool dry place. Check seal.",
+        samples: [
+          { barcode: "8909008000010", name: "Neem Coated Urea 45kg", unit: "bag", rate: 266, qty: 25, newRate: 0, newQty: 0, lowAlert: 5 },
+          { barcode: "8909008000027", name: "Hybrid Cotton Seeds 450g", unit: "pack", rate: 864, qty: 18, newRate: 0, newQty: 0, lowAlert: 4 },
+          { barcode: "8909008000034", name: "NPK 19:19:19 Water Sol.", unit: "kg", rate: 165, qty: 20, newRate: 0, newQty: 0, lowAlert: 5 },
+          { barcode: "8909008000041", name: "Bio Pesticide Spray 250ml", unit: "bottle", rate: 290, qty: 12, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8909008000058", name: "Dairy Cattle Feed 50kg", unit: "bag", rate: 1280, qty: 15, newRate: 0, newQty: 0, lowAlert: 4 },
+          { barcode: "8909008000065", name: "Mineral Mixture 1kg", unit: "pack", rate: 140, qty: 24, newRate: 0, newQty: 0, lowAlert: 6 },
+          { barcode: "8909008000072", name: "Groundnut Oilcake (Khol)", unit: "bag", rate: 1650, qty: 10, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8909008000089", name: "Drip Irrigation Pipe 16mm", unit: "mtr", rate: 14, qty: 200, newRate: 0, newQty: 0, lowAlert: 40 }
+        ]
+      },
+      custom: {
+        badge: "Universal",
+        meta: "Universal POS • Live Cloud Sync",
+        placeholder: "Item name, code or service...",
+        footer: "Thank you for your business!",
+        samples: [
+          { barcode: "8909009000017", name: "Sample Product A", unit: "pcs", rate: 100, qty: 20, newRate: 0, newQty: 0, lowAlert: 5 },
+          { barcode: "8909009000024", name: "Sample Product B", unit: "pack", rate: 250, qty: 10, newRate: 0, newQty: 0, lowAlert: 3 },
+          { barcode: "8909009000031", name: "Sample Product C", unit: "kg", rate: 120, qty: 15, newRate: 0, newQty: 0, lowAlert: 4 }
+        ]
+      }
+    };
+
+    function getStorePreset(type) {
+      return STORE_PRESETS[type] || STORE_PRESETS.kirana;
+    }
+
+    function applyStoreTypeUI() {
+      const t = STORE_PRESETS[state.shop.storeType] ? state.shop.storeType : "kirana";
+      const preset = getStorePreset(t);
+      const isClothes = t === "clothes";
+      const sel = document.getElementById("storeTypeSelect");
+      if (sel) sel.value = t;
+      const badge = document.getElementById("storeTypeBadge");
+      if (badge) badge.textContent = preset.badge;
+      const sizeBar = document.getElementById("clothesSizeBar");
+      if (sizeBar) sizeBar.style.display = isClothes ? "flex" : "none";
+      const presetBtn = document.getElementById("loadPresetStockBtn");
+      if (presetBtn) {
+        presetBtn.style.display = "inline-flex";
+        presetBtn.textContent = `Add ${preset.badge} Samples`;
+      }
+      const itemInput = document.getElementById("itemName");
+      if (itemInput) itemInput.placeholder = preset.placeholder;
+      const metaSpan = document.querySelector(".brand-meta span:last-child");
+      if (metaSpan) metaSpan.textContent = preset.meta;
+      if (typeof renderQuickChips === "function") renderQuickChips();
+    }
+
     function loadShopForm() {
       document.getElementById("shopNameInput").value = state.shop.name || "";
       document.getElementById("shopPhoneInput").value = state.shop.phone || "";
@@ -4787,6 +5120,7 @@
       document.getElementById("shopUpiInput").value = state.shop.upi || "";
       document.getElementById("shopGstInput").value = state.shop.gstin || "";
       document.getElementById("shopFooterNote").value = state.shop.footerNote || "";
+      applyStoreTypeUI();
       updatePrintSizeUI();
       renderSubPlansAndAdmin();
       renderPlanUI();
@@ -5106,7 +5440,69 @@
       toast(state.demoPro ? "Pro preview ON" : "Free preview ON");
     });
 
-    document.getElementById("saveShopBtn").addEventListener("click", () => {
+    document.getElementById("storeTypeSelect").addEventListener("change", (e) => {
+      const newType = STORE_PRESETS[e.target.value] ? e.target.value : "kirana";
+      const preset = getStorePreset(newType);
+      const oldPreset = getStorePreset(state.shop.storeType);
+      state.shop.storeType = newType;
+      // Update footer note only if user hasn't customized it
+      if (!state.shop.footerNote || state.shop.footerNote === oldPreset.footer || Object.values(STORE_PRESETS).some(p => p.footer === state.shop.footerNote)) {
+        state.shop.footerNote = preset.footer;
+        const fn = document.getElementById("shopFooterNote");
+        if (fn) fn.value = preset.footer;
+      }
+      Store.set("kb_shop", state.shop);
+
+      // First-time user (no saved custom catalog/bills yet): auto-load that store's sample products
+      const customized = Boolean(Store.get("kb_catalog_customized", false));
+      if (!customized && state.history.length === 0) {
+        state.catalog = preset.samples.map(x => ({ ...x }));
+        state.items = [];
+        Store.set("kb_catalog", state.catalog);
+        Store.set("kb_draft_items", state.items);
+        renderStock();
+        updateStockAlerts();
+        toast(`${preset.badge} mode ON — ${preset.samples.length} sample products loaded!`);
+      } else {
+        toast(`${preset.badge} mode ON (your saved data kept safe)`);
+      }
+      applyStoreTypeUI();
+      renderBill();
+    });
+
+    document.getElementById("loadPresetStockBtn").addEventListener("click", () => {
+      const preset = getStorePreset(state.shop.storeType);
+      let added = 0;
+      preset.samples.forEach(item => {
+        if (!state.catalog.some(p => p.barcode === item.barcode)) {
+          state.catalog.push({ ...item });
+          added++;
+        }
+      });
+      if (added > 0) {
+        Store.set("kb_catalog", state.catalog);
+        renderStock();
+        updateStockAlerts();
+        toast(`Added ${added} ${preset.badge} sample items to Stock!`);
+      } else {
+        toast(`${preset.badge} sample items already in Stock`);
+      }
+    });
+
+    document.querySelectorAll(".size-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const inp = document.getElementById("itemName");
+        const sz = chip.dataset.sz;
+        let cur = inp.value.trim();
+        cur = cur.replace(/\s*\((?:XS|S|M|L|XL|XXL|28|30|32|34|36|Free)\)\s*$/i, "");
+        inp.value = cur ? `${cur} (${sz})` : `Garment (${sz})`;
+        inp.focus();
+      });
+    });
+
+    applyStoreTypeUI();
+
+        document.getElementById("saveShopBtn").addEventListener("click", () => {
       state.shop.name = document.getElementById("shopNameInput").value.trim() || "My General Store";
       state.shop.phone = document.getElementById("shopPhoneInput").value.trim();
       state.shop.addr = document.getElementById("shopAddrInput").value.trim();
@@ -5615,6 +6011,78 @@
     renderBill();
     renderStock();
     renderHistory();
+
+    // Convert feature panels into sleek collapsible drop-down sections (<details class="kb-acc">)
+    (function initFeatureAccordions() {
+      const cfg = [
+        // view-bill
+        { sel: "#view-bill .panel", matchTitle: "Customer Details", open: false },
+        { sel: "#view-bill .panel", matchTitle: "Line Items", open: true },
+        { sel: "#view-bill .panel", matchTitle: "Payment & Discount", open: true },
+        // view-stock
+        { sel: "#view-stock .panel", matchTitle: "Add / Update Product", open: true },
+        { sel: "#view-stock .panel", matchTitle: "Barcode Label Maker", open: false },
+        // view-pro
+        { sel: "#view-pro .panel", matchTitle: "Store Type Mode", open: true },
+        { sel: "#view-pro .panel", matchTitle: "Shop Branding", open: false },
+        { sel: "#view-pro .panel", matchTitle: "Print Size", open: false },
+        { sel: "#view-pro .panel", matchTitle: "Offline Backup", open: false },
+        { sel: "#view-pro .panel", matchTitle: "Offline License Activation", open: false },
+      ];
+      cfg.forEach(({ sel, matchTitle, open }) => {
+        const panels = Array.from(document.querySelectorAll(sel));
+        const panel = panels.find(p => {
+          if (p.closest("details.kb-acc")) return false;
+          const t = p.querySelector(".panel-title");
+          return t && t.textContent.trim().toLowerCase().includes(matchTitle.toLowerCase());
+        });
+        if (!panel) return;
+        const head = panel.querySelector(":scope > .panel-head");
+        const titleEl = head ? head.querySelector(".panel-title") : null;
+        if (!titleEl) return;
+
+        const det = document.createElement("details");
+        det.className = "kb-acc";
+        if (open) det.open = true;
+
+        const sum = document.createElement("summary");
+        sum.className = "kb-acc-head";
+        sum.innerHTML = `
+          <span class="kb-acc-title">${esc(titleEl.textContent.trim())}</span>
+          <span class="kb-acc-right">
+            <svg class="kb-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>`;
+
+        const body = document.createElement("div");
+        body.className = "kb-acc-body";
+
+        // Move panel inside details without changing any IDs or listeners
+        panel.parentNode.insertBefore(det, panel);
+        det.appendChild(sum);
+        det.appendChild(body);
+        body.appendChild(panel);
+
+        // Hide redundant inner heading text when it's just the title alone
+        if (head && head.children.length === 1) {
+          head.style.display = "none";
+        } else if (titleEl) {
+          titleEl.style.display = "none";
+        }
+      });
+
+      // Also auto-open Admin License Activation accordion when Admin Console unlocks
+      const origSetAdmin = window.setAdminVisibility || null;
+      const admDet = document.getElementById("adminPanelDetails");
+      if (admDet) {
+        const observer = new MutationObserver(() => {
+          if (admDet.style.display !== "none") {
+            const parentAcc = admDet.closest("details.kb-acc");
+            if (parentAcc) parentAcc.open = true;
+          }
+        });
+        observer.observe(admDet, { attributes: true, attributeFilter: ["style"] });
+      }
+    })();
   </script>
   <script>
     if ("serviceWorker" in navigator) {
