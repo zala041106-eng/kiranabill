@@ -2930,8 +2930,9 @@
     function fbEndpoint(path) {
       const base = getFbBase();
       if (!base) return "";
+      const cleanPath = String(path || "").replace(/^\/+|\/+$/g, "");
       const auth = (state.fbCfg && state.fbCfg.auth ? state.fbCfg.auth.trim() : "");
-      return `${base}/kiranabill/${path}.json${auth ? "?auth=" + encodeURIComponent(auth) : ""}`;
+      return `${base}/kiranabill${cleanPath ? "/" + cleanPath : ""}.json${auth ? "?auth=" + encodeURIComponent(auth) : ""}`;
     }
     function setFbBadge(text, ok) {
       const el = document.getElementById("admFbStatus");
@@ -3019,18 +3020,40 @@
       }
       return pushed;
     }
+    let lastFbErr = "";
     async function fbRead(path) {
       const url = fbEndpoint(path);
       if (!url) return undefined;
       try {
         const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (!res.ok) {
+          lastFbErr = `HTTP ${res.status}`;
+          throw new Error(lastFbErr);
+        }
+        lastFbErr = "";
         setFbBadge("Cloud Live", true);
         return await res.json();
       } catch (e) {
+        if (!lastFbErr) lastFbErr = e.message || "Network error";
         setFbBadge("Sync Error", false);
         return undefined;
       }
+    }
+    async function fbReadChildrenFallback() {
+      const keys = ["notif", "maint", "subConfig", "adminCreds", "subRequests", "stores"];
+      const results = await Promise.all(keys.map(async (k) => {
+        const val = await fbRead(k);
+        return [k, val];
+      }));
+      let anyOk = false;
+      const out = {};
+      results.forEach(([k, val]) => {
+        if (val !== undefined) {
+          anyOk = true;
+          out[k] = val;
+        }
+      });
+      return anyOk ? out : undefined;
     }
     async function syncFromCloud(showToast) {
       if (!getFbBase()) {
@@ -3038,11 +3061,16 @@
         if (showToast) toast("Enter Firebase RTDB URL first");
         return false;
       }
-      const data = await fbRead("");
+      let data = await fbRead("");
+      // Fallback: if parent /kiranabill.json lacks .read:true (HTTP 401), read each allowed child node directly
       if (data === undefined) {
-        if (showToast) toast("Cloud sync failed — check URL/rules");
+        data = await fbReadChildrenFallback();
+      }
+      if (data === undefined) {
+        if (showToast) toast(`Cloud sync failed (${lastFbErr || "check URL/rules"})`);
         return false;
       }
+      setFbBadge("Cloud Live", true);
       if (data && typeof data === "object") {
         // Notification broadcast
         if ("notif" in data) {
